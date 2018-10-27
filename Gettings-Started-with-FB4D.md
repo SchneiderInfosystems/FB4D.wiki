@@ -18,4 +18,34 @@ For this purpose setup in the _Firebase Console_ in the area of _Authentication_
 * Anonymous
 For first tests enable at least the Email/Password provider. 
 
-You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can use the *DemoFB4D* application from *Samples/Intro*.
+## Start with the Delphi Project DemoFB4D
+
+This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library. 
+
+### Build the Application DemoFB4B.exe
+
+Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As default the project will be built as _Windows 32_ application in _Debug_ configuration. 
+
+### Install OpenSSL
+
+The FB4D library bases on the JOSE sub library which needs the _OpenSSL_ crypto library for asymmetrical decryption for the token verification. If you do not have installed the _OpenSSL_ library on your development PC you need at least to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ https://indy.fulgan.com/SSL for _Win32_. Before you can start the application the first time you have to add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_. 
+
+### Start the Application and Register your first User
+
+You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
+Afterwards enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As result you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 character length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
+
+It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see now the new created user in the table _Authentication/Users_ after pressing the reload button.
+
+### Second run of the Application ###
+
+In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\ **UserName**\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
+
+The button **Reset Password** advices _Firebase_ to send an email to the entered email address in order to renew the password by a _Google_ service.
+
+The button **User Data** retrieves detail information of the signed in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
+
+If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can login without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
+
+
+
