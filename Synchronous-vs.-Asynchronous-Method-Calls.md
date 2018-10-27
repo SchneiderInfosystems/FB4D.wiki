@@ -7,3 +7,5 @@ Most of the interface methodes are provided two times, once for synchronous and 
 ## Parameters of Asynchronous Methods
 
 Asynchronous Methods requires always two call back pointers for methods of a class. While the first call back will be used in success case the second call back is for error cases.
+An additional string parameter, the **RequestID**, can be used for identifying the answer to a formerly started request.
+The current version of the library supports only one pending call per method. It is planned to overcome this limitation in a future version of the library.
