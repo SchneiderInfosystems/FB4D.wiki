@@ -76,3 +76,6 @@ The put method does not allow to change the content of a value of a node that co
 
 Prepare your database as follow:
 
+![Test Node](https://github.com/SchneiderInfosystems/FB4D/wiki/TestNode.png)
+
+
