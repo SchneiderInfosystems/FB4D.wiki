@@ -103,4 +103,4 @@ The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfort
 
 ## First steps with the Storage
 
-The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory contents. That is why an application needs to write a the file references into a structure in the _Firestore_ or the _Real Time Database_. 
+The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_. 
