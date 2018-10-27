@@ -54,3 +54,8 @@ The description assumes that your real time database is empty and the access rul
 ### Write your first JSON Node
 
 In the tab **Real Time DB**, the field **Database Path** addresses the top node for all operations on this tab. The path delimiter / can be used as usual for nested structures.
+
+Before you can write the first JSON node change to sub tab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** in order to to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real Time Database** you should see a first tree for the stored _TestNode_.
+
+Now add a sub node by chaning the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**.    
+
