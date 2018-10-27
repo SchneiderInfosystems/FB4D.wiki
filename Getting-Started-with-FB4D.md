@@ -99,8 +99,8 @@ The button **Notify Event Handler** installs a handler and the button **Stop Eve
 
 ## First steps with the new Firestore Database
 
-The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfortunately _Google_ does not offer a REST API interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfortunately, _Google_ does not offer a REST API interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
 
 ## First steps with the Storage
 
-The Storage can be used to store files in a directory structure. There is currently no functionalites to query the directories. That is why an application needs to write a such structure into the Firestore or Real Time database. 
+The Storage can be used to store files in a directory structure. There is currently no functionalities to query the directories. That is why an application needs to write a such structure into the _Firestore_ or the _Real Time Database_. 
