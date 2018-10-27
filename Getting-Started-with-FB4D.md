@@ -78,4 +78,29 @@ Prepare your database as follow:
 
 ![Test Node](https://github.com/SchneiderInfosystems/FB4D/wiki/TestNode.png)
 
+Now you can change content of the _TestKey_ in the database path _TestNode_ by using the patch method witout losing the sub node _2nd Node_.
 
+### Post a Node
+
+The post method is comparable to an auto increment index in relational databases. It creates a sub node with a unique ID.
+To test this method on the tab **Post** enter a key and value and press the button **Post Synchronous**. Before press this button a second time change the value for another data. The _Firebase Console_ or the _get_ method shows the resulting structure.
+
+### Get Server Timestamp
+
+With this method a server variable (the server timestamp which is number as unix formated timestamp) can be written into a node of the given database path. As result the server time will be returned. 
+
+Hint: If you need the server time without writing it into the database you can use the GetServerTime method of the interface IFirebaseResponse.  
+
+### Listen to Changes in the Real Time Database
+
+The tab **Scan Real Time DB Event** allows to install a listener for a database path. For this purpose a REST API long running call will be used which prevents an expensive polling of the real time database. 
+
+The button **Notify Event Handler** installs a handler and the button **Stop Event Handler** stops again the listing. For more details about the the method StopListening of the interface IFirebaseEvent see the description in the interface reference.
+
+## First steps with the new Firestore Database
+
+The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfortunately, _Google_ does not offer a REST API interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+
+## First steps with the Storage
+
+The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_. 
