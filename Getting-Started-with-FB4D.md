@@ -57,5 +57,22 @@ In the tab **Real Time DB**, the field **Database Path** addresses the top node 
 
 Before you can write the first JSON node change to sub tab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** in order to to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real Time Database** you should see a first tree for the stored _TestNode_.
 
-Now add a sub node by chaning the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**.    
+Now add a sub node by chaning the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
+[Synchronous vs Asynchronous Method Calls](Synchronous-vs-Asynchronous-Method-Calls).
+
+Now the _Firebase Console_ shows the nested JSON nodes.
+
+### Read the written Nodes by using the Get Method
+
+On the tab **Get** press the button **Get Synchronous** 3 times by changing the database path. For the path _TestNode/2nd Node_ you get just a key-value pair. For the upper path _TestNode_ you shall receive two key-value pairs: The first key _2nd Node_ has as value a JSON object for the sub node while the secon key contains your first entered node. For the root database path (empty path) you will get one JSON object with the nested structure.
+
+### Delete Nodes by using the Delete Method
+
+Use the **Delete Synchronous** button on the tab **Delete** for the database path _TestNode/2nd Node_ and inspect in the _Firebase Console_ the result. In order to delete the entire content of the real time database you can use an empty database path field.
+
+### Patch a Node
+
+The put method does not allow to change the content of a value of a node that contains sub nodes without lost of the sub nodes. For this purpose the method patch can be used. The tab **Patch** allows to test this method. 
+
+Prepare your database as follow:
 
