@@ -3,10 +3,10 @@ For your first steps with the _Firebase for Delphi Library_ this documentation c
 ## Be familiarly with Firebase
 
 A good starting point is the documentation from _Google_:
-https://firebase.google.com/docs .
+https://firebase.google.com/docs.
 
 Before you can use this library, you need your own _Firebase_ project. For this purpose create a test project in the _Firebase Console_ at
-https://console.firebase.google.com .
+https://console.firebase.google.com.
 
 For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.  
 
@@ -33,7 +33,7 @@ The FB4D library bases on the JOSE sub library which needs the _OpenSSL_ crypto 
 ### Start the Application and Register your first User
 
 You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
-Afterwards enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As result you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 character length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
+Afterwards enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As result you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
 
 It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see now the new created user in the table _Authentication/Users_ after pressing the reload button.
 
@@ -47,5 +47,10 @@ The button **User Data** retrieves detail information of the signed in user (e.g
 
 If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can login without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
 
+## The first Steps in the Real Time Database
 
+The description assumes that your real time database is empty and the access rules for write and read are unrestricted. This is always the case for a new created _Firebase_ project. Data in the _Firebase Realtime Database_ is stored as JSON objects. For more information see https://firebase.google.com/docs/database/web/structure-data.
 
+### Write your first JSON Node
+
+In the tab **Real Time DB**, the field **Database Path** addresses the top node for all operations on this tab. The path delimiter / can be used as usual for nested structures.
