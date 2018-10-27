@@ -1,1 +1,9 @@
-This chapter explains the synchronous and asynchronous call types and explains their application.
+This chapter explains the synchronous and asynchronous call types and describes their application.
+
+## Introduction
+
+Most of the interface methodes are provided two times, once for synchronous and once for asynchronous calls. While the synchronous calls waits for the REST response and returns the answer directly to the caller, the asynchronous calls starts a REST request only and return immediately to the caller thread. When later the REST response arrives a call back function will be started. Asynchronous methods are required for calls from the mainthread within the GUI application. The simpler synchronous methods are limited to usage within background threads and GUI less services.
+
+## Parameters of Asynchronous Methods
+
+Asynchronous Methods requires always two call back pointers for methods of a class. While the first call back will be used in success case the second call back is for error cases.
