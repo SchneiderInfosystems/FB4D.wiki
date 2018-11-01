@@ -15,3 +15,6 @@ The current version of the library supports only one pending call per method. It
 ## Parameters of Synchronous Functions
 
 Synchronous function-methods returns the result from the _Firebase_ either as JSON object or as interface to a data class of the FB4D library (e.g. _IFirestoreDocuments_ for queries from the _Firestore_ database). Synchronous methods are named with the extension **Synchronous** while the default asynchronous methods do not have an extension.
+
+# Realtime Database vs. Firestore
+
