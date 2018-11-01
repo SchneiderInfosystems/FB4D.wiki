@@ -18,4 +18,12 @@ Synchronous function-methods returns the result from the _Firebase_ either as JS
 
 # Realtime Database vs. Firestore
 
+The _FB4D_ library supports both generation of Non-SQL Firebase database but there is one important difference: 
+Because the current beta version of _Firestore_ does not has a _REST-API_ for notification to data changes this function is also not offered in the _FB4D_ library. 
+
+For the _real time database_, the library _FB4D_ offers a listening method that opens a long running _REST_ call. 
+The only limitation of the current version of _FB4D_ is a consequence of a bug in the underlying Delphi component _THTTPClient_. A long-time running call cannot be stopped without receiving of new data from the _Firebase_ server.
+That is why the _FB4D_ brings a built-in workaround which sends a data change to _Firebase_ before the listener can be stopped.
+
+For more information about the differences see also the _Google Firebase Documentation_:
 [Firebase documentation about RT DB vs. Firestore](https://firebase.google.com/docs/database/rtdb-vs-firestore)
