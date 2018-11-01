@@ -18,3 +18,4 @@ Synchronous function-methods returns the result from the _Firebase_ either as JS
 
 # Realtime Database vs. Firestore
 
+[Firebase documentation about RT DB vs. Firestore](https://firebase.google.com/docs/database/rtdb-vs-firestore)
