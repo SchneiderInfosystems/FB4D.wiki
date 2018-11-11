@@ -20,9 +20,19 @@ For first tests enable at least the Email/Password provider.
 
 ## Start with the Delphi Project DemoFB4D
 
-This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library. 
+This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library.
+ 
+### Clone the GIT Repository
 
-### Build the Application DemoFB4B.exe
+After cloning the git hub repository you have to initalize the JOSE sub module.
+
+For this purpose you can use the following git bash commands:
+```bash
+$ git clone https://github.com/SchneiderInfosystems/FB4D.git
+$ cd FB4D
+$ git submodule update --init --recursive
+```
+## Build the Application DemoFB4B.exe
 
 Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As default the project will be built as _Windows 32_ application in _Debug_ configuration. 
 
