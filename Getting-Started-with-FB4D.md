@@ -49,7 +49,7 @@ It is recommended to keep the _Firebase Console_ open while you do your first st
 
 ### Second run of the Application ###
 
-In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\ **UserName**\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
+In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\\\<UserName>\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
 
 The button **Reset Password** advices _Firebase_ to send an email to the entered email address in order to renew the password by a _Google_ service.
 
@@ -113,4 +113,4 @@ The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfort
 
 ## First steps with the Storage
 
-The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_. 
+The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving. 
