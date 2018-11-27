@@ -3,3 +3,4 @@ Content of this Wiki
 * [Fundamental principles in FB4D and Firebase](Fundamental-principles-in-FB4D-and-Firebase)
 * [Project settings for FB4D](Project-settings-for-FB4D)
 * Reference guide to _FB4D_ interface (Work in progress)
+![Logo FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/logoFB4D.png)
