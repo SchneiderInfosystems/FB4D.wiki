@@ -1,17 +1,25 @@
 # FB4D Interface Reference
 
-This document describes all **FB4D** class interfaces locatable in the unit FB4D.Interfaces.
+This document describes all **FB4D** class interfaces locatable in the unit _FB4D.Interfaces_. To simplify the interface description the synchronous method call will be described only. The asynchronous method requires the same parameters together with two call back methods for success and failure situation. Keep in mind that for asynchronous calls the caller class must be alive as long the call is ongoing.
 
 ## Interfaces for Firebase Authentication
 
-This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_.
+Before you can addressing any other _Firebase Service_ every application has to call the _Firebase Authentication Service_ in order to get an authentication token.
+ 
+### Interface _IFirebaseAuthentication_
+
+This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as parameter .
 
 ```
 constructor TFirebaseAuthentication.Create(const ApiKey: string);
 ```
 
-### Interface _IFirebaseAuthentication_
+The function _SignUpWithEMailAndPasswords_ lets do the self registering of the users with an email address and a personal password. In case of success the method returns an instance of _IFirebaseUser_. If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
 
+```
+function SignUpWithEmailAndPasswordSynchronous(const Email,
+  Password: string): IFirebaseUser;
+```
 ### Interface _IFirebaseUser_
 
 ### Interface _ITokenJWT_
@@ -55,8 +63,9 @@ The class _TFirebaseRequest_ in the unit _FB4D.Request_ implements this class fo
 The constructor for _TFirebaseRequest_ expects the base URI of the _Firebase Service_. The _RequestID_ is for asynchronous calls to identify the request within the callback functions. For synchronous calls the _RequestID_ is not required. Most _Firebase Service_ expects authentication. For this purpose the _IFirebaseAuthentication_ is used.
  
 ```
-    constructor TFirebaseRequest.Create(const BaseURI: string; const RequestID: string = '';
-      Auth: IFirebaseAuthentication = nil);
+constructor TFirebaseRequest.Create(const BaseURI: string; 
+  const RequestID: string = '';
+  Auth: IFirebaseAuthentication = nil);
 ```
 ### Interface _IFirebaseResponse_
 
