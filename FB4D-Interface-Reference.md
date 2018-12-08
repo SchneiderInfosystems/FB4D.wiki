@@ -4,46 +4,49 @@ This document describes all **FB4D** class interfaces locatable in the unit FB4D
 
 ## Interfaces for Firebase Authentication
 
-### IFirebaseAuthentication
+### Interface _IFirebaseAuthentication_
 
-### IFirebaseUser
+### Interface _IFirebaseUser_
 
-### ITokenJWT
+### Interface _ITokenJWT_
 
 ## Interfaces for Real Time Database 
 
-### IRealTimeDB
+### Interface _IRealTimeDB_
 
-### IFirebaseEvent
+### Interface _IFirebaseEvent_
 
 ## Interfaces for Firestore (Beta) Database
 
-### IFirestoreDatabase
+### Interface _IFirestoreDatabase_
 
-### IQueryFilter
+### Interface _IQueryFilter_
 
-### IStructuredQuery
+### Interface _IStructuredQuery_
 
-### IFirestoreDocument
+### Interface _IFirestoreDocument_
 
-### IFirestoreDocuments
+### Interface _IFirestoreDocuments_
 
 ## Interface for Firebase Functions
 
-### IFirebaseFunctions 
+### Interface _IFirebaseFunctions_ 
 
 ## Interface for Firebase Storage
 
-### IFirebaseStorage
+### Interface _IFirebaseStorage_
 
-### IStorageObject
+### Interface _IStorageObject_
 
 ## Interfaces for common Firebase REST API 
 
-This interfaces are mostly library internal used. 
+These two interfaces are mostly library internal used. 
 
-### IFirebaseResponse
+### Interface _IFirebaseRequest_
 
-### IFirebaseRequest
+The class _TFirebaseRequest_ of the unit _FB4D.Request_ implements this class for send synchronous and asynchronous REST API requests to all _Firebase Services_.
+
+### Interface _IFirebaseResponse_
+
 
 
