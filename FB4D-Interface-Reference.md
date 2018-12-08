@@ -27,6 +27,11 @@ After initial registration, the user can re-login using his e-mail address and p
 function SignInWithEmailAndPasswordSynchronous(const Email,
   Password: string): IFirebaseUser;
 ```
+If the user has lost their password, they can request an email from the Firebase Authentication Service in order to get link for entering a new password. 
+
+```
+procedure SendPasswordResetEMailSynchronous(const Email: string);
+```
 
 For non-security-sensitive applications, an anonymous login by the following method can also be used.
 ```
@@ -40,6 +45,17 @@ function FetchProvidersForEMailSynchronous(const EMail: string;
   Strings: TStrings): boolean;
 ```
 
+The next function retrieves details of the profile of the signed-in user.
+ 
+```
+function GetUserDataSynchronous: TFirebaseUserList;
+```
+
+The next method allows the user to change elements of his profile. To simplify the interface, only one method was provided. It allows to change 4 independent parameters of the user profile at once. For parameters that you do not want to change, simply pass an empty parameter string.
+
+```
+procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, PhotoURL: string);
+```
 ### Interface _IFirebaseUser_
 
 ### Interface _ITokenJWT_
