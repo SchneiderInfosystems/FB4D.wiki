@@ -20,6 +20,26 @@ The function _SignUpWithEMailAndPasswords_ lets do the self registering of the u
 function SignUpWithEmailAndPasswordSynchronous(const Email,
   Password: string): IFirebaseUser;
 ```
+
+After initial registration, the user can re-login using his e-mail address and password using the  _SignInWithEmailAndPassword_ method.
+
+```
+function SignInWithEmailAndPasswordSynchronous(const Email,
+  Password: string): IFirebaseUser;
+```
+
+For non-security-sensitive applications, an anonymous login by the following method can also be used.
+```
+function SignInAnonymouslySynchronous: IFirebaseUser;
+```
+
+To check whether an email address is already registered, the method _FetchProvidersForEMail_ can be used. It returns true if the email is already registered. Furthermore, the string list contains the provider names of the applied authentication methods.
+
+```
+function FetchProvidersForEMailSynchronous(const EMail: string;
+  Strings: TStrings): boolean;
+```
+
 ### Interface _IFirebaseUser_
 
 ### Interface _ITokenJWT_
