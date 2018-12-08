@@ -54,13 +54,37 @@ function GetUserDataSynchronous: TFirebaseUserList;
 The next method allows the user to change elements of his profile. To simplify the interface, only one method was provided. It allows to change 4 independent parameters of the user profile at once. For parameters that you do not want to change, simply pass an empty parameter string.
 
 ```
-procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, PhotoURL: string);
+procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, 
+  PhotoURL: string);
 ```
+
+The token obtained by the sign-in process usually expires after one hour. FB4D offers automated token renewal on all Firebase services. For a manual token renewal the following function returns true if the token was refreshed:
+```
+function CheckAndRefreshTokenSynchronous: boolean;
+```
+To simplify the asynchronous method call, the check function has been omitted here. For the previous expiration check you can call the getter function _NeedTokenRefresh_. It compares the expiration time of the token with the current time of the Firebase server.
+```
+procedure RefreshToken(OnTokenRefresh: TOnTokenRefresh;
+  OnError: TOnRequestError);
+```
+
+The REST API  of the _Firebase Authentication Service_ does not provide logoff functionality. Therefore, the next method sets the internal class states to "logged out" only.
+```
+procedure SignOut;
+```
+
+The interface _IFirebaseAuthentication_ provides with the `function Authenticated: boolean` an easy check if the user is signed-in.
+
+For retrieving the token as string call the function _Token_. In order to extract the token's headers and claims FB4D can return by _TokenJWT_ an instance of _ITokenJWT_. The expiration timestamp of the token can be get by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose an additional _RefreshToken_ will be sent to the authentication service.
+
 ### Interface _IFirebaseUser_
+
+_Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
 
 ### Interface _ITokenJWT_
 
 ## Interfaces for Real Time Database 
+
 
 ### Interface _IRealTimeDB_
 
@@ -88,9 +112,9 @@ procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, PhotoURL:
 
 ### Interface _IStorageObject_
 
-## Interfaces for common Firebase REST API 
+## Interfaces for access the Firebase REST API 
 
-These two interfaces are mostly library internal used. 
+These two interfaces are ordinarily used internally in the library only. 
 
 ### Interface _IFirebaseRequest_
 
