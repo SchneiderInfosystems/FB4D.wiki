@@ -8,7 +8,7 @@ Before you can addressing any other _Firebase Service_ every application has to 
  
 ### Interface _IFirebaseAuthentication_
 
-This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as parameter .
+This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as parameter.
 
 ```
 constructor TFirebaseAuthentication.Create(const ApiKey: string);
@@ -79,12 +79,98 @@ For retrieving the token as string call the function _Token_. In order to extrac
 
 ### Interface _IFirebaseUser_
 
-_Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
+This interface provides only getter functions that are used to retrieve details of the user profile and the access token.
+
+#### Get User Identification **UID** 
+
+To identify a user, Firebase defines the **UID** as a random string of 28 characters of the following alphabet:
+```
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 
+```
+
+#### Get EMail Address
+
+Check if an email address exists:
+```    
+function IsEMailAvailable: boolean;
+```
+Check whether the email is for an existing account:
+```   
+function IsEMailRegistered: TThreeStateBoolean;
+```
+Returns true if the user's email is verified:
+```
+function IsEMailVerified: TThreeStateBoolean;
+```
+Retrieve the email address of the user:
+```
+function EMail: string;
+```
+
+#### Get User Display Name
+
+Normally, the user's display name allows the user to choose freely and is used for display within an application (for example, a chat). Note that Firebase does not ensure that there is only one user with the same name for this field.
+
+```
+function IsDisplayNameAvailable: boolean;
+function DisplayName: string;
+```
+
+#### Get Photo URL for User Avatar or Photo
+
+To identify the user via a photo or avatar the PhotoURL can be used:
+```
+function IsPhotoURLAvailable: boolean;
+function PhotoURL: string;
+```
+#### Get User Account State and Timestamps
+Returns true if the user account was disabled:
+```
+function IsDisabled: TThreeStateBoolean;
+```
+Returns true if the user new created:
+```
+function IsNewSignupUser: boolean;
+```
+Is the timestamp of the last login available?
+```
+function IsLastLoginAtAvailable: boolean;
+```
+Timestamp of the last login:
+```
+function LastLoginAt: TDateTime;
+```
+When was the user registered in _Firebase_?
+```
+function IsCreatedAtAvailable: boolean;
+function CreatedAt: TDateTime;
+```    
+#### Get Token Details and Claim Fields
+
+Return the access token as string:
+```
+function Token: string;
+```
+When will the access token be expired:
+```
+function ExpiresAt: TDateTime;
+````
+In order to refresh the access token without to re-sign-in the refresh-token needs to be send to the _Firebase Authentication Service_. This will be done usually automatically within the FB4D. For getting the refresh token use the following function:
+```
+function RefreshToken: string;
+```
+The following functions are available only when the conditional compiling switch _TOKENJWT_ is defined. For more details see the next chapter _ITokenJWT_    
+```
+function TokenJWT: ITokenJWT;
+function ClaimFieldNames: TStrings;
+function ClaimField(const FieldName: string): TJSONValue;
+```
 
 ### Interface _ITokenJWT_
 
-## Interfaces for Real Time Database 
+_Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
 
+## Interfaces for Real Time Database 
 
 ### Interface _IRealTimeDB_
 
