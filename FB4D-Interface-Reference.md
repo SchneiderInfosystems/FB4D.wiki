@@ -174,7 +174,7 @@ function ClaimField(const FieldName: string): TJSONValue;
 
 ### Interface _ITokenJWT_
 
-This interface is implemented in the unit _FB4D.OAuth_ but usually you do not need to create an instance of this class by yourself because you get an object with this interface in by the getter method _IFirebaseAuthentication.TokenJWT_.
+This interface is implemented in the unit _FB4D.OAuth_ but usually you do not need to create an instance of this class by yourself because you get an object with this interface by the getter method _IFirebaseAuthentication.TokenJWT_.
 
 With the `VerifySignature: boolean` method, the _FB4D_ library offers you to proof cryptographically the authenticity of the token by checking the signature of the token with Google's public key. For this purpose _FB4D_ loads a _X509_ certificate from the Google web services and extracts the public key from the certificate. 
 
