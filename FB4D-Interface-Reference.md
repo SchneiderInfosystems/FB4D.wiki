@@ -183,6 +183,11 @@ For this complex cryptographic functions the _FB4D_ uses the _OpenSSL_ library. 
 
 Because the deployment of the _OpenSSL_ library files is on some platforms a little bit tricky and not all projects requires this high security level in order to prevent a man-in-the-middle-attack you have to define the condition compiling switch `TOKENJWT`  in order to get an object with the method _IFirebaseAuthentication.TokenJWT_. If this compiler switch is not defined the _IFirebaseAuthentication.TokenJWT_ will be returning always `nil` and you do not need to deploy any _OpenSSL_ library files.
 
+The next two functions returns the header and the claim part of the _JWTToken_:
+```
+function GetHeader: TJWTHeader
+function GetClaims: TJWTClaims
+```
 ## Interfaces for Real Time Database 
 
 _Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
