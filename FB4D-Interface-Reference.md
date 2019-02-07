@@ -58,6 +58,12 @@ procedure ChangeProfileSynchronous(const EMail, Password, DisplayName,
   PhotoURL: string);
 ```
 
+For users who want to remove their self-registered account again, the following method is available. Keep in mind that the Firebase Rest API does not provide a function to delete foreign user accounts, because there is no concept of an administrator user level available, as the Firebase Console does. Of course you can built an own access level on the top of the firebase user by creating an own user collection. Than you are also able to introduce this additional access level into the user token claim in order to build a secure access concept. But this requires own data structures and Firebase functions which follows your user access concept.
+
+```
+procedure DeleteCurrentUserSynchronous;
+```
+
 The token obtained by the sign-in process usually expires after one hour. FB4D offers automated token renewal on all Firebase services. For a manual token renewal the following function returns true if the token was refreshed:
 ```
 function CheckAndRefreshTokenSynchronous: boolean;
