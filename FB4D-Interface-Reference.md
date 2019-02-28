@@ -202,7 +202,7 @@ _Rom was not built in one day. That is why this chapter and the followings are s
 
 ### Interface _IFirebaseEvent_
 
-## Interfaces for Firestore (Beta) Database
+## Interfaces for Firestore Database
 
 ### Interface _IFirestoreDatabase_
 
@@ -214,15 +214,31 @@ var
 begin
   Database := TFirestoreDatabase.Create(<ProjectID: string>, <IFirebaseAuthentication>);
 ```
-The method _IFirestoreDatabase.RunQuery_ allows to retrieve data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As parameter an instance to a [structured query](#interface-istructuredquery) is expected.
+The method _IFirestoreDatabase.RunQuery_ allows to retrieve data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As parameter an instance to a [structured query](#interface-istructuredquery) is expected. It returns by [_IFirestoreDocuments_](#interface-_ifirestoredocuments) a list of documents that contains usually just one document.
 
 ```
 function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocuments;
 ```
 
+### Interface _IStructuredQuery_
+
+This interface allows to create a query for retrieve data from the _Firestore Database_. The interface will be created by the class function ``TStructuredQuery.CreateForCollection`` in the unit _FB4D.Firestore_. 
+
+The following sample shows how simple a query can build for retrieve all nodes of _MyCollection_ that contains a sub node _MyValue_ which fits to the content in the string variable _SeachValue_.
+
+```
+var
+  Database: IFirestoreDatabase;
+begin
+  Database := TFirestoreDatabase.Create(<ProjectID>, <IFirebaseAuthentication>);
+  Database.RunQuery(
+    TStructuredQuery.CreateForCollection('MyCollection').QueryForFieldFilter(
+      TQueryFilter.StringFieldFilter('MyValue', woEqual, SearchValue:string)),
+    OnDocuments, OnRequestError);
+```
+
 ### Interface _IQueryFilter_
 
-### Interface _IStructuredQuery_
 
 ### Interface _IFirestoreDocument_
 
