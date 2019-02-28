@@ -239,7 +239,7 @@ begin
     OnDocuments, OnRequestError);
 ```
 
-The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical and operator.
+The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical _And_ operator.
 
 ### Interface _IQueryFilter_
 
