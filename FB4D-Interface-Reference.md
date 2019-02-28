@@ -239,6 +239,8 @@ begin
     OnDocuments, OnRequestError);
 ```
 
+The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical and operator.
+
 ### Interface _IQueryFilter_
 
 
