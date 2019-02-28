@@ -224,7 +224,9 @@ function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocum
 
 This interface allows to create a query for retrieve data from the _Firestore Database_. The interface will be created by the class function ``TStructuredQuery.CreateForCollection`` in the unit _FB4D.Firestore_. 
 
-The following sample shows how simple a query can build for retrieve all nodes of _MyCollection_ that contains a sub node _MyValue_ which fits to the content in the string variable _SeachValue_.
+This interface supports a fluent interface design. That is why the methods _QueryForFieldFilter_ and _QueryForCompositeFilter_ can be called in cascades because they returns the caller interface for adding a next query. 
+
+The following sample illustrates how simple a query can build for retrieve all nodes of _MyCollection_ that contains a sub node _MyValue_ which fits to the content in the string variable _SearchValue_.
 
 ```
 var
