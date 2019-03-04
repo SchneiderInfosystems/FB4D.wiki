@@ -255,6 +255,7 @@ The following example shows a simple composite query for the search term: _(MyAt
        TQueryFilter.BooleanFieldFilter('MyVal', woLessThan, 5.0)]),
     OnDocuments, OnRequestError)
 ```
+Because the Delphi class interface uses automatic reference counting _ARC_ you do not need manually to get free the created instances of _IQueryFilter_ and _IStructuredQuery_. This enables the high efficent fluent design.
 
 ### Interface _IQueryFilter_
 
@@ -276,7 +277,7 @@ This interface allows to create a filter query for build a structured query in o
     class function TimestampFieldFilter(const WhereFieldPath: string;
       WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
 ```
-You need nothing else than this class functions from this interface. Because the Delphi class interface uses automatic reference counting _ARC_ you do not need manually to get free the created instances of _IQueryFilter_ and _IStructuredQuery_. This enables the high efficent fluent design.
+You need nothing else than this class functions from this interface. 
 
 ### Interface _IFirestoreDocument_
 
