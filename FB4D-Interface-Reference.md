@@ -235,9 +235,13 @@ begin
   Database := TFirestoreDatabase.Create(<ProjectID>, <IFirebaseAuthentication>);
   Database.RunQuery(
     TStructuredQuery.CreateForCollection('MyCollection').QueryForFieldFilter(
-      TQueryFilter.StringFieldFilter('MyValue', woEqual, SearchValue:string)),
+      TQueryFilter.StringFieldFilter('MyAttribute', woEqual, SearchValue:string)),
     OnDocuments, OnRequestError);
 ```
+
+The above query fits to the follwing demo data. For a SearchValue _red_ the document with the ID _2MPuHwXjoMUuVeU9f34e _will be returned:
+
+![Firebase console shows demo data for example query ](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreExampleCollection.png)
 
 The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical _And_ operator.
 
