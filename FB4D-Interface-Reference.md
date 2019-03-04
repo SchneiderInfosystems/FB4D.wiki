@@ -227,37 +227,37 @@ The method _Get_ retrieves one distinct document from a collection.
 
 The method _CreateDocument_ allows to create an empty new document for a given document path.
 ```
-    function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
-      QueryParams: TDictionary<string, string> = nil): IFirestoreDocument
+  function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
+    QueryParams: TDictionary<string, string> = nil): IFirestoreDocument
 ```
 
 The method _InsertOrUpdateDocument_ allows to store a complete document with set of fields. In case the document for the given _DocumentPath_ exists already this method overwrites the entire document.
 
 ```
-function InsertOrUpdateDocumentSynchronous(
-      DocumentPath: TRequestResourceParam; Document: IFirestoreDocument;
-      QueryParams: TQueryParams = nil): IFirestoreDocument;
+  function InsertOrUpdateDocumentSynchronous(
+    DocumentPath: TRequestResourceParam; Document: IFirestoreDocument;
+    QueryParams: TQueryParams = nil): IFirestoreDocument;
 ```
 
 The method _PatchDocument_ allows to update only some fields of a document. For this purpuse the parameter _UpdateMask_ contains the list of fields which shall be overwriten from the given _DocumentPart_. The method returns the entire updated document.
 
 ```
-    function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
-      DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
-      Mask: TStringDynArray = []): IFirestoreDocument;
+  function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
+    DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
+    Mask: TStringDynArray = []): IFirestoreDocument;
 ```
 
 The method _Delete_ allows to delete a distinct document in a collection.
 
 ```
-    function DeleteSynchronous(Params: TRequestResourceParam; QueryParams: TQueryParams = nil): IFirebaseResponse;
+  function DeleteSynchronous(Params: TRequestResourceParam; QueryParams: TQueryParams = nil): IFirebaseResponse;
 ```
 The status in the respose informs if the deletion was successfully done.
 
 The method _IFirestoreDatabase.RunQuery_ allows to retrieve data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As parameter an instance to a [structured query](#interface-istructuredquery) is expected. It returns by [_IFirestoreDocuments_](#interface-_ifirestoredocuments) a list of documents that contains usually just one document.
 
 ```
-function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocuments;
+  function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocuments;
 ```
 
 ### Interface _IStructuredQuery_
@@ -301,20 +301,20 @@ Because the Delphi class interface uses automatic reference counting _ARC_ you d
 This interface allows to create a filter query for build a structured query in order to retrieve data from the _Firestore Database_. The interface will be created by the following class functions for all supported field types. 
 
 ```
-    class function IntegerFieldFilter(const WhereFieldPath: string;
-      WhereOperator: TWhereOperator; WhereValue: integer): IQueryFilter;
+  class function IntegerFieldFilter(const WhereFieldPath: string;
+    WhereOperator: TWhereOperator; WhereValue: integer): IQueryFilter;
 
-    class function DoubleFieldFilter(const WhereFieldPath: string;
-      WhereOperator: TWhereOperator; WhereValue: double): IQueryFilter;
+  class function DoubleFieldFilter(const WhereFieldPath: string;
+    WhereOperator: TWhereOperator; WhereValue: double): IQueryFilter;
 
-    class function StringFieldFilter(const WhereFieldPath: string;
-      WhereOperator: TWhereOperator; const WhereValue: string): IQueryFilter;
+  class function StringFieldFilter(const WhereFieldPath: string;
+    WhereOperator: TWhereOperator; const WhereValue: string): IQueryFilter;
 
-    class function BooleanFieldFilter(const WhereFieldPath: string;
-      WhereOperator: TWhereOperator; WhereValue: boolean): IQueryFilter;
+  class function BooleanFieldFilter(const WhereFieldPath: string;
+    WhereOperator: TWhereOperator; WhereValue: boolean): IQueryFilter;
 
-    class function TimestampFieldFilter(const WhereFieldPath: string;
-      WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
+  class function TimestampFieldFilter(const WhereFieldPath: string;
+    WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
 ```
 You need nothing else than this class functions from this interface. 
 
