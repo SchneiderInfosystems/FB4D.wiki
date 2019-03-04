@@ -245,8 +245,37 @@ The above query fits to the follwing demo data. For a SearchValue _red_ the docu
 
 The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical _And_ operator.
 
+The following example shows a simple composite query for the search term: _(MyAttribute='red') and (MyVal <= 5.0)_
+
+```
+  Database.RunQuery(
+    TStructuredQuery.CreateForCollection('MyCollection').QueryForCompositeFilter(
+      coAnd,
+      [TQueryFilter.StringFieldFilter('MyAttribute', woEqual, 'red'),
+       TQueryFilter.BooleanFieldFilter('MyVal', woLessThan, 5.0)]),
+    OnDocuments, OnRequestError)
+```
+
 ### Interface _IQueryFilter_
 
+This interface allows to create a filter query for build a structured query in order to retrieve data from the _Firestore Database_. The interface will be created by the following class functions for all supported field types. 
+
+```
+    class function IntegerFieldFilter(const WhereFieldPath: string;
+      WhereOperator: TWhereOperator; WhereValue: integer): IQueryFilter;
+
+    class function DoubleFieldFilter(const WhereFieldPath: string;
+      WhereOperator: TWhereOperator; WhereValue: double): IQueryFilter;
+
+    class function StringFieldFilter(const WhereFieldPath: string;
+      WhereOperator: TWhereOperator; const WhereValue: string): IQueryFilter;
+
+    class function BooleanFieldFilter(const WhereFieldPath: string;
+      WhereOperator: TWhereOperator; WhereValue: boolean): IQueryFilter;
+
+    class function TimestampFieldFilter(const WhereFieldPath: string;
+      WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
+```
 
 ### Interface _IFirestoreDocument_
 
