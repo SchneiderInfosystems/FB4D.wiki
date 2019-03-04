@@ -217,7 +217,8 @@ begin
 
 The method _Get_ retrieves one distinct document from a collection.
 ```
-  function GetSynchronous(Params: TRequestResourceParam; QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
+  function GetSynchronous(Params: TRequestResourceParam; 
+    QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
 ```
   The following examples shows how a document with given document ID can be retrieved by using the asynchronous _Get_ method:
  
@@ -250,7 +251,8 @@ The method _PatchDocument_ allows to update only some fields of a document. For 
 The method _Delete_ allows to delete a distinct document in a collection.
 
 ```
-  function DeleteSynchronous(Params: TRequestResourceParam; QueryParams: TQueryParams = nil): IFirebaseResponse;
+  function DeleteSynchronous(Params: TRequestResourceParam; 
+    QueryParams: TQueryParams = nil): IFirebaseResponse;
 ```
 The status in the respose informs if the deletion was successfully done.
 
