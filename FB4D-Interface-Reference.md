@@ -266,9 +266,9 @@ function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocum
 
 This interface allows to create a query for retrieve data from the _Firestore Database_. The interface will be created by the class function ``TStructuredQuery.CreateForCollection`` in the unit _FB4D.Firestore_. 
 
-This interface supports a fluent interface design. That is why the methods _QueryForFieldFilter_ and _QueryForCompositeFilter_ can be called in cascades because they returns the caller interface for adding a next query. 
+This interface supports a fluent interface design. That is why the methods ``QueryForFieldFilter`` and ``QueryForCompositeFilter`` can be called in cascades because they returns the caller interface for adding a next query. 
 
-The following sample illustrates how simple a query can build for retrieve all nodes of _MyCollection_ that contains a sub node _MyValue_ which fits to the content in the string variable _SearchValue_.
+The following sample illustrates how simple a query can build for retrieve all nodes of ``MyCollection`` that contains a sub node ``MyValue`` which fits to the content in the string variable ``SearchValue``.
 
 ```
 var
@@ -280,13 +280,13 @@ begin
     OnDocuments, OnRequestError);
 ```
 
-The above query fits to the follwing demo data. For a SearchValue _red_ the document with the ID _2MPuHwXjoMUuVeU9f34e _will be returned:
+The above query fits to the follwing demo data. For a ``SearchValue``  ``red`` the document with the ID _2MPuHwXjoMUuVeU9f34e_ will be returned:
 
 ![Firebase console shows demo data for example query ](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreExampleCollection.png)
 
 The method ``QueryForCompositeFilter`` allows to combine several _IQueryFilter_ by applying the logical _And_ operator.
 
-The following example shows a simple composite query for the search term: _(MyAttribute='red') and (MyVal <= 5.0)_
+The following example shows a simple composite query for the search term: ``(MyAttribute='red') and (MyVal <= 5.0)``
 
 ```
 Database.RunQuery(
