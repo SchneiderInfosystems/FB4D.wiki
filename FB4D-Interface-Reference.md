@@ -214,6 +214,18 @@ var
 begin
   Database := TFirestoreDatabase.Create(<ProjectID: string>, <IFirebaseAuthentication>);
 ```
+
+The method _Get_ retrieves one distinct document from a collection.
+```
+  function IFirestoreDatabase.GetSynchronous(Params: TRequestResourceParam; QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
+```
+  The following examples shows how a docment with given document ID can be retrieven by using the asynchrouns _Get_ method:
+ 
+```
+ Database.Get(['MyCollection', DocumentID: string], nil, OnDocuments, OnError); 
+```
+
+
 The method _IFirestoreDatabase.RunQuery_ allows to retrieve data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As parameter an instance to a [structured query](#interface-istructuredquery) is expected. It returns by [_IFirestoreDocuments_](#interface-_ifirestoredocuments) a list of documents that contains usually just one document.
 
 ```
@@ -232,7 +244,6 @@ The following sample illustrates how simple a query can build for retrieve all n
 var
   Database: IFirestoreDatabase;
 begin
-  Database := TFirestoreDatabase.Create(<ProjectID>, <IFirebaseAuthentication>);
   Database.RunQuery(
     TStructuredQuery.CreateForCollection('MyCollection').QueryForFieldFilter(
       TQueryFilter.StringFieldFilter('MyAttribute', woEqual, SearchValue:string)),
