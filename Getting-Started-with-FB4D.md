@@ -127,6 +127,10 @@ Each user writes and reads his own node underneath the root node by using a path
   }
 }
 ```
+
+These rules matches to the _Firebase Realtime Database_ structure:
+
+![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
 ## First steps with the new Firestore Database
