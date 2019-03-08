@@ -318,7 +318,7 @@ class function BooleanFieldFilter(const WhereFieldPath: string;
 class function TimestampFieldFilter(const WhereFieldPath: string;
   WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
 ```
-You need nothing else than this class functions from this interface. 
+You need nothing else than these class functions from the interface _IQueryFilter_. 
 
 ### Interface _IFirestoreDocument_
 
