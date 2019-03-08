@@ -113,7 +113,7 @@ To limit read and write access to nodes in the real-time database, you need to u
 [firebase.google.com/docs/database/security](https://firebase.google.com/docs/database/security/?authuser=0)
 
 A typical system requirement would be to restrict the access to nodes based on the logged in user ID. This solution is recommended and explained in the second sample project _CloudClipboard_. Before you can run this project, you must set up the following access rules for your _Real-time Database_ in the _Firebase Console_. 
-Each user writes and reads his own node underneath the root node. E.g. for the project _CloudClipboard_ the path for the user nodes is `/cb/<UID>/` by using the following rules:
+Each user writes and reads his own node underneath the root node by using a path that includes the own user ID (_uid_). E.g. for the project _CloudClipboard_ the path for the user nodes is `/cb/<$uid>` by using the following rules:
 
 ```
 {
