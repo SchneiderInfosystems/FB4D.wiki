@@ -112,7 +112,8 @@ The button **Notify Event Handler** installs a handler and the button **Stop Eve
 To limit read and write access to nodes in the real-time database, you need to understand the concept of _Firebase Access Rules_. For a good starting point, see the _Firebase Documentation_: 
 [firebase.google.com/docs/database/security](https://firebase.google.com/docs/database/security/?authuser=0)
 
-A typical system requirement would be to restrict the access to nodes based on the logged in user ID. This solution is recommended and explained in the second sample project _CloudClipboard_. Before you can run this project, you must set up the following access rules for your _Real-time Database_ in the _Firebase Console_. 
+A typical system requirement would be to restrict the access to nodes based on the logged in user ID. This solution is recommended and explained in the second sample project _CloudClipboard_. Before you can run this project, you must set up the access rules for your _Real-time Database_ in the _Firebase Console_. 
+
 Each user writes and reads his own node underneath the root node by using a path that includes the own user ID (_uid_). E.g. for the project _CloudClipboard_ the path for the user nodes is `/cb/<$uid>` by using the following rules:
 
 ```
