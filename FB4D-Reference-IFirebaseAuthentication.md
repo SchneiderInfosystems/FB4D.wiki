@@ -6,7 +6,7 @@ This interface provides all functions for accessing the _Firebase Authentication
 constructor TFirebaseAuthentication.Create(const ApiKey: string);
 ```
 
-The function _SignUpWithEMailAndPasswords_ lets do the self registering of the users with an email address and a personal password. In case of success the method returns an object for the interface [_IFirebaseUser_](#interface-ifirebaseuser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
+The function _SignUpWithEMailAndPasswords_ lets do the self registering of the users with an email address and a personal password. In case of success the method returns an object for the interface [_IFirebaseUser_](FB4D-Reference-IFirebaseUser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
 
 ```
 function SignUpWithEmailAndPasswordSynchronous(const Email,
