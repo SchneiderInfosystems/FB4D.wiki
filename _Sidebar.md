@@ -3,18 +3,24 @@
 [Project Settings](Project-settings-for-FB4D)
 
 [Interface Reference](FB4D-Interface-Reference)
-* [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
->* [_IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
->* [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
->* [_ITokenJWT_](FB4D-Reference-ITokenJWT)
-* [Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
-* [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
->* [_IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
->* [_IStructuredQuery_](FB4D-Reference-IStructuredQuery)
->* [_IQueryFilter_](FB4D-Reference-IQueryFilter)
->* [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
-* [Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
-* [Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
-* [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
+
+[Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
+* [_IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
+* [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
+* [_ITokenJWT_](FB4D-Reference-ITokenJWT)
+
+[Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
+
+[Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
+* [_IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
+* [_IStructuredQuery_](FB4D-Reference-IStructuredQuery)
+* [_IQueryFilter_](FB4D-Reference-IQueryFilter)
+* [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
+
+[Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
+
+[Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
+
+[General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
 
 
