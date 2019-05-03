@@ -67,7 +67,7 @@ In the tab **Real Time DB**, the field **Database Path** addresses the top node 
 
 Before you can write the first JSON node change to sub tab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** in order to to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real Time Database** you should see a first tree for the stored _TestNode_.
 
-Now add a sub node by chaning the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
+Now add a sub node by changing the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
 [Synchronous vs Asynchronous Method Calls](Synchronous-vs-Asynchronous-Method-Calls).
 
 Now the _Firebase Console_ shows the nested JSON nodes.
@@ -134,13 +134,17 @@ These rules matches to the following _Firebase Realtime Database_ structure:
 ![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
-## First steps with the new Firestore Database
+## First steps with the new _Firestore Database_
 
 The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
 
 With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. 
 
 In a second step you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the option _Create Complex Doc_ unticked.
+
+![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
+
+As next tick the checkbox _Create Complex Doc_ and click the button _Insert/Update Doc_ again. Inspect in the console a same document that contains now all field types of the _Firestore_.
 
 ## First steps with the Storage
 
