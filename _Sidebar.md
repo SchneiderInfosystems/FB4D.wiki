@@ -16,6 +16,7 @@
 * [_IStructuredQuery_](FB4D-Reference-IStructuredQuery)
 * [_IQueryFilter_](FB4D-Reference-IQueryFilter)
 * [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
+* [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
 [Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
 
