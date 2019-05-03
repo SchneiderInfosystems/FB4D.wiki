@@ -44,7 +44,7 @@ IFirestoreDocument = interface(IInterface)
   procedure AddOrUpdateField(const FieldName: string; Val: TJSONValue);
   procedure AddOrUpdateField(Field: TJSONPair); overload;
 ```
-The first method expects in the second param `Val` the field body as TJSONObject (which is derived from TJSONValue). The second method expects the entire field as TJSONPair whereby the first part of this pair, the JSONString the field name contains and the second part, the JSONValue the field body as JSONObject contains. 
+The first method expects in the second param `Val` the field body as TJSONObject (which is derived from TJSONValue). The second method expects the entire field as TJSONPair whereby the first part of this pair, the JSONString contains the field name while the second part, the JSONValue contains the field body with data type and value as JSONObject. 
 ```
 class function SetStringValue(const Val: string): TJSONObject;
 class function SetString(const VarName, Val: string): TJSONPair;
