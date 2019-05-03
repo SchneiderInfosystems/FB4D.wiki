@@ -3,7 +3,7 @@
 1. [The first steps with the Demo Application of the FB4D Library](Getting-Started-with-FB4D)
 2. [Fundamental Principles in FB4D and Firebase](Fundamental-principles-in-FB4D-and-Firebase)
 3. [Project Settings for FB4D](Project-settings-for-FB4D)
-4. A second example project: The Cloud Clipboard as Cross Platform App (not yet available)
+4. A second example project: The Cloud Clipboard as Cross Platform App (Chapter not available yet)
 5. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
     * [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
     * [Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
