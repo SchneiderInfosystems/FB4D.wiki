@@ -144,13 +144,13 @@ In a second step you can add a field into this document by clicking the button _
 
 ![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
 
-As next tick the checkbox _Create Complex Doc_ and click the button _Insert/Update Doc_ again. Inspect in the console a same document that contains now all field types of the _Firestore_.
+As next tick the checkbox _Create Complex Doc_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
 ![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
 
-To understand the read access it is recommended to inspect the method `procedure TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when click on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
+To understand the read access it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when click on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
  
-In cases only one field or parts of fields shall be mutated in a document the button and its underling method `Patch Document` is the right approach. At the end you can be delete the document again by the click on _Delete Document_ button.   
+In cases only one field or few fields of a larger document shall be mutated the button and its underling method `Patch Document` is the right approach for this task. At the end you can delete the entire document again by the click on the button _Delete Document_.   
 
 ## First steps with the Storage
 
