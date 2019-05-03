@@ -20,9 +20,19 @@ For first tests enable at least the Email/Password provider.
 
 ## Start with the Delphi Project DemoFB4D
 
-This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library. 
+This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library.
+ 
+### Clone the GIT Repository
 
-### Build the Application DemoFB4B.exe
+After cloning the git hub repository you have to initalize the JOSE sub module.
+
+For this purpose you can use the following git bash commands:
+```bash
+$ git clone https://github.com/SchneiderInfosystems/FB4D.git
+$ cd FB4D
+$ git submodule update --init --recursive
+```
+## Build the Application DemoFB4B.exe
 
 Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As default the project will be built as _Windows 32_ application in _Debug_ configuration. 
 
@@ -39,7 +49,7 @@ It is recommended to keep the _Firebase Console_ open while you do your first st
 
 ### Second run of the Application ###
 
-In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\ **UserName**\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
+In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\\\<UserName>\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
 
 The button **Reset Password** advices _Firebase_ to send an email to the entered email address in order to renew the password by a _Google_ service.
 
@@ -97,10 +107,41 @@ The tab **Scan Real Time DB Event** allows to install a listener for a database 
 
 The button **Notify Event Handler** installs a handler and the button **Stop Event Handler** stops again the listing. For more details about the the method StopListening of the interface IFirebaseEvent see the description in the interface reference.
 
+### Security in Firebase: Setup the Access Rules 
+
+To limit read and write access to nodes in the real-time database, you need to understand the concept of _Firebase Access Rules_. For a good starting point, see the _Firebase Documentation_: 
+[firebase.google.com/docs/database/security](https://firebase.google.com/docs/database/security/?authuser=0)
+
+A typical system requirement would be to restrict the access to nodes based on the logged in user ID. This solution is recommended and explained in the second sample project _CloudClipboard_. Before you can run this project, you must set up the access rules for your _Real-time Database_ in the _Firebase Console_. 
+
+Each user writes and reads his own node underneath the root node by using a path that includes the own user ID (_uid_). E.g. for the project _CloudClipboard_ the path for the user nodes is `/cb/<$uid>` by using the following rules:
+
+```
+{
+  "rules": {
+    "cb": {
+       "$uid": {
+         ".read": "(auth != null) && (auth.uid == $uid)",
+         ".write": "(auth != null) && (auth.uid == $uid)" 
+      }
+    }
+  }
+}
+```
+
+These rules matches to the following _Firebase Realtime Database_ structure:
+
+![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
+For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
+
 ## First steps with the new Firestore Database
 
-The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfortunately, _Google_ does not offer a REST API interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+
+With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. 
+
+In a second step you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the option _Create Complex Doc_ unticked.
 
 ## First steps with the Storage
 
-The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_. 
+The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving. 

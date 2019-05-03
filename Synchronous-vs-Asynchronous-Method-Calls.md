@@ -1,1 +1,0 @@
-This chapter explains the synchronous and asynchronous call types and explains their application.

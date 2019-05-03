@@ -1,0 +1,76 @@
+### Interface _IFirebaseAuthentication_
+
+This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as parameter.
+
+```
+constructor TFirebaseAuthentication.Create(const ApiKey: string);
+```
+
+The function _SignUpWithEMailAndPasswords_ lets do the self registering of the users with an email address and a personal password. In case of success the method returns an object for the interface [_IFirebaseUser_](FB4D-Reference-IFirebaseUser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
+
+```
+function SignUpWithEmailAndPasswordSynchronous(const Email,
+  Password: string): IFirebaseUser;
+```
+
+After initial registration, the user can re-login using his e-mail address and password using the  _SignInWithEmailAndPassword_ method.
+
+```
+function SignInWithEmailAndPasswordSynchronous(const Email,
+  Password: string): IFirebaseUser;
+```
+If the user has lost their password, they can request an email from the Firebase Authentication Service in order to get link for entering a new password. 
+
+```
+procedure SendPasswordResetEMailSynchronous(const Email: string);
+```
+
+For non-security-sensitive applications, an anonymous login by the following method can also be used.
+```
+function SignInAnonymouslySynchronous: IFirebaseUser;
+```
+
+To check whether an email address is already registered, the method _FetchProvidersForEMail_ can be used. It returns true if the email is already registered. Furthermore, the string list contains the provider names of the applied authentication methods.
+
+```
+function FetchProvidersForEMailSynchronous(const EMail: string;
+  Strings: TStrings): boolean;
+```
+
+The next function retrieves details of the profile of the signed-in user.
+ 
+```
+function GetUserDataSynchronous: TFirebaseUserList;
+```
+
+The next method allows the user to change elements of his profile. To simplify the interface, only one method was provided. It allows to change 4 independent parameters of the user profile at once. For parameters that you do not want to change, simply pass an empty parameter string.
+
+```
+procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, 
+  PhotoURL: string);
+```
+
+For users who want to remove their self-registered account again, the following method is available. Keep in mind that the Firebase Rest API does not provide a function to delete foreign user accounts, because there is no concept of an administrator user level available, as the Firebase Console does. Of course you can built an own access level on the top of the firebase user by creating an own user collection. Than you are also able to introduce this additional access level into the user token claim in order to build a secure access concept. But this requires own data structures and Firebase functions which follows your user access concept.
+
+```
+procedure DeleteCurrentUserSynchronous;
+```
+
+The token obtained by the sign-in process usually expires after one hour. FB4D offers automated token renewal on all Firebase services. For a manual token renewal the following function returns true if the token was refreshed:
+```
+function CheckAndRefreshTokenSynchronous: boolean;
+```
+To simplify the asynchronous method call, the check function has been omitted here. For the previous expiration check you can call the getter function _NeedTokenRefresh_. It compares the expiration time of the token with the current time of the Firebase server.
+```
+procedure RefreshToken(OnTokenRefresh: TOnTokenRefresh;
+  OnError: TOnRequestError);
+```
+
+The REST API  of the _Firebase Authentication Service_ does not provide logoff functionality. Therefore, the next method sets the internal class states to "logged out" only.
+```
+procedure SignOut;
+```
+
+The interface _IFirebaseAuthentication_ provides with the `function Authenticated: boolean` an easy check if the user is signed-in.
+
+For retrieving the token as string call the function _Token_. In order to extract the token's headers and claims FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be get by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose an additional _RefreshToken_ will be sent to the authentication service.

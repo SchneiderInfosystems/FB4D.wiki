@@ -1,0 +1,57 @@
+### Interface _IFirestoreDatabase_
+
+This interface provides all functions for accessing the _Firestore Database_. The interface will be created by the constructor of the class _TFirebaseBase_ in the unit _FB4D.Firestore_. The constructor expects the **Project ID** of the _Firebase Project_ as parameter and an instance of the interface IFirebaseAuthentication that is in the state _signed-in_.
+
+```
+var
+  Database: IFirestoreDatabase;
+begin
+  Database := TFirestoreDatabase.Create(<ProjectID: string>, <IFirebaseAuthentication>);
+```
+
+The method _Get_ retrieves one distinct document from a collection.
+```
+  function GetSynchronous(Params: TRequestResourceParam; 
+    QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
+```
+  The following examples shows how a document with given document ID can be retrieved by using the asynchronous _Get_ method:
+ 
+```
+Database.Get(['MyCollection', DocumentID: string], nil, OnDocuments, OnError); 
+```
+
+The method _CreateDocument_ allows to create an empty new document for a given document path.
+```
+function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
+  QueryParams: TDictionary<string, string> = nil): IFirestoreDocument
+```
+
+The method _InsertOrUpdateDocument_ allows to store a complete document with set of fields. In case the document for the given _DocumentPath_ exists already this method overwrites the entire document.
+
+```
+function InsertOrUpdateDocumentSynchronous(
+  DocumentPath: TRequestResourceParam; Document: IFirestoreDocument;
+  QueryParams: TQueryParams = nil): IFirestoreDocument;
+```
+
+The method _PatchDocument_ allows to update only some fields of a document. For this purpuse the parameter _UpdateMask_ contains the list of fields which shall be overwriten from the given _DocumentPart_. The method returns the entire updated document.
+
+```
+function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
+  DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
+  Mask: TStringDynArray = []): IFirestoreDocument;
+```
+
+The method _Delete_ allows to delete a distinct document in a collection.
+
+```
+function DeleteSynchronous(Params: TRequestResourceParam; 
+  QueryParams: TQueryParams = nil): IFirebaseResponse;
+```
+The status in the respose informs if the deletion was successfully done.
+
+The method _IFirestoreDatabase.RunQuery_ allows to retrieve data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As parameter an instance to a [structured query](FB4D-Reference-IStructuredQuery) is expected. It returns by [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments) a list of documents that contains usually just one document.
+
+```
+function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocuments;
+```
