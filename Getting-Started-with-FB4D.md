@@ -138,13 +138,19 @@ For more details see also [CloudClipboard/MainFmx.pas](https://github.com/Schnei
 
 The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
 
-With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. 
+With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. If you fill in an ID into the document ID field either a new document will be created (if the ID does not exists before) or an existing document will be overwritten. 
 
 In a second step you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the option _Create Complex Doc_ unticked.
 
 ![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
 
 As next tick the checkbox _Create Complex Doc_ and click the button _Insert/Update Doc_ again. Inspect in the console a same document that contains now all field types of the _Firestore_.
+
+![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
+
+To understand the read access it is recommended to inspect the method `procedure TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when click on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
+ 
+In cases only one field or parts of fields shall be mutated in a document the button and its underling method `Patch Document` is the right approach. At the end you can be delete the document again by the click on _Delete Document_ button.   
 
 ## First steps with the Storage
 
