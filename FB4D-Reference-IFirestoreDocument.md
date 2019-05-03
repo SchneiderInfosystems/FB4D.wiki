@@ -14,7 +14,7 @@ For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObjec
 ```
 Doc.AddOrUpdateField('strField', TJSONObject.SetStringValue('This is is string'));
 ```
-The following field types are supported:
+The following field types are supported in _Firestore_ and _FB4D_:
 
 ```
 TFirestoreFieldType = (fftNull, fftBoolean, fftInteger, fftDouble,
