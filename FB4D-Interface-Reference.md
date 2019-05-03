@@ -22,6 +22,8 @@ _Rom was not built in one day. That is why this chapter and the followings are s
 
 ## Interfaces for Firestore Database
 
+The _Firestore Database_ is newer than the _Realtime Database_ and better scalable and more flexible. It allows queries comparable to SQL databases. Unfortunately, _Firestore_ does not offer a REST API interface for listen to changes in the database. That is why FB4D cannot offer a such listener handler.
+
 [Interface _IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
 
 [Interface _IStructuredQuery_](FB4D-Reference-IStructuredQuery)
