@@ -136,7 +136,11 @@ For more details see also [CloudClipboard/MainFmx.pas](https://github.com/Schnei
 
 ## First steps with the new Firestore Database
 
-The new _Firestore Database_ allows query compareable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+
+With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. 
+
+In a second step you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the option _Create Complex Doc_ unticked.
 
 ## First steps with the Storage
 
