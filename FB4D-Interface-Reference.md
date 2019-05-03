@@ -22,13 +22,15 @@ _Rom was not built in one day. That is why this chapter and the followings are s
 
 ## Interfaces for Firestore Database
 
-[Interface _IFirestoreDatabase_](FB4D-Reference-ITokenJWT)
+[Interface _IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
 
 [Interface _IStructuredQuery_](FB4D-Reference-IStructuredQuery)
 
 [Interface _IQueryFilter_](FB4D-Reference-IQueryFilter)
 
-### Interface _IFirestoreDocument_
+[Interface _IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
+
+## Interface _IFirestoreDocument_
 
 ### Interface _IFirestoreDocuments_
 
