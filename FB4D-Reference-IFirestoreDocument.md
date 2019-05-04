@@ -83,4 +83,31 @@ IFirestoreDocument = interface(IInterface)
 
 ### Read Access 
 
-This chapter is still under construction!
+When you read a document from the database, the document object is usually created by _IFirestoreDatabase_.
+Therefore, the document does not have to be created in the application code.
+
+Following read functions offers to read the header information and the structure of a document:
+
+```
+FirestoreDocument = interface(IInterface)
+  function DocumentName(FullPath: boolean): string;
+  function CreateTime: TDateTime;
+  function UpdateTime: TDatetime;
+  function CountFields: integer;
+  function Fields(Ind: integer): TJSONObject;
+  function FieldName(Ind: integer): string;
+  function FieldByName(const FieldName: string): TJSONObject;
+  function FieldValue(Ind: integer): TJSONObject;
+  function FieldType(Ind: integer): TFirestoreFieldType;
+  function FieldTypeByName(const FieldName: string): TFirestoreFieldType;
+```
+
+The function `DocumentName` returns the entire path of the document in the _Firestore_ if the boolean parameter is true. If false, the function returns only the document ID in the surrounding collection.
+
+The function `CreateTime` returns the time when a document was first written into the database. Aslong the document is still under construction in FB4D there is no creation time available.
+
+The function `UpdateTime` returns the timestamp of the last write access for this document.
+
+With the function `CountFields` and the function `Fields(Ind)` you can readout the root fields of the document. The function `FieldType(Ind)` informs about the field type (fftNull..fftMap) of the field.
+
+Mostly you have an expectation about the field structur of read document so you can access fields fastly by their name with the function `FieldByName`.
