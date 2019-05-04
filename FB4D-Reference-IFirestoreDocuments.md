@@ -1,3 +1,14 @@
 ## Interface _IFirestoreDocuments_
 
-This interface is used for a store and retrieve a collection of documents.
+This interface is used for a retrieve a collection of documents from the _Firestore_.
+
+The interface offers just three functions:
+
+```
+IFirestoreDocuments = interface(IInterface)
+  function Count: integer;
+  function Document(Ind: integer): IFirestoreDocument;
+  function ServerTimeStamp(TimeZone: TTimeZone): TDateTime;
+end;
+```
+While the first two functions allow the access to the list of documents, the third function returns the timestamp  as the document was read from the _Firestore_. This can be helpful in timestamp comparisons, where timestamps from the data must be compared to that of the read access, for example, to determine if a previous document write was done within the last minute or seconds.
