@@ -110,4 +110,12 @@ The function `UpdateTime` returns the timestamp of the last write access for thi
 
 With the function `CountFields` and the function `Fields(Ind)` you can readout the root fields of the document. The function `FieldType(Ind)` informs about the field type (fftNull..fftMap) of the field.
 
-Mostly you have an expectation about the field structur of read document so you can access fields fastly by their name with the function `FieldByName`.
+Mostl of time you have an expectation regarding the field structure of the read document, so you can use the function `FieldByName` which returns a `TJSONObject`. This allows you to quickly access their field contents via their name and the known field type. With help of the class helper for `TJSONObject` in the unit `FB4D.Helpers` you can easily read a value of the known type.
+
+For root fields, the interface _IFirestoreDocument_ offers you an even faster way:
+```
+StringFieldValue := IFirestoreDocument.GetStringValue(StringFieldName);
+IntegerFieldValue := IFirestoreDocument.GetIntegerValue(StringFieldName);
+```
+
+If the field is optional in the document there are an additional methods that requires a default value too. While `GetStringValue` throws an exception when the field is not existing in the document the function `GetStringValueDef(const FieldName, Default: string): string` just returns the fault value in the same situation.
