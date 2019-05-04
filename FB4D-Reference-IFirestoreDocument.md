@@ -8,11 +8,11 @@ In *FB4D*, the interface _IFirestoreDocument_ enables read access to documents r
 
 The constructor `TFirestoreDocument.Create` in the unit `FB4D.Document` allows to create an empty document that can be written later into the database by using the method `IFirestoreDatabase.InsertOrUpdateDocument` or `IFirestoreDatabase.PatchDocument`.
 
-In order to add content into the document the method AddOrUpdateField allows to insert a new field or -- if the field exists already -- to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects there field data with a declared data type a _Firestore_ specific JSON format is used here.
-For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how simple a string value can be generated that will be added to the field named `strField`: 
+To add content to the document, the `AddOrUpdateField` method allows you to insert a new field or, if the field already exists, to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects field data with the field name, the declared data type and the value in a _Firestore_ specific JSON format.
+For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how easy it is to generate a string value that is added to the field named `strField`: 
 
 ```
-Doc.AddOrUpdateField('strField', TJSONObject.SetStringValue('This is is string'));
+Doc.AddOrUpdateField(TJSONObject.SetString('strField', 'This is the string value'));
 ```
 The following field types are supported in _Firestore_ and _FB4D_:
 
@@ -22,37 +22,65 @@ TFirestoreFieldType = (fftNull, fftBoolean, fftInteger, fftDouble,
  fftMap);
 ```
 
-For this purpose the `TJSONHelper` class helper offers these functions:
+For this purpose the `TJSONHelper` class helper offers these functions that returns a TJSONPair for the field name and the field body.
 ```
-class function SetStringValue(const Val: string): TJSONObject;
-class function SetIntegerValue(Val: integer): TJSONObject;
-class function SetBooleanValue(Val: boolean): TJSONObject;
-class function SetDoubleValue(Val: double): TJSONObject;
-class function SetTimeStampValue(Val: TDateTime): TJSONObject;
-class function SetNullValue: TJSONObject;
-class function SetReferenceValue(const ProjectID, Ref: string): TJSONObject;
-class function SetGeoPointValue(Val: TLocationCoord2D): TJSONObject;
-class function SetBytesValue(Val: TBytes): TJSONObject;
-class function SetMapValue(MapVars: array of TJSONPair): TJSONObject;
-class function SetArrayValue(ArrayVars: array of TJSONValue): TJSONPair;
-```
-
-In order to build nested data structures with maps and arrays the `TJSONHelper` class helper for `TJSONObject` offers for each field type a second class functions for build the entire JSON field value that includes the field name too. While in the first overload method `AddOrUpdateField` only the field body expects methods a second overload method expects the entire field in a `TJSONPair`. This second approach is also used to build nested structures for arrays and maps.
-  
-```
-IFirestoreDocument = interface(IInterface)
-  procedure AddOrUpdateField(const FieldName: string; Val: TJSONValue);
-  procedure AddOrUpdateField(Field: TJSONPair); overload;
-```
-The first method expects in the second param `Val` the field body as TJSONObject (which is derived from TJSONValue). The second method expects the entire field as TJSONPair whereby the first part of this pair, the JSONString contains the field name while the second part, the JSONValue contains the field body with data type and value as JSONObject. 
-```
-class function SetStringValue(const Val: string): TJSONObject;
 class function SetString(const VarName, Val: string): TJSONPair;
+class function SetInteger(const VarName: string; Val: integer): TJSONPair;
+class function SetBoolean(const VarName: string; Val: boolean): TJSONPair;
+class function SetDouble(const VarName: string; Val: double): TJSONPair;
+class function SetTimeStamp(const VarName: string; Val: TDateTime): TJSONPair;
+class function SetNull(const VarName: string): TJSONPair;
+class function SetReference(const Name, ProjectID, Ref: string): TJSONPair;
+class function SetGeoPoint(const VarName: string; Val: TLocationCoord2D): TJSONPair;
+class function SetBytes(const VarName: string; Val: TBytes): TJSONPair;
+class function SetMap(const VarName: string; MapVars: array of TJSONPair): TJSONPair;
+class function SetArray(const VarName: string; ArrayVars: array of TJSONValue): TJSONPair
 ```
+The type array and map are nested data types that are built by combinations of other simple data types.
 
-The following examples creates a map that contains a string field `MapStr` and an integer field `MapInt`:
+The map type is comparable to a record in Pascal. The following examples creates a map that contains two subfields: The string field `MapStr` and the integer field `MapInt`:
 ```
 IFirestoreDocument.AddOrUpdateField(TJSONObject.SetMap('MyMap', [
    TJSONObject.SetString('MapStr', 'Map would be called in Delphi "record"'),
    TJSONObject.SetInteger('MapInt', 324)]);
 ```
+
+The array type is more flexible than its pendant in Pascal. The array type is more flexible than an array in Pascal because each element can store a different type. Unlike the type map, the array does not have a field name per element.
+
+In order to build nested data structures with arrays the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named Set<Type>Value and requires only the field value as parameter:
+
+```
+class function SetString(const VarName, Val: string): TJSONPair;
+class function SetStringValue(const Val: string): TJSONObject;
+```
+
+The following examples creates an array that contains three elements: Firstly a string, secondly an integer and thirdly a boolean field:
+```
+TJSONObject.SetArray('MyArr', 
+  [TJSONObject.SetStringValue('Element0'),
+   TJSONObject.SetIntegerValue(1),
+   TJSONObject.SetBooleanValue(true)]);
+```
+
+In arrays, each element often contains an identical map as following example shows:
+```
+TJSONObject.SetArray('MyCompoundArr', 
+ [TJSONObject.SetMapValue(
+   [TJSONObject.SetString('FieldA', 'Delphi rocks with Firebase 👨'),
+    TJSONObject.SetInteger('FieldB', 4711)],
+ [TJSONObject.SetMapValue(
+   [TJSONObject.SetString('FieldA', 'A second map element'),
+    TJSONObject.SetInteger('FieldB', 4712)]]);
+```
+
+For the sake of completeness, it should also be mentioned that the function  `AddOrUpdateField` offers an overloaded variant with fieldname and fieldbody as parameter:
+ 
+```
+IFirestoreDocument = interface(IInterface)
+  procedure AddOrUpdateField(Field: TJSONPair); overload;
+  procedure AddOrUpdateField(const FieldName: string; Val: TJSONValue);
+```
+
+### Read Access 
+
+This chapter is still under construction!
