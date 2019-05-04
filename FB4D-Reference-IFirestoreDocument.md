@@ -118,4 +118,4 @@ StringFieldValue := IFirestoreDocument.GetStringValue(StringFieldName);
 IntegerFieldValue := IFirestoreDocument.GetIntegerValue(StringFieldName);
 ```
 
-If the field is optional in the document there are an additional methods that requires a default value too. While `GetStringValue` throws an exception when the field is not existing in the document the function `GetStringValueDef(const FieldName, Default: string): string` just returns the fault value in the same situation.
+If the field in the document is optional, there are additional methods for each field type that also requires a default value. While `GetStringValue` throws an exception if the field is not present in the document, the function `GetStringValueDef(const FieldName, Default: string): string` returns the default value in the same situation.
