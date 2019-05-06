@@ -112,15 +112,15 @@ With the function `CountFields` and the function `Fields(Ind)` you can readout t
 
 ### Read Data of Simple Field Types from Documents
 
-Most of time you have an expectation regarding the field structure of the read document, so you can use the function `FieldByName` which returns a `TJSONObject`. This allows you to quickly access their field contents via their name and the known field type. With help of the class helper for `TJSONObject` in the unit `FB4D.Helpers` you can easily read a value of the known type.
+Most of time you have an expectation regarding the field structure of the read document, so you can use the function `FieldByName` which returns a `TJSONObject`. In this way, you can quickly access their field contents via the name and the known field type. With help of the class helper for `TJSONObject` in the unit `FB4D.Helpers` you can easily read a value of the known type.
 
-For root fields, the interface _IFirestoreDocument_ offers you an even faster way:
+For root fields, the interface _IFirestoreDocument_ provides an even faster way:
 ```
 StringFieldValue := IFirestoreDocument.GetStringValue(StringFieldName);
 IntegerFieldValue := IFirestoreDocument.GetIntegerValue(StringFieldName);
 ```
 
-If the field in the document is optional, there are additional methods for each field type that also requires a default value. While `GetStringValue` throws an exception if the field is not present in the document, the function `GetStringValueDef(const FieldName, Default: string): string` returns the default value in the same situation.
+If the field in the document is optional, there are additional methods for each field type that require a default value. While `GetStringValue` throws an exception if the field is not present in the document, the function `GetStringValueDef(const FieldName, Default: string): string` returns the default value in the same situation.
 
 ### Read Nested Data Structures from Documents
 
