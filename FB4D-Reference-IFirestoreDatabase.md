@@ -34,7 +34,7 @@ function InsertOrUpdateDocumentSynchronous(
   QueryParams: TQueryParams = nil): IFirestoreDocument;
 ```
 
-The method _PatchDocument_ allows to update only some fields of a document. For this purpuse the parameter _UpdateMask_ contains the list of fields which shall be overwriten from the given _DocumentPart_. The method returns the entire updated document.
+The method _PatchDocument_ allows to update only some fields of a document. For this purpuse the parameter _UpdateMask_ contains the list of fields which shall be overwriten from the given _DocumentPart_. With empty _Mask_ parameter the method returns the entire updated document. If a list of fields are defined in the parameter _Mask_ just this fields will be packed into the document that will be  returned.
 
 ```
 function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
