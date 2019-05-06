@@ -74,3 +74,8 @@ procedure SignOut;
 The interface _IFirebaseAuthentication_ provides with the `function Authenticated: boolean` an easy check if the user is signed-in.
 
 For retrieving the token as string call the function _Token_. In order to extract the token's headers and claims FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be get by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose an additional _RefreshToken_ will be sent to the authentication service.
+
+The following function allows the verification of the users email address. In order that the user can request this verification mail, he must be signed-in.
+```
+procedure SendEmailVerificationSynchronous;
+```
