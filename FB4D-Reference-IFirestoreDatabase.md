@@ -53,7 +53,8 @@ The status in the response informs if the deletion was successfully done.
 The method _IFirestoreDatabase.RunQuery_ allows retrieving data from the _Firestore_ by using a structured query which is comparable to an SQL query statement. As a parameter, an instance to a [structured query](FB4D-Reference-IStructuredQuery) is expected. It returns by [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments) a list of documents that contains usually just one document.
 
 ```
-function RunQuerySynchronous(StructuredQuery: IStructuredQuery): IFirestoreDocuments;
+function RunQuerySynchronous(StructuredQuery: IStructuredQuery): 
+  IFirestoreDocuments;
 ```
 
 For queries on child collections there is an additional overloaded method available that takes a document path:
