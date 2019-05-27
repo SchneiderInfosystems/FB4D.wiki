@@ -1,8 +1,8 @@
-For your first steps with the _Firebase for Delphi Library_ this documentation contains the necessary information.
+For your first steps with the _Firebase for Delphi Library_ this document contains the necessary information.
 
-## Be familiarly with Firebase
+## Be familiar with Firebase
 
-A good starting point is the documentation from _Google_:
+A good starting point is documentation from _Google_:
 https://firebase.google.com/docs.
 
 Before you can use this library, you need your own _Firebase_ project. For this purpose create a test project in the _Firebase Console_ at
@@ -12,19 +12,19 @@ For the access of the _Firebase REST API_ you need your **Project ID** and the *
 
 ### Setup Authentication Methods
 
-In order to allow users to access your _Firebase_ cloud database you have to setup the authentication methods.
-For this purpose setup in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the libray *FB4D* supports the following sign-in providers only:
+In order to allow users to access the _Firebase_ cloud database, you have to set up the authentication methods.
+For this purpose setup in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers only:
 * Email/Password
 * Anonymous
 For first tests enable at least the Email/Password provider. 
 
 ## Start with the Delphi Project DemoFB4D
 
-This chapter describes the functionalities of the tab **Authentication** but first you have to build the application and install the OpenSSL library.
+This chapter describes the functionalities of the tab **Authentication** but first, you have to build the application and install the OpenSSL library.
  
 ### Clone the GIT Repository
 
-After cloning the git hub repository you have to initalize the JOSE sub module.
+After cloning the git hub repository you have to initialize the JOSE submodule.
 
 For this purpose you can use the following git bash commands:
 ```bash
@@ -34,78 +34,78 @@ $ git submodule update --init --recursive
 ```
 ## Build the Application DemoFB4B.exe
 
-Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As default the project will be built as _Windows 32_ application in _Debug_ configuration. 
+Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As default, the project will be built as a _Windows 32_ application in the _Debug_ configuration. 
 
 ### Install OpenSSL
 
-The FB4D library bases on the JOSE sub library which needs the _OpenSSL_ crypto library for asymmetrical decryption for the token verification. If you do not have installed the _OpenSSL_ library on your development PC you need at least to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ https://indy.fulgan.com/SSL for _Win32_. Before you can start the application the first time you have to add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_. 
+The FB4D library bases on the JOSE sub-library which needs the _OpenSSL_ crypto library for asymmetrical decryption for the token verification. If you do not have installed the _OpenSSL_ library on your development PC you need at least to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ https://indy.fulgan.com/SSL for _Win32_. Before you can start the application the first time you have to add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_. 
 
 ### Start the Application and Register your first User
 
 You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
-Afterwards enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As result you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
+Afterwards, enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As result, you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
 
-It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see now the new created user in the table _Authentication/Users_ after pressing the reload button.
+It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see the newly created user in the table _Authentication/Users_ after pressing the reload button.
 
 ### Second run of the Application ###
 
-In a second run of the **DemoFB4D** application you can sign-in with the previous created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\\\<UserName>\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
+In a second run of the **DemoFB4D** application, you can sign-in with the previously created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\\\<UserName>\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
 
-The button **Reset Password** advices _Firebase_ to send an email to the entered email address in order to renew the password by a _Google_ service.
+The button **Reset Password** advice _Firebase_ to send an email to the entered email address in order to renew the password by a _Google_ service.
 
 The button **User Data** retrieves detail information of the signed in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
 
-If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can login without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
+If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can log in without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
 
-## The first Steps in the Real Time Database
+## The First Steps in the Real-Time Database
 
-The description assumes that your real time database is empty and the access rules for write and read are unrestricted. This is always the case for a new created _Firebase_ project. Data in the _Firebase Realtime Database_ is stored as JSON objects. For more information see https://firebase.google.com/docs/database/web/structure-data.
+The description assumes that your real-time database is empty and the access rules for write and read are unrestricted. This is always the case for a new created _Firebase_ project. Data in the _Firebase Realtime Database_ is stored as JSON objects. For more information see https://firebase.google.com/docs/database/web/structure-data.
 
 ### Write your first JSON Node
 
 In the tab **Real Time DB**, the field **Database Path** addresses the top node for all operations on this tab. The path delimiter / can be used as usual for nested structures.
 
-Before you can write the first JSON node change to sub tab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** in order to to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real Time Database** you should see a first tree for the stored _TestNode_.
+Before you can write the first JSON node change to subtab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** in order to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real-Time Database** you should see the first tree for the stored _TestNode_.
 
-Now add a sub node by changing the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for a enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this sub node press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
+Now add a subnode by changing the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for an enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this subnode press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
 [Synchronous vs Asynchronous Method Calls](Synchronous-vs-Asynchronous-Method-Calls).
 
 Now the _Firebase Console_ shows the nested JSON nodes.
 
 ### Read the written Nodes by using the Get Method
 
-On the tab **Get** press the button **Get Synchronous** 3 times by changing the database path. For the path _TestNode/2nd Node_ you get just a key-value pair. For the upper path _TestNode_ you shall receive two key-value pairs: The first key _2nd Node_ has as value a JSON object for the sub node while the secon key contains your first entered node. For the root database path (empty path) you will get one JSON object with the nested structure.
+On the tab **Get** press the button **Get Synchronous** 3 times by changing the database path. For the path _TestNode/2nd Node_, you get just a key-value pair. For the upper path _TestNode_, you shall receive two key-value pairs: The first key _2nd Node_ has as value a JSON object for the subnode while the second key contains your first entered node. For the root database path (empty path) you will get one JSON object with the nested structure.
 
 ### Delete Nodes by using the Delete Method
 
-Use the **Delete Synchronous** button on the tab **Delete** for the database path _TestNode/2nd Node_ and inspect in the _Firebase Console_ the result. In order to delete the entire content of the real time database you can use an empty database path field.
+Use the **Delete Synchronous** button on the tab **Delete** for the database path _TestNode/2nd Node_ and inspect in the _Firebase Console_ the result. In order to delete the entire content of the real-time database, you can use an empty database path field.
 
 ### Patch a Node
 
-The put method does not allow to change the content of a value of a node that contains sub nodes without lost of the sub nodes. For this purpose the method patch can be used. The tab **Patch** allows to test this method. 
+The put method does not allow to change the content of the value of a node that contains sub-nodes without lost of the sub-nodes. For this purpose, the method patch can be used. The tab **Patch** allows testing this method. 
 
 Prepare your database as follow:
 
 ![Test Node](https://github.com/SchneiderInfosystems/FB4D/wiki/TestNode.png)
 
-Now you can change content of the _TestKey_ in the database path _TestNode_ by using the patch method witout losing the sub node _2nd Node_.
+Now you can change the content of the _TestKey_ in the database path _TestNode_ by using the patch method without losing the sub node _2nd Node_.
 
 ### Post a Node
 
-The post method is comparable to an auto increment index in relational databases. It creates a sub node with a unique ID.
-To test this method on the tab **Post** enter a key and value and press the button **Post Synchronous**. Before press this button a second time change the value for another data. The _Firebase Console_ or the _get_ method shows the resulting structure.
+The post method is comparable to an auto-increment index in relational databases. It creates a subnode with a unique ID.
+To test this method on the tab **Post** enter a key and value and press the button **Post Synchronous**. Before pressing this button a second time change the value for other data. The _Firebase Console_ or the _get_ method shows the resulting structure.
 
 ### Get Server Timestamp
 
-With this method a server variable (the server timestamp which is number as unix formated timestamp) can be written into a node of the given database path. As result the server time will be returned. 
+With this method, a server variable (the server timestamp which is number as Unix formatted timestamp) can be written into a node of the given database path. As result, the server time will be returned. 
 
 Hint: If you need the server time without writing it into the database you can use the GetServerTime method of the interface IFirebaseResponse.  
 
-### Listen to Changes in the Real Time Database
+### Listen to Changes in the Real-Time Database
 
-The tab **Scan Real Time DB Event** allows to install a listener for a database path. For this purpose a REST API long running call will be used which prevents an expensive polling of the real time database. 
+The tab **Scan Real Time DB Event** allows installing a listener for a database path. For this purpose, a REST API long-running call will be used which prevents expensive polling of the real-time database. 
 
-The button **Notify Event Handler** installs a handler and the button **Stop Event Handler** stops again the listing. For more details about the the method StopListening of the interface IFirebaseEvent see the description in the interface reference.
+The button **Notify Event Handler** installs a handler and the button **Stop Event Handler** stops again the listing. For more details about the method StopListening of the interface IFirebaseEvent see the description in the interface reference.
 
 ### Security in Firebase: Setup the Access Rules 
 
@@ -129,28 +129,28 @@ Each user writes and reads his own node underneath the root node by using a path
 }
 ```
 
-These rules matches to the following _Firebase Realtime Database_ structure:
+These rules match to the following _Firebase Realtime Database_ structure:
 
 ![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
 ## First steps with the new _Firestore Database_
 
-The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listen to changes in the _Firestore Database_. That is why _FB4D_ cannot offer a such listener handler. 
+The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listening to changes in the _Firestore Database_. That is why _FB4D_ cannot offer such listener handler. 
 
-With help of the **DemoFB4D** application you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After click the button _Create Document_ you should see a first instance of a document in the collection _Test_. This document is addresses by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. If you fill in an ID into the document ID field either a new document will be created (if the ID does not exists before) or an existing document will be overwritten. 
+With the help of the **DemoFB4D** application, you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After the sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After clicking the button _Create Document_ you should see the first instance of a document in the collection _Test_. This document is addressed by an automatically created document ID which you find now in the edit field. The document itself is empty but contain some attributes like creation date and time and document ID. If you fill in an ID into the document ID field either a new document will be created (if the ID does not exist before) or an existing document will be overwritten. 
 
-In a second step you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the option _Create Complex Doc_ unticked.
+In a second step, you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the combo box on option _Simple Document_.
 
 ![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
 
-As next tick the checkbox _Create Complex Doc_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
+As next change the combo box to the option _Complex Document_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
 ![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
 
-To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when click on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
+To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when clicking on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
  
-In cases only one field or few fields of a larger document shall be mutated the button and its underling method `Patch Document` is the right approach for this task. At the end you can delete the entire document again by the click on the button _Delete Document_.   
+In cases, only one field or few fields of a larger document shall be mutated the button and its underlying method `Patch Document` is the right approach for this task. In the end, you can delete the entire document again by the click on the button _Delete Document_.   
 
 ## First steps with the Storage
 
