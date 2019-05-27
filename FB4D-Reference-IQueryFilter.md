@@ -1,6 +1,6 @@
 ### Interface _IQueryFilter_
 
-This interface allows to create a filter query for build a structured query in order to retrieve data from the _Firestore Database_. The interface will be created by the following class functions for all supported field types. 
+This interface allows creating a filter query to build a structured query in order to retrieve data from the _Firestore Database_. The interface will be created by the following class functions for all supported field types. 
 
 ```
 class function IntegerFieldFilter(const WhereFieldPath: string;
