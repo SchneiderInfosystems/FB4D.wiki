@@ -1,12 +1,12 @@
 ### Interface _IFirebaseAuthentication_
 
-This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as parameter.
+This interface provides all functions for accessing the _Firebase Authentication Service_. The interface will be created by the constructor of the class _TFirebaseAuthentication_ in the unit _FB4D.Authentication_. The constructor expects the **Web API Key** of the _Firebase Project_ as a parameter.
 
 ```
 constructor TFirebaseAuthentication.Create(const ApiKey: string);
 ```
 
-The function _SignUpWithEMailAndPasswords_ lets do the self registering of the users with an email address and a personal password. In case of success the method returns an object for the interface [_IFirebaseUser_](FB4D-Reference-IFirebaseUser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
+The function _SignUpWithEMailAndPasswords_ let's do the self-registering of the users with an email address and a personal password. In case of success, the method returns an object for the interface [_IFirebaseUser_](FB4D-Reference-IFirebaseUser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
 
 ```
 function SignUpWithEmailAndPasswordSynchronous(const Email,
@@ -19,7 +19,7 @@ After initial registration, the user can re-login using his e-mail address and p
 function SignInWithEmailAndPasswordSynchronous(const Email,
   Password: string): IFirebaseUser;
 ```
-If the user has lost their password, they can request an email from the Firebase Authentication Service in order to get link for entering a new password. 
+If the user has lost their password, they can request an email from the Firebase Authentication Service in order to get the link for entering a new password. 
 
 ```
 procedure SendPasswordResetEMailSynchronous(const Email: string);
@@ -43,14 +43,14 @@ The next function retrieves details of the profile of the signed-in user.
 function GetUserDataSynchronous: TFirebaseUserList;
 ```
 
-The next method allows the user to change elements of his profile. To simplify the interface, only one method was provided. It allows to change 4 independent parameters of the user profile at once. For parameters that you do not want to change, simply pass an empty parameter string.
+The next method allows the user to change elements of his profile. To simplify the interface, only one method was provided. It allows changing 4 independent parameters of the user profile at once. For parameters that you do not want to change, simply pass an empty parameter string.
 
 ```
 procedure ChangeProfileSynchronous(const EMail, Password, DisplayName, 
   PhotoURL: string);
 ```
 
-For users who want to remove their self-registered account again, the following method is available. Keep in mind that the Firebase Rest API does not provide a function to delete foreign user accounts, because there is no concept of an administrator user level available, as the Firebase Console does. Of course you can built an own access level on the top of the firebase user by creating an own user collection. Than you are also able to introduce this additional access level into the user token claim in order to build a secure access concept. But this requires own data structures and Firebase functions which follows your user access concept.
+For users who want to remove their self-registered account again, the following method is available. Keep in mind that the Firebase Rest API does not provide a function to delete foreign user accounts, because there is no concept of an administrator user level available, as the Firebase Console does. Of course, you can build your own access level on the top of the firebase user by creating your own user collection. Then you are also able to introduce this additional access level into the user token claim in order to build a secure access concept. But this requires own data structures and Firebase functions which follows your user access concept.
 
 ```
 procedure DeleteCurrentUserSynchronous;
@@ -60,7 +60,7 @@ The token obtained by the sign-in process usually expires after one hour. FB4D o
 ```
 function CheckAndRefreshTokenSynchronous: boolean;
 ```
-To simplify the asynchronous method call, the check function has been omitted here. For the previous expiration check you can call the getter function _NeedTokenRefresh_. It compares the expiration time of the token with the current time of the Firebase server.
+To simplify the asynchronous method call, the check function has been omitted here. For the previous expiration check, you can call the getter function _NeedTokenRefresh_. It compares the expiration time of the token with the current time of the Firebase server.
 ```
 procedure RefreshToken(OnTokenRefresh: TOnTokenRefresh;
   OnError: TOnRequestError);
@@ -73,9 +73,9 @@ procedure SignOut;
 
 The interface _IFirebaseAuthentication_ provides with the `function Authenticated: boolean` an easy check if the user is signed-in.
 
-For retrieving the token as string call the function _Token_. In order to extract the token's headers and claims FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be get by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose an additional _RefreshToken_ will be sent to the authentication service.
+For retrieving the token as string call the function _Token_. In order to extract the token's headers and claims, FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be got by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose, an additional _RefreshToken_ will be sent to the authentication service.
 
-The following function allows the verification of the users email address. In order that the user can request this verification mail, he must be signed-in.
+The following function allows starting of the verification of the user's email address. In order that the user can request this verification mail, he must be signed-in.
 ```
 procedure SendEmailVerificationSynchronous;
 ```
