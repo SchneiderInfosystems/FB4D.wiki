@@ -153,14 +153,18 @@ To understand the read access to documents it is recommended to inspect the meth
  
 In cases, only one field or few fields of a larger document shall be mutated the button and its underlying method `Patch Document` is the right approach for this task. In the end, you can delete the entire document again by the click on the button _Delete Document_.   
 
-Before you can start the _Run Query_ demonstration you need some structured data in a collection. For this purpose, a 3rd option was added in the combo box _Docs for Run Query_. For playing with the query you firstly need to enter several documents (acts as records) into a collection (acts as a table). For this purpose add the desired collection name, select the option _Docs for Run Query_ and press several times _Create Document_ followed by _Insert/Update Doc_. In the firebase console you can see under your collection node several documents with their automatical created ID with the following document (record) structure: 
+The _Firestore Database_ offers a structured query that is comparable to an SQL-Select statement with the _RunQuery_ method. Before you can start the _Run Query_ demonstration you need some structured data in a collection. For this purpose, a 3rd option was added in the combo box _Docs for Run Query_. For playing with the query you firstly need to enter several documents (acts as records) into a collection (acts as a table). For this purpose add the desired collection name, select the option _Docs for Run Query_ and press several times _Create Document_ followed by _Insert/Update Doc_. In the firebase console you can see under your collection node several documents with their automatical created ID with the following document (record) structure: 
 
 * documentCreated: Timestamp
 * hint: string
 * info: string
 * testInt: integer (a random number between 0 and 100)
 
-If you click on _Run Query_ you get all documents that have a testInt value greater than the selected value in the trackbar _Min test val_.  
+If you click on _Run Query_ you get all documents that have a testInt value greater than the selected value in the trackbar _Min test val_. 
+
+The _Run Query_ demo function works also for first level child documents. For this purpose tick the option _Use Child Document_ and add again some documents. In this mode, the _Run Query_ does not longer return the entire document but a subset of the field defined in the select clause: _testInt_, _documentCreated_ and _info_.
+It demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
+For testing also the methods StartAt and EndAt you have to uncomment some lines of code and insert real values for the testInt field from your _Firestore Database_.
 
 ## First steps with the Storage
 
