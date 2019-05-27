@@ -4,7 +4,7 @@ This document describes all **FB4D** class interfaces locatable in the unit _FB4
 
 ## Interfaces for Firebase Authentication
 
-Before you can addressing any other _Firebase Service_ every application has to call the _Firebase Authentication Service_ in order to get an authentication token.
+Before you can address any other _Firebase Service_ every application has to call the _Firebase Authentication Service_ in order to get an authentication token.
  
 [Interface _IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
 
@@ -12,7 +12,7 @@ Before you can addressing any other _Firebase Service_ every application has to 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-## Interfaces for Real Time Database 
+## Interfaces for Real-Time Database 
 
 _Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
 
@@ -22,7 +22,7 @@ _Rom was not built in one day. That is why this chapter and the followings are s
 
 ## Interfaces for Firestore Database
 
-The _Firestore Database_ is newer than the _Realtime Database_ and better scalable and more flexible. It allows queries comparable to SQL databases. Unfortunately, _Firestore_ does not offer a REST API interface for listen to changes in the database. Therefore, *FB4D* can not offer such a listener handler currently.
+The _Firestore Database_ is newer than the _Realtime Database_ and better scalable and more flexible. It allows queries comparable to SQL databases. Unfortunately, _Firestore_ does not offer a REST API interface for listening to changes in the database. Therefore, *FB4D* cannot offer such a listener handler currently.
 
 [Interface _IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
 
