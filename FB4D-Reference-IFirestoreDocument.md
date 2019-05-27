@@ -1,6 +1,6 @@
 ## Interface _IFirestoreDocument_
 
-The _Firestore_ database stores and retrieves documents with structured data. Documents can contain either a simple list of fields as well as complex nested objects organized in arrays and records (maps). Documents are organized in collections. In most cases a collection contains multiple identical structured documents comparable to records in a table of a relational database. However, a collection is more flexible and may contain differently structured documents.
+The _Firestore_ database stores and retrieves documents with structured data. Documents can contain either a simple list of fields as well as complex nested objects organized in arrays and records (maps). Documents are organized in collections. In most cases, a collection contains multiple identical structured documents comparable to records in a table of a relational database. However, a collection is more flexible and may contain differently structured documents.
 
 In *FB4D*, the interface _IFirestoreDocument_ enables read access to documents retrieved from the _Firestore_ and write access to documents that will be written to the _Firestore database_.
 
@@ -38,7 +38,7 @@ class function SetArray(const VarName: string; ArrayVars: array of TJSONValue): 
 ```
 The type array and map are nested data types that are built by combinations of other simple data types.
 
-The map type is comparable to a record in Pascal. The following examples creates a map that contains two subfields: The string field `MapStr` and the integer field `MapInt`:
+The map type is comparable to a record in Pascal. The following example creates a map that contains two subfields: The string field `MapStr` and the integer field `MapInt`:
 ```
 IFirestoreDocument.AddOrUpdateField(TJSONObject.SetMap('MyMap', [
    TJSONObject.SetString('MapStr', 'Map would be called in Delphi "record"'),
@@ -47,7 +47,7 @@ IFirestoreDocument.AddOrUpdateField(TJSONObject.SetMap('MyMap', [
 
 The array type is more flexible than its pendant in Pascal. The array type is more flexible than an array in Pascal because each element can store a different type. Unlike the type map, the array does not have a field name per element.
 
-In order to build nested data structures with arrays the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named Set<Type>Value and requires only the field value as parameter:
+In order to build nested data structures with arrays the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named Set<Type>Value and requires only the field value as a parameter:
 
 ```
 class function SetString(const VarName, Val: string): TJSONPair;
@@ -73,13 +73,14 @@ TJSONObject.SetArray('MyCompoundArr',
     TJSONObject.SetInteger('FieldB', 4712)]]);
 ```
 
-For the sake of completeness, it should also be mentioned that the function  `AddOrUpdateField` offers an overloaded variant with fieldname and fieldbody as parameter:
+For the sake of completeness, it should also be mentioned that the function `AddOrUpdateField` offers an overloaded variant with field name and field-body as a parameter:
  
 ```
 IFirestoreDocument = interface(IInterface)
-  procedure AddOrUpdateField(Field: TJSONPair); overload;
-  procedure AddOrUpdateField(const FieldName: string; Val: TJSONValue);
+  function AddOrUpdateField(Field: TJSONPair): IFirestoreDocument; overload;
+  function AddOrUpdateField(const FieldName: string; Val: TJSONValue): IFirestoreDocument; overload;
 ```
+Hint: The AddOrUpdateField method supports optionally the use of fluent interface design.
 
 ### Read Access 
 
@@ -112,7 +113,7 @@ With the function `CountFields` and the function `Fields(Ind)` you can readout t
 
 ### Read Data of Simple Field Types from Documents
 
-Most of time you have an expectation regarding the field structure of the read document, so you can use the function `FieldByName` which returns a `TJSONObject`. In this way, you can quickly access their field contents via the name and the known field type. With help of the class helper for `TJSONObject` in the unit `FB4D.Helpers` you can easily read a value of the known type.
+Most of the time you have an expectation regarding the field structure of the read document, so you can use the function `FieldByName` which returns a `TJSONObject`. In this way, you can quickly access their field contents via the name and the known field type. With the help of the class helper for `TJSONObject` in the unit `FB4D.Helpers` you can easily read a value of the known type.
 
 For root fields, the interface _IFirestoreDocument_ provides an even faster way:
 ```
@@ -124,4 +125,4 @@ If the field in the document is optional, there are additional methods for each 
 
 ### Read Nested Data Structures from Documents
 
-Chapter is still under construction!
+The chapter is still under construction!
