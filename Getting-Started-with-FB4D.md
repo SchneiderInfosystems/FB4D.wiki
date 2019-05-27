@@ -143,6 +143,7 @@ With the help of the **DemoFB4D** application, you can start your first steps wi
 In a second step, you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the combo box on option _Simple Document_.
 
 ![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
+Hint: The figure above shows an older version of the DemoFB4D project. Today, the checkbox is replaced by a combo box and a button _Run Query_ was added
 
 As next change the combo box to the option _Complex Document_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
@@ -151,6 +152,15 @@ As next change the combo box to the option _Complex Document_ and click the butt
 To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when clicking on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` in order to print nested structured data like arrays and maps.
  
 In cases, only one field or few fields of a larger document shall be mutated the button and its underlying method `Patch Document` is the right approach for this task. In the end, you can delete the entire document again by the click on the button _Delete Document_.   
+
+Before you can start the _Run Query_ demonstration you need some structured data in a collection. For this purpose, a 3rd option was added in the combo box _Docs for Run Query_. For playing with the query you firstly need to enter several documents (acts as records) into a collection (acts as a table). For this purpose add the desired collection name, select the option _Docs for Run Query_ and press several times _Create Document_ followed by _Insert/Update Doc_. In the firebase console you can see under your collection node several documents with their automatical created ID with the following document (record) structure: 
+
+* documentCreated: Timestamp
+* hint: string
+* info: string
+* testInt: integer (a random number between 0 and 100)
+
+If you click on _Run Query_ you get all documents that have a testInt value greater than the selected value in the trackbar _Min test val_.  
 
 ## First steps with the Storage
 
