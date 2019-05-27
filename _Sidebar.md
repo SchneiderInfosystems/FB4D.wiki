@@ -11,7 +11,7 @@
 * [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
 * [_ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-[Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
+[Real-Time Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
 
 [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
 * [_IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
