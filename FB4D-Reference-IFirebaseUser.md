@@ -68,7 +68,7 @@ function CreatedAt: TDateTime;
 ```    
 #### Get Token Details and Claim Fields
 
-Return the access token as string:
+Return the access token as a string:
 ```
 function Token: string;
 ```
@@ -76,7 +76,7 @@ When will the access token be expired:
 ```
 function ExpiresAt: TDateTime;
 ````
-In order to refresh the access token without to re-sign-in the refresh-token needs to be send to the _Firebase Authentication Service_. This will be done usually automatically within the FB4D. For getting the refresh token use the following function:
+In order to refresh the access token without to re-sign-in the refresh-token needs to be sent to the _Firebase Authentication Service_. This will be done usually automatically within the FB4D. Use the following function to retrieve the update token:
 ```
 function RefreshToken: string;
 ```
@@ -84,11 +84,11 @@ The following 3 functions are available only when the conditional compiling swit
 ```
 function TokenJWT: ITokenJWT;
 ```
-This functions returns a list with all claim field names in the _JWTToken_. In addition to the standard fields of the _Firebase Authorization Service_, it is possible to add also project specific fields on server side by writing an _Firebase Function_ that extends the _JWTToken_. This can be used for example to integrate an own access level into the token.
+This function returns a list with all claim field names in the _JWTToken_. In addition to the standard fields of the _Firebase Authorization Service_, it is possible to add also project-specific fields on server side by writing a _Firebase Function_ that extends the _JWTToken_. This can be used for example to integrate an own access level into the token.
 ```
 function ClaimFieldNames: TStrings;
 ```
-This functions returns the contant of a claim field as JSON value. 
+This function returns the content of a claim-field as a JSON value. 
 ```
 function ClaimField(const FieldName: string): TJSONValue;
 ```
