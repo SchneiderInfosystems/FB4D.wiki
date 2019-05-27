@@ -143,7 +143,7 @@ With the help of the **DemoFB4D** application, you can start your first steps wi
 In a second step, you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the combo box on option _Simple Document_.
 
 ![The first document created with DemoFB4D viewed in the Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreDemo.png)
-Hint: The figure above shows an older version of the DemoFB4D project. Today, the checkbox is replaced by a combo box and a button _Run Query_ was added
+Hint: The figure above shows an older version of the DemoFB4D project. Today, the checkbox is replaced by a combo box and a button _Run Query_ was added on the right.
 
 As next change the combo box to the option _Complex Document_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
