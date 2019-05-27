@@ -162,7 +162,12 @@ The _Firestore Database_ offers a structured query that is comparable to an SQL-
 If you click on _Run Query_ you get all documents that have a testInt value greater than the selected value in the trackbar _Min test val_. 
 
 The _Run Query_ demo function works also for first level child documents. For this purpose tick the option _Use Child Document_ and add again some documents. In this mode, the _Run Query_ does not longer return the entire document but a subset of the field defined in the select clause: _testInt_, _documentCreated_ and _info_.
-It demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
+In addition, this example shows also the usage of two-level sort order (first level: _testInt_ ascending, second level _documentCreated_ descending).
+If you call this button with ticked child document the first time you will see an error from Firebase because two-level sort order execution requires an index on this collection. In order to create this index, you can use the delivered URL which is attached to the error message from _Firebase_.
+
+![The Firebase requires an index on the collection in order to execute two-level sort orders](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreTwoLevelOrderErrorCreateIndex.png)
+
+Furthermore, this second _RunQuery_ demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
 For testing also the methods StartAt and EndAt you have to uncomment some lines of code and insert real values for the testInt field from your _Firestore Database_.
 
 ## First steps with the Storage
