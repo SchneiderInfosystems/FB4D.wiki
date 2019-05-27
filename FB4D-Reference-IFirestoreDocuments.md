@@ -9,6 +9,8 @@ IFirestoreDocuments = interface(IInterface)
   function Count: integer;
   function Document(Ind: integer): IFirestoreDocument;
   function ServerTimeStamp(TimeZone: TTimeZone): TDateTime;
+  function SkippedResults: integer;
 end;
 ```
-While the first two functions allow the access to the list of documents, the third function returns the timestamp  as the document was read from the _Firestore_. This can be helpful in timestamp comparisons, where timestamps from the data must be compared to that of the read access, for example, to determine if a previous document write was done within the last minute or seconds.
+
+While the first two functions allow access to the list of documents, the third function returns the timestamp as the document was read from the _Firestore_. This can be helpful in timestamp comparisons, where timestamps from the data must be compared to that of the read access, for example, to determine if a previous document write was done within the last minute or seconds. If the document list was fetched with the method _RunQuery_ by using an _offset_ the function SkippedResults returns the passed offset number to the query.  
