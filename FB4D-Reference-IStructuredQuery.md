@@ -32,7 +32,7 @@ Database.RunQuery(
      TQueryFilter.BooleanFieldFilter('MyVal', woLessThan, 5.0)]),
   OnDocuments, OnRequestError)
 ```
-Because the Delphi class interface uses automatic reference counting _ARC_ you do not need manually to get free the created instances of _IQueryFilter_ and _IStructuredQuery_. This enables the high efficent fluent interface design.
+Because the Delphi class interface uses automatic reference counting _ARC_ you do not need manually to get free the created instances of _IQueryFilter_ and _IStructuredQuery_. This enables the efficient fluent interface design, which after having created the structured query, loops it through several filter functions like ``Select`` or ``OrderBy``.
 
 If you do not need the entire document, you can use  ``IStructuredQuery.Select(FieldRefs: TRequestResourceParam)`` and pass only a list of field names. For better code there is also a class method ``TStructuredQuery.CreateForSelect``implemented that creates an _IStructuredQuery_ and call the method select as first:
 
