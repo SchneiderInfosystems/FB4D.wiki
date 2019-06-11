@@ -22,7 +22,7 @@ TFirestoreFieldType = (fftNull, fftBoolean, fftInteger, fftDouble,
  fftMap);
 ```
 
-For this purpose the `TJSONHelper` class helper offers these functions that returns a TJSONPair for the field name and the field body.
+For this purpose the `TJSONHelper` class helper offers these functions that returns a `TJSONPair` for the field name and the field body.
 ```
 class function SetString(const VarName, Val: string): TJSONPair;
 class function SetInteger(const VarName: string; Val: integer): TJSONPair;
@@ -47,7 +47,7 @@ IFirestoreDocument.AddOrUpdateField(TJSONObject.SetMap('MyMap', [
 
 The array type is more flexible than its pendant in Pascal. The array type is more flexible than an array in Pascal because each element can store a different type. Unlike the type map, the array does not have a field name per element.
 
-In order to build nested data structures with arrays the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named Set<Type>Value and requires only the field value as a parameter:
+In order to build nested data structures with arrays, the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named `Set<Type>Value` and requires only the field value as a parameter:
 
 ```
 class function SetString(const VarName, Val: string): TJSONPair;
@@ -80,7 +80,7 @@ IFirestoreDocument = interface(IInterface)
   function AddOrUpdateField(Field: TJSONPair): IFirestoreDocument; overload;
   function AddOrUpdateField(const FieldName: string; Val: TJSONValue): IFirestoreDocument; overload;
 ```
-Hint: The AddOrUpdateField method supports optionally the use of fluent interface design.
+Hint: The `AddOrUpdateField` method supports optionally the use of fluent interface design os you can easily add multiple fields in one step without the need of store the `IFirestoreDocument` in a local variable because you can pass it directly to the consuming method e.g. `CreateDocument`.
 
 ### Read Access 
 
@@ -105,11 +105,11 @@ FirestoreDocument = interface(IInterface)
 
 The function `DocumentName` returns the entire path of the document in the _Firestore_ if the boolean parameter is true. If false, the function returns only the document ID in the surrounding collection.
 
-The function `CreateTime` returns the time when a document was first written into the database. Aslong the document is still under construction in FB4D there is no creation time available.
+The function `CreateTime` returns the time when a document was first written into the database. As long the document is still under construction in FB4D there is no creation time available.
 
 The function `UpdateTime` returns the timestamp of the last write access for this document.
 
-With the function `CountFields` and the function `Fields(Ind)` you can readout the root fields of the document. The function `FieldType(Ind)` informs about the field type (fftNull..fftMap) of the field.
+With the function `CountFields` and the function `Fields(Ind)` you can readout the root fields of the document. The function `FieldType(Ind)` informs about the field type `(fftNull..fftMap)` of the field.
 
 ### Read Data of Simple Field Types from Documents
 
@@ -117,12 +117,58 @@ Most of the time you have an expectation regarding the field structure of the re
 
 For root fields, the interface _IFirestoreDocument_ provides an even faster way:
 ```
-StringFieldValue := IFirestoreDocument.GetStringValue(StringFieldName);
-IntegerFieldValue := IFirestoreDocument.GetIntegerValue(StringFieldName);
+function IFirestoreDocument.GetStringValue(StringFieldName: string): string;
+function IFirestoreDocument.GetIntegerValue(IntegerFieldName: string): integer;
+function IFirestoreDocument.GetDoubleValue(DoubleFieldName: string): double;
+function IFirestoreDocument.GetTimeStampValue(TimeStampFieldName: string): TDateTime;
+function IFirestoreDocument.GetBoolValue(BooleanFieldName: string): boolean;
+function IFirestoreDocument.GetGeoPoint(GeoFieldName: string): TLocationCoord2DValue;
+function IFirestoreDocument.GetReference(ReferenceFieldName: string): string;
+function IFirestoreDocument.GetBytes(ByteFieldName: string): TBytes;
 ```
 
 If the field in the document is optional, there are additional methods for each field type that require a default value. While `GetStringValue` throws an exception if the field is not present in the document, the function `GetStringValueDef(const FieldName, Default: string): string` returns the default value in the same situation.
 
 ### Read Nested Data Structures from Documents
+#### Read Arrays
 
-The chapter is still under construction!
+For read arrays, the _IFirestoreDocument_ interface offers the following functions:
+```
+function GetArraySize(const FieldName: string): integer;
+function GetArrayType(const FieldName: string; Index: integer): TFirestoreFieldType;
+function GetArrayItem(const FieldName: string; Index: integer): TJSONPair;
+function GetArrayValue(const FieldName: string; Index: integer): TJSONValue;
+function GetArrayValues(const FieldName: string): TJSONObjects;
+```
+While `GetArraySize` returns the number of element, the function `GetArrayType(Index)` informs about the element type which can be different for each element! Note that in this point an array of _Firebase_ differs significantly from an array in _Delphi_. 
+
+In order to get the element of an array, you can use the method `GetArrayValue(Index)` that returns a TJSONValue. To access the value of such array element, use the same class helper functions as `GetStringValue` and `GetIntegerValue` without passing in a field name because all the elements in an array are nameless.  
+
+For sub-arrays, the `TJSONObject` class helper function `GetArraySize` returns the number of elements in an array. To access an element of the array, you can use the following class helper function: 
+```
+function GetArrayItem(Ind: integer): TJSONObject;
+```
+
+Often in _Firebase_ documents, data are structured within an array of maps. To access directly the elements of the maps the following method can be used:
+```
+function GetArrayMapValues(const FieldName: string): TJSONObjects;
+```
+
+#### Read Maps
+
+For read maps (similar to records in _Delphi_), the _IFirestoreDocument_ interface offers the following functions:
+```
+function GetMapSize(const FieldName: string): integer;
+function GetMapType(const FieldName: string; Index: integer): TFirestoreFieldType;
+function GetMapValue(const FieldName: string; Index: integer): TJSONValue;
+function GetMapValues(const FieldName: string): TJSONObjects;
+```
+
+Note: Currently, the library does not offer a method to access a variable in a map by the element name.
+
+For sub maps, you get the number of elements by the `TJSONObject` class helper method `GetMapSize`. To access an element of the map, you can use the following class helper function: 
+```
+function GetMapItem(Ind: integer): TJSONPair;
+```
+Here you get a `TJSONPair` that contains the name of the element and the value as `TJSONObject`. Note that elements in maps are not nameless like elements of arrays.
+
