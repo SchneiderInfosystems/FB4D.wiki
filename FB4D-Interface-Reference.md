@@ -14,11 +14,11 @@ Before you can address any other _Firebase Service_ every application has to cal
 
 ## Interfaces for Real-Time Database 
 
-_Rom was not built in one day. That is why this chapter and the followings are still under construction. Please visit this page in few days again._
+The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchronize data between multiple client applications. The data is stored as a large JSON tree. Applications can register an event handler to monitor to all changes in and under a JSON node.  
 
-### Interface _IRealTimeDB_
+[Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
 
-### Interface _IFirebaseEvent_
+[Interface _IFirebaseEvent_](FB4D-Reference-IFirebaseEvent)
 
 ## Interfaces for Firestore Database
 
