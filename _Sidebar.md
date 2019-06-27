@@ -12,6 +12,8 @@
 * [_ITokenJWT_](FB4D-Reference-ITokenJWT)
 
 [Real-Time Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
+* [Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
+* [Interface _IFirebaseEvent_](FB4D-Reference-IFirebaseEvent)
 
 [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
 * [_IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
