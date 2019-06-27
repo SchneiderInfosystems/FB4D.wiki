@@ -1,8 +1,11 @@
 ### Interface _IRealTimeDB_
 
-In this chapter, the synchronous method calls will be described only in order to simplify the description. 
+This chapter only describes the synchronous method calls for convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
-The _Get_ method returns a JSON node with all sub-nodes for a distinct JSON path. For this purpose, the node path will be passed as a dynamic string array in the `ResourceParams` (e.g. ['Top', 'Mid', 'Low'] for a JSON path '/Top/Mid/Low'). As result, the caller gets a _TJSONValue_ class which can be a derived _TJSONObject_ for a JSON node that includes more than one field or contains sub-nodes. Be aware that the caller has to free this TJSONValue in order to avoid memory leaks.
+The _Get_ method returns a JSON node with all sub-nodes for a distinct JSON path. 
+For this purpose, the node path in the `ResourceParams` is passed as a dynamic string array (e.g. ['Top', 'Mid', 'Low'] for a JSON path '/Top/Mid/Low'). 
+
+As a result, the caller receives a _TJSONValue_ class, which can be a derived _TJSONObject_ for a JSON node that contains more than one field or subnodes. Note that the caller has to free this _TJSONValue_ to avoid memory leaks. The _QueryParams_ can optionally be used to order the result or the limit the range of the result. For details see the demo application in `TfmxFirebaseDemo.GetOptions`.
   
     function GetSynchronous(ResourceParams: TRequestResourceParam;
       QueryParams: TQueryParams = nil): TJSONValue; 
