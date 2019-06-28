@@ -22,11 +22,11 @@ The following code excerpt shows an application for using the asynchronous _Get_
       try
         with Query do
         begin
-          Add(cGetQueryParamOrderBy, ['"' + FieldNameToSort + '"']);
+          Add(cGetQueryParamOrderBy, ['"' + SortNodeName + '"']);
           Add(cGetQueryParamLimitToFirst, [NumberOfFirstRow]);
           Add(cGetQueryParamLimitToLast, [NumberOfLastRow]);
         end;
-        fRealTimeDB.Get(['TopNode', 'BottomNode'], OnGetResponse, OnGetError, Query);
+        fRealTimeDB.Get([TopNodeName, BottomNodeName], OnGetResponse, OnGetError, Query);
       finally
         Query.Free;
       end; 
