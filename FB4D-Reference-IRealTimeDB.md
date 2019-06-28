@@ -1,6 +1,6 @@
 ### Interface _IRealTimeDB_
 
-This chapter only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
+This chapter mainly only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
 The _Get_ method returns a JSON node with all sub-nodes for a distinct JSON path. 
 For this purpose, the node path in the `ResourceParams` is passed as a dynamic string array (e.g. ['Top', 'Mid', 'Low'] for a JSON path '/Top/Mid/Low'). 
