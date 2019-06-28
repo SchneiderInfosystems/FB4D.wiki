@@ -2,6 +2,8 @@
 
 This chapter mainly only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
+#### Read a JSON Node
+ 
 The _Get_ method reads a JSON node and returns it with all subnodes for a given JSON path.
 For this purpose, the node path is passed in the `ResourceParams` as a dynamic string array (e.g. ['Top', 'Mid', 'Low'] to build the following JSON path: '/Top/Mid/Low'). 
 
@@ -37,6 +39,8 @@ The following code excerpt shows an application for using the asynchronous _Get_
 
     procedure TMyForm.OnGetError(const RequestID, ErrMsg: string); ...
   
+#### Write a JSON Node
+
 The _Put_ method writes or overwrites an entire JSON node with all its child nodes for a given JSON path.
 
     function PutSynchronous(ResourceParams: TRequestResourceParam;
@@ -64,16 +68,26 @@ The following code excerpt shows an application for using the asynchronous _Put_
 
     procedure TMyForm.OnPutError(const RequestID, ErrMsg: string); ...
 
-The chapter is still under construction. The following methods are not yet explained:
+#### Delete a JSON Node
 
-    function PostSynchronous(ResourceParams: TRequestResourceParam;
-      Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; // The caller has to free the TJSONValue
-
-    function PatchSynchronous(ResourceParams: TRequestResourceParam;
-      Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; // The caller has to free the TJSONValue
+To delete an entire node in the JSON tree you shall use the _Delete_ method. In the _ResourceParams_ you shall pass the to JSON path.
 
     function DeleteSynchronous(ResourceParams: TRequestResourceParam;
       QueryParams: TQueryParams = nil): boolean;
+
+#### The chapter is still under construction 
+
+The following methods are not yet explained:
+
+    function PostSynchronous(ResourceParams: TRequestResourceParam;
+      Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
+
+Note that the caller has to free this _TJSONValue_ to avoid memory leaks. 
+
+    function PatchSynchronous(ResourceParams: TRequestResourceParam;
+      Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
+
+Note that the caller has to free this _TJSONValue_ to avoid memory leaks. 
 
     function ListenForValueEvents(ResourceParams: TRequestResourceParam;
       ListenEvent: TOnReceiveEvent; OnStopListening: TOnStopListenEvent;
