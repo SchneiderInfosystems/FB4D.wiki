@@ -75,26 +75,37 @@ To delete an entire node in the JSON tree you must use the _Delete_ method. In t
     function DeleteSynchronous(ResourceParams: TRequestResourceParam;
       QueryParams: TQueryParams = nil): boolean;
 
-#### The chapter is still under construction 
+#### Write a New Node by using an Automatically Generated ID
 
-The following methods are not yet explained:
+The _Post_ method is comparable to an auto-increment index in relational databases. It creates a subnode with a unique ID. 
 
     function PostSynchronous(ResourceParams: TRequestResourceParam;
       Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
 
 Note that the caller has to free this _TJSONValue_ to avoid memory leaks. 
 
+#### Change the content of an existing node
+
+The _Put_ method does not allow to change the content of the value of a node that contains sub-nodes without lost of sub-nodes. For this purpose, the method _Patch_ must be used.
+ 
     function PatchSynchronous(ResourceParams: TRequestResourceParam;
       Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
 
 Note that the caller has to free this _TJSONValue_ to avoid memory leaks. 
+
+#### Install a Listener for Changes in a JSON Node
+
+Install a listener to be notified of any changes in and under a particular JSON node. The following function starts a long-running REST call that receives a message by any data change on the registered node. This is a much better approach than polling a JSON node with repeated calls of the method _Get_ because much less data is required to transfer between the cloud database and the client application.
 
     function ListenForValueEvents(ResourceParams: TRequestResourceParam;
       ListenEvent: TOnReceiveEvent; OnStopListening: TOnStopListenEvent;
       OnError: TOnRequestError;
       OnAuthRevoked: TOnAuthRevokedEvent = nil): IFirebaseEvent;
 
+#### Get the time stamp of the last alive message from the server when a listener is running
+
     function GetLastKeepAliveTimeStamp: TDateTime;
+
 
     function GetServerVariablesSynchronous(const ServerVarName: string;
       ResourceParams: TRequestResourceParam): TJSONValue;
