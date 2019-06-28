@@ -13,7 +13,7 @@ As a result, the caller receives a _TJSONValue_ class, which can be a derived _T
 The _QueryParams_ can optionally be used to sort the result with Order-By or to limit the range of the result. 
 The following code excerpt shows an application for using the asynchronous _Get_ method call along with the optional arguments in _QueryParams_.
 
-    procedure TMyForm.GetRealTimeNodes(const TopNodeName, BottomNodeName, 
+    procedure TMyForm.GetRealTimeNodes(const TopNodeName, MidNodeName, 
       SortNodeName: string; NumberOfFirstRow, NumberOfLastRow: integer);
     var
       Query: TQueryParams;
@@ -26,7 +26,7 @@ The following code excerpt shows an application for using the asynchronous _Get_
           Add(cGetQueryParamLimitToFirst, [NumberOfFirstRow]);
           Add(cGetQueryParamLimitToLast, [NumberOfLastRow]);
         end;
-        fRealTimeDB.Get([TopNodeName, BottomNodeName], OnGetResponse, OnGetError, Query);
+        fRealTimeDB.Get([TopNodeName, MidNodeName], OnGetResponse, OnGetError, Query);
       finally
         Query.Free;
       end; 
