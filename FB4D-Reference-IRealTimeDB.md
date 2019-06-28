@@ -102,10 +102,17 @@ Install a listener to be notified of any changes in and under a particular JSON 
       OnError: TOnRequestError;
       OnAuthRevoked: TOnAuthRevokedEvent = nil): IFirebaseEvent;
 
-#### Get the time stamp of the last alive message from the server when a listener is running
+The function returns an interface to [IFirebaseEvent](FB4D-Reference-IFirebaseEvent) to stop the listener again.
+
+#### Last Time Stamp When Listener Is Running
+
+Get the time stamp of the last alive message from the server when a listener is running:
 
     function GetLastKeepAliveTimeStamp: TDateTime;
 
+#### Get a Server Variable
+
+With this method, a server variable (the server timestamp which is number as Unix formatted timestamp) can be written into a node of the given database path. As result, the server time will be returned.
 
     function GetServerVariablesSynchronous(const ServerVarName: string;
       ResourceParams: TRequestResourceParam): TJSONValue;
