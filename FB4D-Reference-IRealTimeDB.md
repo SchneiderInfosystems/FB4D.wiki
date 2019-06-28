@@ -70,7 +70,7 @@ The following code excerpt shows an application for using the asynchronous _Put_
 
 #### Delete a JSON Node
 
-To delete an entire node in the JSON tree you shall use the _Delete_ method. In the _ResourceParams_ you shall pass the to JSON path.
+To delete an entire node in the JSON tree you must use the _Delete_ method. In the _ResourceParams_ pass the desired JSON path as a dynamic string array.
 
     function DeleteSynchronous(ResourceParams: TRequestResourceParam;
       QueryParams: TQueryParams = nil): boolean;
