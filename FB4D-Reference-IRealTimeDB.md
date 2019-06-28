@@ -37,12 +37,34 @@ The following code excerpt shows an application for using the asynchronous _Get_
 
     procedure TMyForm.OnGetError(const RequestID, ErrMsg: string); ...
   
-The _Put_ method writes or overwrites a JSON node with its child nodes for a distinct JSON path.
+The _Put_ method writes or overwrites an entire JSON node with all its child nodes for a given JSON path.
 
     function PutSynchronous(ResourceParams: TRequestResourceParam;
       Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
 
-The chapter is still under construction.
+The following code excerpt shows an application for using the asynchronous _Put_ method call.
+
+    procedure TMyForm.GetRealTimeNodes(const TopNodeName, MidNodeName, 
+      FieldAVal, FieldBVal: string);
+    var
+      Data: TJSONObject;
+    begin
+      Data := TJSONObject.Create;
+      try
+        Data.AddPair('FieldA', FieldAVal);
+        Data.AddPair('FieldB', FieldBVal);
+        fRealTimeDB.Put([TopNodeName, MidNodeName], Data, OnPutResponse, OnPutError);
+      finally
+        Data.Free;
+      end;
+    end;
+    
+    procedure TMyForm.OnPutResp(ResourceParams: TRequestResourceParam;
+      Val: TJSONValue); ...
+
+    procedure TMyForm.OnPutError(const RequestID, ErrMsg: string); ...
+
+The chapter is still under construction. The following methods are not yet explained:
 
     function PostSynchronous(ResourceParams: TRequestResourceParam;
       Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; // The caller has to free the TJSONValue
