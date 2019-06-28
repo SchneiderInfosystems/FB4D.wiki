@@ -1,16 +1,43 @@
 ### Interface _IRealTimeDB_
 
-This chapter only describes the synchronous method calls for convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
+This chapter only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
 The _Get_ method returns a JSON node with all sub-nodes for a distinct JSON path. 
 For this purpose, the node path in the `ResourceParams` is passed as a dynamic string array (e.g. ['Top', 'Mid', 'Low'] for a JSON path '/Top/Mid/Low'). 
 
-As a result, the caller receives a _TJSONValue_ class, which can be a derived _TJSONObject_ for a JSON node that contains more than one field or subnodes. Note that the caller has to free this _TJSONValue_ to avoid memory leaks. The _QueryParams_ can optionally be used to order the result or the limit the range of the result. For details see the demo application in `TfmxFirebaseDemo.GetOptions`.
-  
+As a result, the caller receives a _TJSONValue_ class, which can be a derived _TJSONObject_ for a JSON node that contains more than one field or subnodes. Note that the caller has to free this _TJSONValue_ to avoid memory leaks. 
+
     function GetSynchronous(ResourceParams: TRequestResourceParam;
       QueryParams: TQueryParams = nil): TJSONValue; 
 
-The _Put_ method writes or overwrites a JSON node with child nodes for a distinct JSON path.
+The _QueryParams_ can optionally be used to sort the result with Order-By or to limit the range of the result. 
+The following code excerpt shows an application for using the asynchronous _Get_ method call along with the optional arguments in _QueryParams_.
+
+    procedure TMyForm.GetRealTimeNodes(const TopNodeName, BottomNodeName, SortNodeName: string; 
+      NumberOfFirstRow, NumberOfLastRow: integer);
+    var
+      Query: TQueryParams;
+    begin
+      Query := TQueryParams.Create;
+      try
+        with Query do
+        begin
+          Add(cGetQueryParamOrderBy, ['"' + FieldNameToSort + '"']);
+          Add(cGetQueryParamLimitToFirst, [NumberOfFirstRow]);
+          Add(cGetQueryParamLimitToLast, [NumberOfLastRow]);
+        end;
+        fRealTimeDB.Get(['TopNode', 'BottomNode'], OnGetResponse, OnGetError, Query);
+      finally
+        Query.Free;
+      end; 
+    end;
+
+    procedure TMyForm.OnGetResponse(ResourceParams: TRequestResourceParam;
+      Val: TJSONValue); ...
+
+    procedure TMyForm.OnGetError(const RequestID, ErrMsg: string); ...
+  
+The _Put_ method writes or overwrites a JSON node with its child nodes for a distinct JSON path.
 
     function PutSynchronous(ResourceParams: TRequestResourceParam;
       Data: TJSONValue; QueryParams: TQueryParams = nil): TJSONValue; 
