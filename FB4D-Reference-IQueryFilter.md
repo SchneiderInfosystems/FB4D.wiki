@@ -18,4 +18,11 @@ class function BooleanFieldFilter(const WhereFieldPath: string;
 class function TimestampFieldFilter(const WhereFieldPath: string;
   WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
 ```
+
+As where-operator, _Firestore_ supports only the following operators: _<, <=,>, >=, =, IN-Array_
+
+```
+TWhereOperator = (woUnspecific, woLessThan, woLessThanOrEqual,
+    woGreaterThan, woGreaterThanOrEqual, woEqual, woArrayContains);
+```
 You need nothing else than these class functions from the interface _IQueryFilter_. 
