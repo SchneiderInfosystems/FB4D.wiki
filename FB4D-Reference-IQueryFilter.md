@@ -25,6 +25,8 @@ As where-operator, _Firestore_ supports only the following operators: _<, <=,>, 
 TWhereOperator = (woUnspecific, woLessThan, woLessThanOrEqual,
     woGreaterThan, woGreaterThanOrEqual, woEqual, woArrayContains);
 ```
-You need nothing else than these class functions from the interface _IQueryFilter_. 
+Be aware that no _<>_ operator is available. According to the _Firestore_ documentation, you should combine the two queries for _<_ and _>_ to get the not-equal result set.
 
-For further information see also [Google's Firestore Documentation: Query Operators](https://firebase.google.com/docs/firestore/query-data/queries#query_operators)
+You need nothing else than listed class functions from the interface _IQueryFilter_. 
+
+For further information about queries see also [Google's Firestore Documentation: Query Operators](https://firebase.google.com/docs/firestore/query-data/queries#query_operators)
