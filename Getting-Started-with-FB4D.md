@@ -2,7 +2,7 @@ For your first steps with the _Firebase for Delphi Library_ this document contai
 
 ## Be familiar with Firebase
 
-A good starting point is documentation from _Google_:
+A good starting point is the documentation from _Google_:
 https://firebase.google.com/docs.
 
 Before you can use this library, you need your own _Firebase_ project. For this purpose create a test project in the _Firebase Console_ at
@@ -168,8 +168,12 @@ If you call this button with ticked child document the first time you will see a
 ![The Firebase requires an index on the collection in order to execute two-level sort orders](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreTwoLevelOrderErrorCreateIndex.png)
 
 Furthermore, this second _RunQuery_ demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
-For testing also the methods StartAt and EndAt you have to uncomment some lines of code and insert real values for the testInt field from your _Firestore Database_.
+For testing also the methods _StartAt_ and _EndAt_ you have to uncomment some lines of code and insert real values for the _testInt_ field from your _Firestore Database_.
 
 ## First steps with the Storage
 
-The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving. 
+The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving.
+ 
+First, you need to enter the field _Storage Bucket_ that you received from the _Storage_ tab using the _Firebase Console_. It is the link URL without the prefix "gs://". If you have already uploaded a file into the root of the bucket using the _Firebase Console_, you can enter in the field _Object_ the file name only. For a file uploaded into a subfolder enter the file name and its folder path separated by a "/" in the field _Object_. Now you can press _Get Synchronous_ or _Get Asynchronous_ to retrieve the metadata of this object.
+
+![For a stored file in the Firebase Storage you get information with the method Get](https://github.com/SchneiderInfosystems/FB4D/wiki/StorageGet.png)
