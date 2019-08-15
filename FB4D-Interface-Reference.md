@@ -2,9 +2,25 @@
 
 This document describes all **FB4D** class interfaces locatable in the unit _FB4D.Interfaces_. To simplify the interface description the synchronous method call will be described only. The asynchronous method requires the same parameters together with two call back methods for success and failure situation. Keep in mind that for asynchronous calls the caller class must be alive as long the call is ongoing.
 
+## Interface for Firebase Configuration and Class Factory
+
+The interface _IFirebaseConfiguration_ provides an easy way to access all other interfaces of _FB4D_. It contains a class factory to store the instances of the interface to authentication, both databases, the storage, and the Firebase functions. 
+```
+  IFirebaseConfiguration = interface(IInterface)
+    function Auth: IFirebaseAuthentication;
+    function RealTimeDB: IRealTimeDB;
+    function Database: IFirestoreDatabase;
+    function Storage: IFirebaseStorage;
+    function Functions: IFirebaseFunctions;
+  end;
+```
+
+There are two ways to create an instance of the class _TFirebaseConfiguration_:
+Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
+
 ## Interfaces for Firebase Authentication
 
-Before you can address any other _Firebase Service_ every application has to call the _Firebase Authentication Service_ in order to get an authentication token.
+In most applications, you will not call any other _Firebase services_ until you have received an authentication token using the _Firebase Authentication Service_. For a quick and dirty application (e.g. _RTDB_SimpleReadWrite_ of the _FB4D Sample Projects_), you can also use a service without such an authentication token. In this case, however, you must disable all access rules for _Firebase_.
  
 [Interface _IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
 
