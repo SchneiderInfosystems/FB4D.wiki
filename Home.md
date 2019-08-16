@@ -5,6 +5,7 @@
 3. [Project Settings for FB4D](Project-settings-for-FB4D)
 4. A second example project: The Cloud Clipboard as Cross-Platform App (Chapter not available yet)
 5. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
+    * [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
     * [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
     * [Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
     * [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
