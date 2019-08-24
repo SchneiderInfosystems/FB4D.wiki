@@ -52,7 +52,7 @@ The _Firestore Database_ is newer than the _Realtime Database_ and better scalab
 
 ## Interface for Firebase Functions
 
-### Interface _IFirebaseFunctions_ 
+[Interface _IFirebaseFunctions_](FB4D-Reference-IFirebaseFunctions)
 
 ## Interface for Firebase Storage
 
