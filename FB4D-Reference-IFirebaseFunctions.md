@@ -26,6 +26,9 @@ exports.addMessage = functions.https.onCall((data, context) => {
 });
 ```
 
+You can call this function from your application with the following code:
+
+```
 var
   Params: TJSONObject;
 begin
@@ -33,3 +36,4 @@ begin
   Params.AddPair('text', 'Your Message');
   IFirebaseConfiguration.Functions.CallFunctionSynchronous('addMessage', Params);
 end;
+```
