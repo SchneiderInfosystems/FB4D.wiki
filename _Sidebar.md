@@ -24,7 +24,7 @@
 * [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
-[Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
+[Firebase Functions](FB4D-Interface-Reference#IFirebaseFunctions)
 
 [Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
 
