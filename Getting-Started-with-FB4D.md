@@ -14,9 +14,15 @@ For the access of the _Firebase REST API_ you need your **Project ID** and the *
 
 In order to allow users to access the _Firebase_ cloud database, you have to set up the authentication methods.
 For this purpose setup in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers only:
+
 * Email/Password
 * Anonymous
-For first tests enable at least the Email/Password provider. 
+
+Hint: Since FB4D version 0.9.4 you can access the databases and the storage without using the authentication.
+[FB4D/Samples/RTDB_SimpleReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_SimpleReadWrite)
+shows an example of this access.
+
+For the first tests in the next chapter enable at least the Email/Password provider. 
 
 ## Start with the Delphi Project DemoFB4D
 
