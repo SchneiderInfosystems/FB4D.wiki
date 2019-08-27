@@ -65,7 +65,7 @@ If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you
 
 ## The First Steps in the Real-Time Database
 
-The description assumes that your real-time database is empty and the access rules for write and read are unrestricted. This is always the case for a new created _Firebase_ project. Data in the _Firebase Realtime Database_ is stored as JSON objects. For more information see https://firebase.google.com/docs/database/web/structure-data.
+The description assumes that your real-time database is empty and the access rules for write and read are unrestricted. This is always the case for a new created _Firebase_ project. Data in the _Firebase Realtime Database_ is stored as JSON objects. For more information see [Firebase Documentation: Structure Your Database](https://firebase.google.com/docs/database/web/structure-data).
 
 ### Write your first JSON Node
 
