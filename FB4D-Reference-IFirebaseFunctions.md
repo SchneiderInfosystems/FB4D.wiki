@@ -13,8 +13,8 @@ _FB4D_ offers the following interface for calling a cloud function from your app
     procedure CallFunction(OnSuccess: TOnFunctionSuccess;
       OnRequestError: TOnRequestError; const FunctionName: string;
       Params: TJSONObject = nil);
-    procedure CallFunctionSynchronous(const FunctionName: string;
-      Params: TJSONObject = nil);
+    function CallFunctionSynchronous(const FunctionName: string;
+      Params: TJSONObject = nil): TJSONObject;
   end;
 ```
 
@@ -30,10 +30,10 @@ You can call this function from your application with the following code:
 
 ```
 var
-  Params: TJSONObject;
+  Params, ResObj: TJSONObject;
 begin
   Params := TJSONObject.Create;
   Params.AddPair('text', 'Your Message');
-  IFirebaseConfiguration.Functions.CallFunctionSynchronous('addMessage', Params);
+  ResObj := IFirebaseConfiguration.Functions.CallFunctionSynchronous('addMessage', Params);
 end;
 ```
