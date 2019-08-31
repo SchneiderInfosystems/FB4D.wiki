@@ -62,6 +62,7 @@ The button **Reset Password** advice _Firebase_ to send an email to the entered 
 The button **User Data** retrieves detail information of the signed in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
 
 If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can log in without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
+Please note that with the anonymous authentication, the UserID changes every time you log in. That means that the UserID can not be linked to a device for storing persistent data. The idea of ​​Anonymous Authentication is that a user can start the application without entered an email address nevertheless in order to use the first simple functions of your applications. If the user decides later to remain his entered data for future use your application can offer a function to convert the account to a persistent account with the email of the user and a password. For this purpose, the button **Link EMail/Pwd** allows upgrading the user account after login as anonymous.
 
 ## The First Steps in the Real-Time Database
 
