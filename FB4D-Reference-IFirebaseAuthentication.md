@@ -29,6 +29,13 @@ For non-security-sensitive applications, an anonymous login by the following met
 ```
 function SignInAnonymouslySynchronous: IFirebaseUser;
 ```
+Note that the user ID changes each time you log in, so you can not create persistent user data.
+
+The following function allows converting an anonymous user account into a persistent account by specifying the email and password.
+```
+function LinkWithEMailAndPasswordSynchronous(const EMail, Password: string): IFirebaseUser;
+```
+Therefore the user ID is retained and all user data collected during the anonymous login remains connected to the new persistent user account. After executing this command, you must first re-login with the new credentials because you need a new token for accessing firebase.
 
 To check whether an email address is already registered, the method _FetchProvidersForEMail_ can be used. It returns true if the email is already registered. Furthermore, the string list contains the provider names of the applied authentication methods.
 
