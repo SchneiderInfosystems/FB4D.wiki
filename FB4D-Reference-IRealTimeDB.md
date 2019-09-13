@@ -110,12 +110,18 @@ The callback function `ListenEvent` will be called when there is a data change w
       Params: TRequestResourceParam; JSONObj: TJSONObject) of object;
 
 In the event parameter string, we expect either `put` when the entire node should be replaced on client side. A `patch` will be received if the `data` in the resulting JSON concerns to a relative path. A `cancel` will be received in case of unexpected errors. For more information about cancel see also the [Firebase Documentation](https://firebase.google.com/docs/reference/rest/database).
-The following constants have been defined in _**FB4D.Interfaces**_:
+The `JSONObj`contains for `put` and `patch` the following data:
+
+    data: {"path": <RelativeDBpath>, "data": {<JSONObjectofNodeData>}}
+
+The following constants have been defined in _**FB4D.Interfaces**_ for comparing the `event` and `JSONObj`:
 
     const
       cEventPut = 'put';
       cEventPatch = 'patch';
       cEventCancel = 'cancel';
+      cData = 'data';
+      cPath = 'path';
 
 The callback function `OnStopListening` will be called when the listener was stopped. This happens as a result if the listener was stopped by the application (via `IFirebaseEvent.StopListening`) or because the internet connection was interrupted. In such a case, you should restart the listener when the internet connection becomes available again. Additional to the `OnStopListening` you will get a callback at the function 'OnError' to be informed about the concrete error reason.
 
