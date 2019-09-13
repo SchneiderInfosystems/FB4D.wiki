@@ -52,9 +52,13 @@ The _Firestore Database_ is newer than the _Realtime Database_ and better scalab
 
 ## Interface for Firebase Functions
 
+The _Firebase Cloud Functions_ lets you automatically run backend-code called from your application. 
+
 [Interface _IFirebaseFunctions_](FB4D-Reference-IFirebaseFunctions)
 
 ## Interface for Firebase Storage
+
+The _Firebase Storage_ stores any kind of files in a directory structure. 
 
 [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 
@@ -62,7 +66,7 @@ The _Firestore Database_ is newer than the _Realtime Database_ and better scalab
 
 ## Interfaces for access the Firebase REST API 
 
-These two interfaces are ordinarily used internally in the library only. 
+The following two interfaces are normally used internally in the library only.
 
 [Interface _IFirebaseRequest_](FB4D-Reference-IFirebaseRequest)
 
