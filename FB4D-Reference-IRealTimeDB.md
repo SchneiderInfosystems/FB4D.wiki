@@ -109,8 +109,9 @@ The callback function `ListenEvent` will be called when there is a data change w
     TOnReceiveEvent = procedure(const Event: string;
       Params: TRequestResourceParam; JSONObj: TJSONObject) of object;
 
-In the event parameter string, we expect either `put` when the entire node should be replaced on client side. A `patch` will be received if the `data` in the resulting JSON concerns to a relative path. A `cancel` will be received in case of unexpected errors. For more information about cancel see also the [Firebase Documentation](https://firebase.google.com/docs/reference/rest/database).
-The `JSONObj`contains for `put` and `patch` the following data:
+In the event parameter string, we expect either `put` when the entire node should be replaced on client side. A `patch` will be received if the `data` in the resulting JSON concerns to a relative path. A `cancel` will be received in case of unexpected errors. For more information about `cancel` see also the [Firebase Documentation](https://firebase.google.com/docs/reference/rest/database).
+
+The `JSONObj` contains for `put` and `patch` the following `data` JSON object:
 
     data: {"path": <RelativeDBpath>, "data": {<JSONObjectofNodeData>}}
 
