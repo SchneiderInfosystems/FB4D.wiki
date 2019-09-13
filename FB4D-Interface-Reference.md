@@ -56,9 +56,9 @@ The _Firestore Database_ is newer than the _Realtime Database_ and better scalab
 
 ## Interface for Firebase Storage
 
-### Interface _IFirebaseStorage_
+[Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 
-### Interface _IStorageObject_
+[Interface _IStorageObject_](FB4D-Reference-IStorageObject)
 
 ## Interfaces for access the Firebase REST API 
 
