@@ -104,6 +104,23 @@ Install a listener to be notified of any changes in and under a particular JSON 
 
 The function returns an interface to [IFirebaseEvent](FB4D-Reference-IFirebaseEvent) to stop the listener again.
 
+The callback function `ListenEvent` will be called when there is a data change with the node addressed by the database path passed in `ResourceParams`. 
+
+    TOnReceiveEvent = procedure(const Event: string;
+      Params: TRequestResourceParam; JSONObj: TJSONObject) of object;
+
+In the event parameter string, we expect either `put` when the entire node should be replaced on client side. A `patch` will be received if the `data` in the resulting JSON concerns to a relative path. A `cancel` will be received in case of unexpected errors. For more information about cancel see also the [Firebase Documentation](https://firebase.google.com/docs/reference/rest/database).
+The following constants have been defined in _**FB4D.Interfaces**_:
+
+    const
+      cEventPut = 'put';
+      cEventPatch = 'patch';
+      cEventCancel = 'cancel';
+
+The callback function `OnStopListening` will be called when the listener was stopped. This happens as a result if the listener was stopped by the application (via `IFirebaseEvent.StopListening`) or because the internet connection was interrupted. In such a case, you should restart the listener when the internet connection becomes available again. Additional to the `OnStopListening` you will get a callback at the function 'OnError' to be informed about the concrete error reason.
+
+The optional callback function 'OnAuthRevoked' informs you when the authentication token was renewed automatically by the listener.
+
 #### Last Time Stamp When Listener Is Running
 
 Get the time stamp of the last alive message from the server when a listener is running:
