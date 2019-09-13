@@ -115,7 +115,7 @@ The `JSONObj` contains for `put` and `patch` the following `data` JSON object:
 
     data: {"path": <RelativeDBpath>, "data": {<JSONObjectofNodeData>}}
 
-The following constants have been defined in _**FB4D.Interfaces**_ for comparing the `event` and `JSONObj`:
+The following constants have been defined in _**FB4D.Interfaces**_ to compare the `event` and to read the `JSONObj`:
 
     const
       cEventPut = 'put';
