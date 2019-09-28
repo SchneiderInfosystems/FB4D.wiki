@@ -28,6 +28,8 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
+![Self Registration Diagram](DiagramSelfRegistration.png)
+
 ## Interfaces for Real-Time Database 
 
 The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchronize data between multiple client applications. The data is stored as a large JSON tree. Applications can register an event handler to monitor to all changes in and under a JSON node.  
