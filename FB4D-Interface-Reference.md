@@ -28,7 +28,9 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-![Self Registration Diagram](DiagramSelfRegistration.png)
+### The self Registration Workflow implemented in `FB4D.SelfRegistrationFra.pas`
+
+![Self Registration Diagram](DiagramSelfRegistration.svg)
 
 ## Interfaces for Real-Time Database 
 
