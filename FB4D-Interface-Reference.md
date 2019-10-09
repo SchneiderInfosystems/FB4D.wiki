@@ -28,9 +28,31 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-### The self Registration Workflow implemented in `FB4D.SelfRegistrationFra.pas`
+## The self Registration Workflow implemented in `FB4D.SelfRegistrationFra.pas`
+
+Often, a self-registration workflow is used for e-mail/password authorization, in which users register themselves.
+For this purpose, the FB4D offers a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives a mail directly from the Firebase Authentication Server and sets his password outside the application.
+If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. 
+In addition, the frame also supports automatically logging by using the last saved refresh token. If this function shall not be used, the LastRefreshToken should be empty.
+
+This whole workflow is implemented in the unit SelfRegistrationFra.pas and can be easily integrated into your application.
 
 ![Self Registration Diagram](DiagramSelfRegistration.svg)
+
+There are two start methods available:
+
+    procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
+       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string);
+
+Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
+
+    procedure TFraSelfRegistration.InitializeAuthOnDemand(OnGetAuth: TOnGetAuth;
+      OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string);
+
+As soon a user is valid signed-in the application will be notified by the OnUserResponse callback method:
+
+    TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
+
 
 ## Interfaces for Real-Time Database 
 
