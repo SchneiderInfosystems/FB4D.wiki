@@ -12,6 +12,7 @@
 * [_IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
 * [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
 * [_ITokenJWT_](FB4D-Reference-ITokenJWT)
+* [the-self-registration-workflow-implemented-in-fb4dselfregistrationfrapas](Self Registration Workflow)
 
 [Real-Time Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
 * [Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
