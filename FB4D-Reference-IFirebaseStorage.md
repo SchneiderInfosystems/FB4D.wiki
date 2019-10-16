@@ -10,6 +10,21 @@ begin
 ```
 Alternatively, you can use the class factory _TFirebaseConfiguration.Storage_ to get an instance of _TFirebaseStorage_.
 
+The method _Get_ retrieves the file header record as [_IStorageObject_](https://github.com/SchneiderInfosystems/FB4D/wiki/FB4D-Reference-IStorageObject) from one distinct file (object) from the storage.
+The `ObjectName` contains the file name with its path.
+```
+function GetSynchronous(const ObjectName: string): IStorageObject;
+```
 
-This chapter is still under construction.
-Come back in a few days.
+To upload a new file the method _UploadFromStream_ takes a stream and stores it into the storage by the given _ObjectName_. If the file or object already exists, it will be overwritten by this method. The _ContentType_ defines the file type.
+
+```
+function UploadSynchronousFromStream(Stream: TStream;
+  const ObjectName: string; ContentType: TRESTContentType): IStorageObject;
+```
+
+Use the following method to delete a file from the storage addressed by the _ObjectName_:
+
+```
+procedure DeleteSynchronous(const ObjectName: string);
+```
