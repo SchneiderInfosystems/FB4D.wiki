@@ -1,13 +1,13 @@
 ### Interface _IFirestoreDatabase_
 
-This interface provides all functions for accessing the _Firestore Database_. The interface will be created by the constructor of the class _TFirestoreDatabase_ in the unit _FB4D.Firestore_. The constructor expects the **Project ID** of the _Firebase Project_ as a parameter and an instance of the interface IFirebaseAuthentication that is in the state _signed-in_. 
+This interface provides all functions for accessing the _Firestore Database_. The interface will be created by the constructor of the class _TFirestoreDatabase_ in the unit _FB4D.Firestore_. The constructor expects as parameters the **Project ID** of the _Firebase Project_ and the instance of the interface IFirebaseAuthentication that is in the state _signed-in_. 
 ```
 var
   Database: IFirestoreDatabase;
 begin
   Database := TFirestoreDatabase.Create(<ProjectID: string>, <IFirebaseAuthentication>);
 ```
-Alternatively, you can use the class factory _TFirebaseConfiguration_ to get an instance of _IFirestoreDatabase_.
+Alternatively, you can use the class factory _TFirebaseConfiguration.Database_ to get an instance of _IFirestoreDatabase_.
 
 The method _Get_ retrieves one distinct document from a collection.
 ```
