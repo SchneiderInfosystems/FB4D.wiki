@@ -62,4 +62,4 @@ The next two functions return the metadata for generation number. For more infor
     function generation: Int64;
     function metaGeneration: Int64;
 
-Hint: Custom metadata are currently not supported by _FB4D_.
+Hint: Custom metadata is currently not supported by _FB4D_.
