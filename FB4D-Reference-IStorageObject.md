@@ -36,15 +36,21 @@ The next function returns the date and time of the last update in UTC time:
 
     function updateTime: TDatetime;
 
-To download the file later the `DownloadUrl` contains the Url.
+By default, the _Storage_ provides a download URL for each object. To download the file later the `DownloadUrl` contains this Url.
 
     function DownloadUrl: string;
+
+The generated crypto token for the download URL is accessible also by the next function:
+
+    function DownloadToken: string;
+
+For a quick comparison of a locally stored file with the file in the _Storage_, you can use the MD5HashCode.
+
+    function MD5HashCode: string;
 
 This chapter is still under construction.
 Come back in a few days.
 
-    function DownloadToken: string;
-    function MD5HashCode: string;
     function storageClass: string;
     function etag: string;
     function generation: Int64;
