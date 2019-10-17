@@ -44,14 +44,20 @@ The generated crypto token for the download URL is accessible also by the next f
 
     function DownloadToken: string;
 
-For a quick comparison of a locally stored file with the file in the _Storage_, you can use the MD5HashCode.
+For a quick comparison of a locally stored file with the file in the _Storage_, you can use the MD5 hash code.
 
     function MD5HashCode: string;
 
-This chapter is still under construction.
-Come back in a few days.
+The next function returns the storage class name. For more information see the [Firebase documentation about storage classes](https://cloud.google.com/storage/docs/storage-classes).
 
     function storageClass: string;
+
+The next function returns the _Etag_. For more information see the [Firebase documentation about hashes and etags in the storage](https://cloud.google.com/storage/docs/hashes-etags)
+
     function etag: string;
+
+The next two functions return the metadata for generation number. For more information see the
+[Firebase documentation about Generation numbers and preconditions in the storage](https://cloud.google.com/storage/docs/generations-preconditions)
+
     function generation: Int64;
     function metaGeneration: Int64;
