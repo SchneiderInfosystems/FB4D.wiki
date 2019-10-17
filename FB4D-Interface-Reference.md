@@ -84,7 +84,7 @@ The _Firebase Cloud Functions_ lets you automatically run backend-code called fr
 
 ## Interface for Firebase Storage
 
-The _Firebase Storage_ stores any kind of files in a directory structure. 
+The _Firebase Storage_ stores any kind of files in a directory structure. For more information about the Firebase Storage read first the [Google Cloud Storage Documentation](https://cloud.google.com/storage).
 
 [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 
