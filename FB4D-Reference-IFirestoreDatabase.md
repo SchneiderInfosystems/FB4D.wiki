@@ -64,3 +64,7 @@ function TFirestoreDatabase.RunQuerySynchronous(
   StructuredQuery: IStructuredQuery): IFirestoreDocuments; overload;
 ```
 Be aware that the last (lowest) level of the document path must not be written in the _DocumentPath_ because this document name shall be passed in _IStructuredQuery.Collection_. 
+
+## Transactions
+
+Transaction support is still under construction. Please visit this page again in a few weeks.
