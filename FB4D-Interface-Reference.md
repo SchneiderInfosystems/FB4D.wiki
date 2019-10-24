@@ -28,7 +28,7 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-## The self Registration Workflow implemented in `FB4D.SelfRegistrationFra.pas`
+## The Self Registration Workflow in unit FB4D.SelfRegistrationFra
 
 Often, a self-registration workflow is used for e-mail/password authorization, in which users register themselves.
 For this purpose, the FB4D offers a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives a mail directly from the Firebase Authentication Server and sets his password outside the application.
