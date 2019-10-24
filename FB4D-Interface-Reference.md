@@ -50,7 +50,7 @@ Or in cases where the Authentification object shall be initialized not before fi
       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
       AllowSelfRegistration: boolean);
 
-The parameters _LastRefreshToken_, _LastEMail_, and _AllowSelfRegistration_ are optional. If automatically sign-in shall not be used, the _LastRefreshToken_ should be empty. If the self-registration part shall not be activated, you have to set _AllowSelfRegistration_ to _false_.
+The parameters _LastRefreshToken_, _LastEMail_, and _AllowSelfRegistration_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false.
 
 As soon a user is valid signed-in the application will be notified by the OnUserResponse callback method:
 
