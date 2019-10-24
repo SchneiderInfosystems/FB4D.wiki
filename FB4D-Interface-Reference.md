@@ -41,20 +41,20 @@ This whole workflow is implemented in the unit SelfRegistrationFra.pas and can b
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
-       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; AllowSelfRegistration: boolean);
+       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
+       AllowSelfRegistration: boolean);
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
     procedure TFraSelfRegistration.InitializeAuthOnDemand(OnGetAuth: TOnGetAuth;
-      OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; AllowSelfRegistration: boolean);
+      OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
+      AllowSelfRegistration: boolean);
 
 The parameters _LastRefreshToken_, _LastEMail_, and _AllowSelfRegistration_ are optional. If automatically sign-in shall not be used, the _LastRefreshToken_ should be empty. If the self-registration part shall not be activated, you have to set _AllowSelfRegistration_ to _false_.
 
 As soon a user is valid signed-in the application will be notified by the OnUserResponse callback method:
 
     TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
-
-
 
 ## Interfaces for Real-Time Database 
 
