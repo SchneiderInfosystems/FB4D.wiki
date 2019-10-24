@@ -52,13 +52,13 @@ Or in cases where the Authentification object shall be initialized not before fi
 
 The parameters _LastRefreshToken_, _LastEMail_, and _AllowSelfRegistration_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false.
 
-As soon a user is valid signed-in the application will be notified by the OnUserResponse callback method:
+Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
     TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
 
 ## Interfaces for Real-Time Database 
 
-The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchronize data between multiple client applications. The data is stored as a large JSON tree. Applications can register an event handler to monitor to all changes in and under a JSON node.  
+The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchronize data between multiple client applications. The data is stored as a large JSON tree. Applications can register an event handler to monitor all changes in and under a JSON node.  
 
 [Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
 
