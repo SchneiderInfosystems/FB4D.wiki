@@ -21,7 +21,9 @@ For this purpose set up in the _Firebase Console_ in the area of _Authentication
 
 Hint: Since FB4D version 0.9.4 you can access the databases and the storage without using the authentication.
 [FB4D/Samples/RTDB_SimpleReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_SimpleReadWrite)
-shows an example of without authentication. Compare this solution also with the next example [RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite) that contains a simple user authentication to write data into the Real-Time Database, depending on the logged-in user. 
+shows an example of without authentication. More information is provided in this [video](https://youtu.be/uqxLGAXoKl0).
+
+Compare this solution also with the next example [RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite) that contains a simple user authentication to write data into the Real-Time Database, depending on the logged-in user. 
 
 For the first tests in the next chapter enable at least the Email/Password provider. 
 
