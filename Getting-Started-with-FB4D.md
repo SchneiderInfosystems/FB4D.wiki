@@ -24,7 +24,7 @@ Hint: Since FB4D version 0.9.4 you can access the databases and the storage with
 shows an example of without authentication. More information is provided in this [video to build the application](https://youtu.be/uqxLGAXoKl0) and the [video to test the application](https://youtu.be/I3AIgYaTXLw).
 
 Compare this solution also with the next example [RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite) that contains a simple user authentication to write data into the Real-Time Database, depending on the logged-in user. 
-More information is provided in this [video to build the application] (https://youtu.be/e4jk24CGhP8).
+More information is provided in this [video to build the application](https://youtu.be/e4jk24CGhP8).
 
 For the first tests in the next chapter enable at least the Email/Password provider. 
 
