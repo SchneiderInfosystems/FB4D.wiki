@@ -26,7 +26,7 @@ For the first tests in the next chapter enable at least the Email/Password provi
 
 ## Start with the Delphi Project DemoFB4D
 
-This chapter describes the functionalities of the tab **Authentication** but first, you have to build the application and install the OpenSSL library.
+This chapter describes the functionalities of the tab **Authentication** but first, you have to build the application and install the OpenSSL library. For a quick overview of the **Authentication** check also this [video _Authentication Demo_](https://youtu.be/MnjKP2SAh00).
  
 ### Clone the GIT Repository
 
