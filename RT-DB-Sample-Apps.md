@@ -1,13 +1,24 @@
 # 1st Example: The Global String 
 
-[FB4D/Samples/RTDB_SimpleReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_SimpleReadWrite)
-shows an example of without authentication. 
+The requirements for the first real-time database sample application are:
+- A string variable shall be synchronized globally over the internet;
+- All running apps shall be informed in case of changed string content;
+- Every single app can override the contents of the global variable
 
-More information is provided in this [video to build the application](https://youtu.be/uqxLGAXoKl0) and the [video to test the application](https://youtu.be/I3AIgYaTXLw).
+The source code of this application is located here: [FB4D/Samples/RTDB_SimpleReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_SimpleReadWrite). 
+This example does not need user authentication. 
+
+If you like to see how this application was built, check this [video (build our first real-time database application)](https://youtu.be/uqxLGAXoKl0). The next video shows how this application works: [video to test the application](https://youtu.be/I3AIgYaTXLw).
 
 # 2nd Example: One String for each Registered User
 
-Compare the first example with the next example [RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite) that contains a simple user authentication to write data into the Real-Time Database, depending on the logged-in user. 
+Advanced requirements compared to the first example:
+- When the application starts, each user logs in with an email and password using the self-registration workflow.
+- A separate string variable shall be stored for each user.
+- Each user can operate several applications in parallel.
+
+The source code of this application is located here: [FB4D/Samples/RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite).
+It contains a user authentication to write data into the Real-Time Database, depending on the logged-in user. 
 
 More information is provided in this [video to build the application](https://youtu.be/e4jk24CGhP8).
 
