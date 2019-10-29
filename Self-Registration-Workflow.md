@@ -8,13 +8,12 @@ This whole workflow is implemented in the unit SelfRegistrationFra.pas and can b
 
 ### Self Registration Diagram
 
-<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="1500 %">
+<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="1000%">
 
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
-       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
-       AllowSelfRegistration: boolean);
+       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string;
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
