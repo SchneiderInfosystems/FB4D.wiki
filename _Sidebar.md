@@ -1,7 +1,7 @@
 [Getting Started](Getting-Started-with-FB4D)\
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
-[GUI Pattern Self-Registration](Self-Registration-Pattern)\
+[GUI Pattern Self-Registration](Self-Registration-Workflow)\
 [RT-DB-Samples](RT-DB-Sample-Apps)
 
 [**Interface Reference**](FB4D-Interface-Reference)\
