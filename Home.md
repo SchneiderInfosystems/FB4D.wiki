@@ -3,7 +3,7 @@
 1. [The first steps with the Demo Application of the FB4D Library](Getting-Started-with-FB4D)
 2. [Fundamental Principles in FB4D and Firebase](Fundamental-principles-in-FB4D-and-Firebase)
 3. [Project Settings for FB4D](Project-settings-for-FB4D)
-4. [The GUI Pattern for self-registration workflow](Self-Registration-Pattern)
+4. [The GUI Pattern for self-registration workflow](Self-Registration-Workflow)
 5. [Three RT-DB-Sample Application: From a simple global string to a Cloud Clipboard as Cross-Platform App](RT-DB-Sample-Apps)
 6. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
     * [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
