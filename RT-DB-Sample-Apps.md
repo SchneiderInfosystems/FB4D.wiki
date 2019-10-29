@@ -24,4 +24,7 @@ More information is provided in this [video to build the application](https://yo
 
 # 3rd Example: The Cross-Platform Clipboard
 
-This chapter is still under construction.
+This is a first real application to transfer the clipboard between PC, Mac and Android or iOS mobile application.
+In comparison to the second example, the string is replaced by a JSON object that contains the data type and the contents of the clipboard.
+
+The next video shows how this application works: [video to test the cloud clipboard application] (https://youtu.be/e4jk24CGhP8)
