@@ -28,6 +28,9 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
+Another good source of inspiration is the self-registration workflow from the GUI Pattern:
+[The GUI Pattern to integrate a self-registration workflow for e-mail and password authorization](Self-Registration-Pattern).
+
 ## Interfaces for Real-Time Database 
 
 The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchronize data between multiple client applications. The data is stored as a large JSON tree. Applications can register an event handler to monitor all changes in and under a JSON node.  
