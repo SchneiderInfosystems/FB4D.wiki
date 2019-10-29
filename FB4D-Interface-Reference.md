@@ -28,8 +28,7 @@ In most applications, you will not call any other _Firebase services_ until you 
 
 [Interface _ITokenJWT_](FB4D-Reference-ITokenJWT)
 
-Another good source of inspiration is the self-registration workflow from the GUI Pattern:
-[The GUI Pattern to integrate a self-registration workflow for e-mail and password authorization](Self-Registration-Pattern).
+Another good source of inspiration is [the GUI Pattern to integrate a self-registration workflow for e-mail and password authorization](Self-Registration-Pattern).
 
 ## Interfaces for Real-Time Database 
 
