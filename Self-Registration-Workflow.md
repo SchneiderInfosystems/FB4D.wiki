@@ -6,9 +6,9 @@ If the e-mail is unknown, ie when logging in for the first time, a new user is r
 
 This whole workflow is implemented in the unit SelfRegistrationFra.pas and can be easily integrated into your application.
 
-## Self Registration Diagram
+### Self Registration Diagram
 
-<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="800">
+<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="700">
 
 There are two start methods available:
 
