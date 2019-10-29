@@ -8,7 +8,7 @@ This whole workflow is implemented in the unit SelfRegistrationFra.pas and can b
 
 ![Self Registration Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.pngw=1600x2000)
 
-<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png" width="3200">
+<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png" width="3200" height="2000">
 
 There are two start methods available:
 
