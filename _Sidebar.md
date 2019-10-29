@@ -4,7 +4,10 @@
 
 [Project Settings](Project-settings-for-FB4D)
 
-[Interface Reference](FB4D-Interface-Reference)
+[GUI Pattern Self-registration](Self-Registration-Pattern)
+[RT-DB-Samples](RT-DB-Sample-Apps)
+
+[**Interface Reference**](FB4D-Interface-Reference)
 
 [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
 
