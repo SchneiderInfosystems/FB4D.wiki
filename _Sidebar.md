@@ -4,7 +4,8 @@
 
 [Project Settings](Project-settings-for-FB4D)
 
-[GUI Pattern Self-registration](Self-Registration-Pattern)
+[GUI Pattern Self-Registration](Self-Registration-Pattern)
+
 [RT-DB-Samples](RT-DB-Sample-Apps)
 
 [**Interface Reference**](FB4D-Interface-Reference)
