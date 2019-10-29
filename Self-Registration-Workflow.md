@@ -8,6 +8,8 @@ This whole workflow is implemented in the unit SelfRegistrationFra.pas and can b
 
 ![Self Registration Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.pngw=1600x2000)
 
+<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png" width="1600">
+
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
