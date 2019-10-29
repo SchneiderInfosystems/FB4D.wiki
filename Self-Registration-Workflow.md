@@ -6,7 +6,7 @@ If the e-mail is unknown, ie when logging in for the first time, a new user is r
 
 This whole workflow is implemented in the unit SelfRegistrationFra.pas and can be easily integrated into your application.
 
-![Self Registration Diagram](DiagramSelfRegistration.svg)
+![Self Registration Diagram](DiagramSelfRegistration.png)
 
 There are two start methods available:
 
