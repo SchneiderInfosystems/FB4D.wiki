@@ -1,17 +1,11 @@
-[Getting Started](Getting-Started-with-FB4D)
-
-[Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)
-
-[Project Settings](Project-settings-for-FB4D)
-
-[GUI Pattern Self-Registration](Self-Registration-Pattern)
-
+[Getting Started](Getting-Started-with-FB4D)\
+[Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
+[Project Settings](Project-settings-for-FB4D)\
+[GUI Pattern Self-Registration](Self-Registration-Pattern)\
 [RT-DB-Samples](RT-DB-Sample-Apps)
 
-[**Interface Reference**](FB4D-Interface-Reference)
-
-[Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
-
+[**Interface Reference**](FB4D-Interface-Reference)\
+[Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)\
 [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
 * [_IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
 * [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
@@ -29,8 +23,7 @@
 * [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
-[Firebase Functions](FB4D-Reference-IFirebaseFunctions#interface-ifirebasefunctions)
-
+[Firebase Functions](FB4D-Reference-IFirebaseFunctions#interface-ifirebasefunctions)\
 [Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
 * [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
