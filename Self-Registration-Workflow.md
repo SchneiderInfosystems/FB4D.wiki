@@ -9,7 +9,7 @@ This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both f
 ### Self Registration Diagram
 
 ![Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
-[Show larger diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
+:mag_right: [Show larger diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
 
 There are two start methods available:
 
