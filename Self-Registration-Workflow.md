@@ -12,7 +12,7 @@ This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both f
 -->
 
 [Show large image](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
-![Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg)
+![Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
 
 There are two start methods available:
 
