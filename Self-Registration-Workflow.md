@@ -10,6 +10,10 @@ This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both f
 
 <img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="200%" width="200%">
 
+test 
+
+[[https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg|alt="Diagram of self registration workflow"]]
+
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
