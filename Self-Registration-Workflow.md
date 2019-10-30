@@ -1,18 +1,23 @@
-# The Self Registration Workflow in unit FB4D.SelfRegistrationFra
+# The Self Registration Workflow
 
 Often, a self-registration workflow is used for e-mail/password authorization, in which users register themselves.
 For this purpose, the FB4D offers a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives a mail directly from the Firebase Authentication Server and sets his password outside the application.
 If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatically sign-in by using the last saved refresh token. 
 
-This whole workflow is implemented in the unit SelfRegistrationFra.pas and can be easily integrated into your application.
+This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both frameworks (FMX and VCL) and can be easily integrated into your application. For this purpose just add this unit `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` depending on your used framework.
 
-![Self Registration Diagram](DiagramSelfRegistration.png)
+### Self Registration Diagram
+
+<!-- <img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="1000" width=1000>
+-->
+
+[Show large image](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png)
+![Diagram](https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg)
 
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
-       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
-       AllowSelfRegistration: boolean);
+       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string;
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
