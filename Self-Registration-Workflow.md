@@ -8,14 +8,14 @@ This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both f
 
 ### Self Registration Diagram
 
-<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="200%" width="200%">
+<img src="https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg" height="1600%">
 
 test 
 
-![Diagram](DiagramSelfRegistration.png)
+![Diagram](DiagramSelfRegistration.svg)
 
 test2
-[[https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.svg|alt="Diagram of self registration workflow"|height="200%"]]
+[[https://github.com/SchneiderInfosystems/FB4D/wiki/DiagramSelfRegistration.png|alt="Diagram of self registration workflow"|height="200%"]]
 
 There are two start methods available:
 
