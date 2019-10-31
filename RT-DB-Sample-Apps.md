@@ -20,11 +20,11 @@ Advanced requirements compared to the first example:
 The source code of this application is located here: [FB4D/Samples/RTDB_PerUserReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_PerUserReadWrite).
 It contains a user authentication to write data into the Real-Time Database, depending on the logged-in user. 
 
-More information is provided in this [video to build the application](https://youtu.be/e4jk24CGhP8).
+More information is provided in this [video to build the application](https://youtu.be/OZ-HTOsKTHA).
 
 # 3rd Example: The Cross-Platform Clipboard
 
-This is a first real application to transfer the clipboard between PC, Mac and Android or iOS mobile application.
+This is a first real application to transfer the clipboard between PC, Mac, and Android or iOS mobile applications.
 In comparison to the second example, the string is replaced by a JSON object that contains the data type and the contents of the clipboard.
 
 The next video shows how this application works:  
