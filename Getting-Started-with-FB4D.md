@@ -38,7 +38,7 @@ $ cd FB4D
 $ git submodule update --init --recursive
 ```
 
-For a quick overview of the starting with _FB4D_, check also this [video _Clone FB4D from GitHub_](https://youtu.be/3ntUAgEU4b4).
+For a quick overview of starting with the _FB4D_, check also this [video _Clone FB4D from GitHub_](https://youtu.be/3ntUAgEU4b4).
 
 ## Build the Application DemoFB4B.exe
 
@@ -147,6 +147,8 @@ For more details see also [CloudClipboard/MainFmx.pas](https://github.com/Schnei
 
 The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listening to changes in the _Firestore Database_. That is why _FB4D_ cannot offer such a listener handler. 
 
+For a quick overview of using the _Firestore_ in the _Intro Sample Application_, check also this [video _Firestore Demo_](https://youtu.be/evuxBToo--Q)
+
 With the help of the **DemoFB4D** application, you can start your first steps with _Firestore_. It is also recommended to inspect a Firebase console parallel to your first steps in _Firestore_. After the sign-in change to the tab _Firestore_, enter a collection name in the edit field (e.g. Test) while you can let the document ID field empty. After clicking the button _Create Document_ you should see the first instance of a document in the collection _Test_. This document is addressed by an automatically created document ID which you find now in the edit field. The document itself is empty but contains some attributes like creation date and time and document ID. If you fill in an ID into the document ID field either a new document will be created (if the ID does not exist before) or an existing document will be overwritten. 
 
 In a second step, you can add a field into this document by clicking the button _Insert/Update Doc_ while you leave the combo box on option _Simple Document_.
@@ -182,6 +184,8 @@ For testing also the methods _StartAt_ and _EndAt_ you have to uncomment some li
 ## First steps with the Storage
 
 The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving.
+
+For a quick overview of using the _Storage_ in the _Intro Sample Application_, check also this [video _Storage Demo_](https://youtu.be/of12G8r_Jho)
  
 First, you need to enter the field _Storage Bucket_ that you received from the _Storage_ tab using the _Firebase Console_. It is the link URL without the prefix "gs://". If you have already uploaded a file into the root of the bucket using the _Firebase Console_, you can enter in the field _Object_ the file name only. For a file uploaded into a subfolder enter the file name and its folder path separated by a "/" in the field _Object_. Now you can press _Get Synchronous_ or _Get Asynchronous_ to retrieve the metadata of this object.
 
