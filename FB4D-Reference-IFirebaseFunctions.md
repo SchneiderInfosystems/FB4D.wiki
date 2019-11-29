@@ -20,9 +20,8 @@ Suppose you have the following function _addMessage_ deployed to _Firebase_.
 ```
 exports.addMessage = functions.https.onCall(async (data, context) => {
   const text = data.text;
-  // ...
   console.log('addMessage called with Text=' + text);
-  // ...
+  // add your FB function and return the results as JSON object
   return { result: 'ok' };
 });
 ```
