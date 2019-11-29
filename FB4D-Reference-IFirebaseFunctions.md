@@ -39,3 +39,5 @@ begin
   result := ResObj.GetValue<string>('res');
 end;
 ```
+
+Warning: Note that JavaScript is a case-sensitive language. Therefore, write the function name and input parameters in correct uppercase and lowercase letters!
