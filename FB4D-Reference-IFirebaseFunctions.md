@@ -18,20 +18,25 @@ _FB4D_ offers the following interface for calling a cloud function from your app
 
 Suppose you have the following function _addMessage_ deployed to _Firebase_.
 ```
-exports.addMessage = functions.https.onCall((data, context) => {
+exports.addMessage = functions.https.onCall(async (data, context) => {
   const text = data.text;
   // ...
+  console.log('addMessage called with Text=' + text);
+  // ...
+  return { result: 'ok' };
 });
 ```
 
-You can call this function from your application with the following code:
+You can call this function from your application with the following wrapper code:
 
 ```
+function AddMessageWrapper(const Msg: string): string;
 var
   Params, ResObj: TJSONObject;
 begin
   Params := TJSONObject.Create;
-  Params.AddPair('text', 'Your Message');
+  Params.AddPair('text', Msg);
   ResObj := IFirebaseConfiguration.Functions.CallFunctionSynchronous('addMessage', Params);
+  result := ResObj.GetValue<string>('res');
 end;
 ```
