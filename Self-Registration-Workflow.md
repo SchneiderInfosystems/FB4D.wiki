@@ -14,15 +14,18 @@ This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both f
 There are two start methods available:
 
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
-       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string;
+       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = '';
+       AllowSelfRegistration: boolean = true;
+       RequireVerificatedEMail: boolean = false);
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
     procedure TFraSelfRegistration.InitializeAuthOnDemand(OnGetAuth: TOnGetAuth;
-      OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string; 
-      AllowSelfRegistration: boolean);
+      OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = ''; 
+      AllowSelfRegistration: boolean = true; 
+      RequireVerificatedEMail: boolean = false);
 
-The parameters _LastRefreshToken_, _LastEMail_, and _AllowSelfRegistration_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false.
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true.
 
 Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
