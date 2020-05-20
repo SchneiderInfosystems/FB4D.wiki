@@ -1,4 +1,4 @@
-[Introduction to FB4D]()\
+[Introduction into FB4D]()\
 [Getting Started](Getting-Started-with-FB4D)\
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
