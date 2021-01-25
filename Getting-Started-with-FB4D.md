@@ -176,7 +176,7 @@ In a second step, you can add a field into this document by clicking the button 
 
 As next change the combo box to the option _Complex Document_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
-![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
+![The updated document creates a more complex document that contains all field types of the Firestore]https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
 
 ### List documents of a collection
 
