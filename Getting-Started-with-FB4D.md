@@ -176,7 +176,7 @@ In a second step, you can add a field into this document by clicking the button 
 
 As next change the combo box to the option _Complex Document_ and click the button _Insert/Update Doc_ again. Inspect in the console the same document again. It contains now all field types of the _Firestore_ and some nested structures.
 
-![The updated document creates a more complex document that contains all field types of the Firestore]https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
+![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
 
 ### List documents of a collection
 
@@ -184,10 +184,13 @@ The Get Document function allows not only the retrieval of a single document but
 
 The Firestore limits the resulting number to 20 documents. The query parameter allows to adjust the page size e.g. 50 to documents:
 
-`TQueryParams.CreateQueryParams(Query).AddPageSize(50)`
+`TQueryParams.CreateQueryParams.AddPageSize(50)`
 
 For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the new property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
-`Query := TQueryParams.CreateQueryParams(Query).AddPageToken(LastDocs.PageToken)`
+
+`Query := TQueryParams.CreateQueryParams.AddPageToken(LastDocs.PageToken)`
+
+The check box _Get next page_ is shown in the Firebase Lib Demo app as long there are more pages to load. For fetch the next page press the _Get Document_ button again.
 
 ![List documents of an entire collection](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
 
