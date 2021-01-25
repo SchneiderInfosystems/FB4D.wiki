@@ -78,9 +78,9 @@ It is recommended to keep the _Firebase Console_ open while you do your first st
 
 In a second run of the **DemoFB4D** application, you can sign-in with the previously created user by pressing the button **Login**. For your convenience the test application stores your credentials in clear text (unsafe) together with other settings like the project ID and the web API key in the ini-file _C:\Users\\\<UserName>\AppData\Roaming\DemoFB4D.ini_. Store never the credentials in clear text in a real application and never encrypt a customer password in an application. Use for this purpose the platform crypto services. Keep also your project ID and the web API key confidential and use strong encryption for such data.
 
-The button **Reset Password** advice _Firebase_ to send an email to the entered email address to renew the password by a _Google_ service.
+The button **Reset Password** advises _Firebase_ to send an email to the entered email address to renew the password by a _Google_ service.
 
-The button **User Data** retrieves detail information of the signed-in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
+The button **User Data** retrieves detailed information of the signed-in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
 
 If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can log in without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
 Please note that with the anonymous authentication, the UserID changes every time you log in. That means that the UserID can not be linked to a device for storing persistent data. The idea of ​​Anonymous Authentication is that a user can start the application without entered an email address nevertheless to use the first simple functions of your applications. If the user decides later to remain his entered data for future use your application can offer a function to convert the account to a persistent account with the email of the user and a password. For this purpose, the button **Link EMail/Pwd** allows upgrading the user account after login as anonymous.
@@ -95,7 +95,7 @@ In the tab **Real-Time DB**, the field **Database Path** addresses the top node 
 
 Before you can write the first JSON node change to subtab **Put**. Enter a first key-value pair by filling the field **Key** and **Value** and press **Add or Update Node**. Secondly, press the button **Put Node Synchronous** to store this JSON node into the database. Check the written node in the _Firebase Console_ in the section database. After selecting the **Real-Time Database** you should see the first tree for the stored _TestNode_.
 
-Now add a subnode by changing the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** for an enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. For store this subnode press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
+Now add a subnode by changing the **Database Path** to _TestNode/2nd Node_ and press the button **Clear Node** and enter a fresh node. Change the content in the fields **Key** and **Value** and press **Add or Update Node**. To store this subnode press again **Put Node Synchronous** or **Put Node Asynchronous**. For more information see also 
 [Synchronous vs Asynchronous Method Calls](Fundamental-principles-in-FB4D-and-Firebase#synchronous-vs-asynchronous-method-calls).
 
 Now the _Firebase Console_ shows the nested JSON nodes.
@@ -157,14 +157,14 @@ Each user writes and reads his node underneath the root node by using a path tha
 }
 ```
 
-These rules match to the following _Firebase Realtime Database_ structure:
+These rules match the following _Firebase Realtime Database_ structure:
 
 ![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
 ## First steps with the new _Firestore Database_
 
-The new _Firestore Database_ allows query comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listening to changes in the _Firestore Database_. That is why _FB4D_ cannot offer such a listener handler. 
+The new _Firestore Database_ allows queries comparable to _SQL_ databases. Unfortunately, _Google_ does not offer a _REST API_ interface for listening to changes in the _Firestore Database_. That is why _FB4D_ cannot offer such a listener handler. 
 
 For a quick overview of using the _Firestore_ in the _Intro Sample Application_, check also this [video _Firestore Demo_](https://youtu.be/evuxBToo--Q)
 
@@ -189,8 +189,7 @@ The Firestore limits the resulting number to 20 documents. The query parameter a
 For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the new property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
 `Query := TQueryParams.CreateQueryParams(Query).AddPageToken(LastDocs.PageToken)`
 
-![List documents of an entire collection]
-(https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
+![List documents of an entire collection](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
 
 To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when clicking on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` to print nested structured data like arrays and maps.
 
@@ -207,9 +206,9 @@ The _Firestore Database_ offers a structured query that is comparable to an SQL-
 * info: string
 * testInt: integer (a random number between 0 and 100)
 
-If you click on _Run Query_ you get all documents that have a testInt value greater than the selected value in the trackbar _Min test val_. 
+If you click on _Run Query_ you get all documents that have a `testInt` value greater than the selected value in the trackbar _Min test val_. 
 
-The _Run Query_ demo function works also for first-level child documents. For this purpose tick the option _Use Child Document_ and add again some documents. In this mode, the _Run Query_ does not longer return the entire document but a subset of the field defined in the select clause: _testInt_, _documentCreated_ and _info_.
+The _Run Query_ demo function works also for first-level child documents. For this purpose select the option _Use Child Document_ and add again some documents. In this mode, the _Run Query_ does not longer return the entire document but a subset of the field defined in the select clause: _testInt_, _documentCreated_ and _info_.
 Also, this example shows the usage of a two-level sort order (first level: _testInt_ ascending, second-level _documentCreated_ descending).
 If you call this button with ticked child document the first time you will see an error from Firebase because two-level sort order execution requires an index on this collection. To create this index, you can use the delivered URL which is attached to the error message from _Firebase_.
 
