@@ -189,6 +189,7 @@ The Firestore limits the resulting number to 20 documents. The query parameter a
 For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the new property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
 `Query := TQueryParams.CreateQueryParams(Query).AddPageToken(LastDocs.PageToken)`
 
+![List documents of an entire collection]
 (https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
 
 To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when clicking on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` to print nested structured data like arrays and maps.
