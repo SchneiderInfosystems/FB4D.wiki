@@ -178,9 +178,26 @@ As next change the combo box to the option _Complex Document_ and click the butt
 
 ![The updated document creates a more complex document that contains all field types of the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/ComplexDocInFirestore.png)
 
+### List documents of a collection
+
+The Get Document function allows not only the retrieval of a single document but the retrieval of all documents in a collection. For this, the input field Document must be left empty before the Get Document button is pressed. 
+
+The Firestore limits the resulting number to 20 documents. The query parameter allows to adjust the page size e.g. 50 to documents:
+
+`TQueryParams.CreateQueryParams(Query).AddPageSize(50)`
+
+For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the new property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
+`Query := TQueryParams.CreateQueryParams(Query).AddPageToken(LastDocs.PageToken)`
+
+(https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
+
 To understand the read access to documents it is recommended to inspect the method `TfmxFirebaseDemo.ShowDocument(Doc: IFirestoreDocument)` which is called too when clicking on the button _Get Document_. This method calls recursively the sub-function `GetFieldVal` to print nested structured data like arrays and maps.
+
+### Change parts of a document
  
 In cases, only one field or few fields of a larger document shall be mutated the button and its underlying method `Patch Document` is the right approach for this task. In the end, you can delete the entire document again by the click on the button _Delete Document_.   
+
+### Run Query
 
 The _Firestore Database_ offers a structured query that is comparable to an SQL-Select statement with the _RunQuery_ method. Before you can start the _Run Query_ demonstration you need some structured data in a collection. For this purpose, a 3rd option was added in the combo box _Docs for Run Query_. For playing with the query you firstly need to enter several documents (acts as records) into a collection (acts as a table). For this purpose add the desired collection name, select the option _Docs for Run Query_ and press several times _Create Document_ followed by _Insert/Update Doc_. In the firebase console you can see under your collection node several documents with their automatical created ID with the following document (record) structure: 
 
