@@ -38,7 +38,7 @@ begin
   Query := TQueryParams.CreateQueryParams.AddPageSize(10);
   if DocsFromLastGet.MorePagesToLoad then
     Query.AddPageToken(DocsFromLastGet.PageToken);
-  Database.Get(['MyCollection', Query, OnDocuments, OnError); 
+  Database.Get(['MyCollection'], Query, OnDocuments, OnError); 
 end;
 ```
 
