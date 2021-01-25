@@ -180,17 +180,17 @@ As next change the combo box to the option _Complex Document_ and click the butt
 
 ### List documents of a collection
 
-The Get Document function allows not only the retrieval of a single document but the retrieval of all documents in a collection. For this, the input field Document must be left empty before the Get Document button is pressed. 
+The Get Document function allows not only the retrieval of a single document but the retrieval of all documents in a collection. For do this, the input field Document must be left empty before the Get Document button is pressed. 
 
-The Firestore limits the resulting number to 20 documents. The query parameter allows to adjust the page size e.g. 50 to documents:
+The _Firestore_ limits the resulting number to 20 documents by default. The query parameter allows to adjust the page size e.g. 50 to documents:
 
 `TQueryParams.CreateQueryParams.AddPageSize(50)`
 
-For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the new property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
+For larger collections, you can repeatedly call `IFirestoreDatabase.Get` by overtaking the `PageToken` from the last `Get` in order to fetch the next series (page) of documents. If the property `IFirestoreDocuments.MorePagesToLoad` becomes false, you have fetched all documents.
 
 `Query := TQueryParams.CreateQueryParams.AddPageToken(LastDocs.PageToken)`
 
-The check box _Get next page_ is shown in the Firebase Lib Demo app as long there are more pages to load. For fetch the next page press the _Get Document_ button again.
+In the Firebase Lib Demo app, the check box _Get next page_ is shown as long there are more pages to load. To fetch the documents on the next page, press the _Get Document_ button again.
 
 ![List documents of an entire collection](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListDocuments.png)
 
