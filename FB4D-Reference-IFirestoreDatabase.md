@@ -47,7 +47,7 @@ end;
 The method _CreateDocument_ allows to create of an empty new document for a given document path.
 ```
 function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
-  QueryParams: TDictionary<string, string> = nil): IFirestoreDocument
+  QueryParams: TQueryParams = nil): IFirestoreDocument
 ```
 
 ### Insert or Update all Fields of a Document
@@ -62,7 +62,7 @@ function InsertOrUpdateDocumentSynchronous(
 
 ### Update parts of a Document
 
-The method _PatchDocument_ allows updating only some fields of a document. For this purpuse, the parameter _UpdateMask_ contains the list of fields which shall be overwritten from the given _DocumentPart_. With empty _Mask_ parameter the method returns the entire updated document. If a list of fields is defined in the parameter _Mask_ just this fields will be packed into the document that will be returned.
+The method _PatchDocument_ allows updating only some fields of a document. For this purpose, the parameter _UpdateMask_ contains the list of fields which shall be overwritten from the given _DocumentPart_. With the empty _Mask_ parameter, the method returns the entire updated document. If a list of fields is defined in the parameter _Mask_ just these fields will be packed into the document that will be returned.
 
 ```
 function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
