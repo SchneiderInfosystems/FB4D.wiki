@@ -2,7 +2,7 @@
 
 This interface is used for a retrieve a collection of documents from the _Firestore_.
 
-The interface offers just three functions:
+The interface offers the following functions:
 
 ```
 IFirestoreDocuments = interface(IInterface)
