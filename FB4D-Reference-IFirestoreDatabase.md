@@ -97,6 +97,37 @@ function TFirestoreDatabase.RunQuerySynchronous(
 ```
 Be aware that the last (lowest) level of the document path must not be written in the _DocumentPath_ because this document name shall be passed in _IStructuredQuery.Collection_. 
 
+### Firestore listener
+
+In order to be able to react to changes in the Firestore, a listener has been introduced for the following monitoring functions:
+- Monitoring of a single document
+- Monitoring of a whole collection: 
+  - A new document has been added
+  - A document has been changed
+  - A document has been deleted
+- Monitoring a collection with a filter criterion
+
+The listener can monitor several documents and collections at the same time. To do this, the monitoring must first be registered with Subscribe before the listener can be started.
+
+The following function monitors a single document. In case of changes, the `OnChanchedDoc` call back method will be called.
+
+    function SubscribeDocument(DocumentPath: TRequestResourceParam;
+      OnChangedDoc: TOnChangedDocument;
+      OnDeletedDoc: TOnDeletedDocument): cardinal;
+    
+This description is still in work. Please visit this page in some days again.
+
+    function SubscribeQuery(Query: IStructuredQuery;
+      OnChangedDoc: TOnChangedDocument;
+      OnDeletedDoc: TOnDeletedDocument): cardinal;
+
+    procedure Unsubscribe(TargetID: cardinal);
+
+    procedure StartListener(OnStopListening: TOnStopListenEvent;
+      OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil);
+
+    procedure StopListener;
+
 ### Transactions
 
 To read documents from different collections from the same timestamp, you can use a Read-Transaction. For this purpose use the following methods:
