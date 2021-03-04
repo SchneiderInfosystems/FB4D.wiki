@@ -115,7 +115,7 @@ The following function monitors a single document. In case of changes, the `OnCh
       OnChangedDoc: TOnChangedDocument;
       OnDeletedDoc: TOnDeletedDocument): cardinal;
     
-This description is still in work. Please visit this page in some days again.
+_**This description is still in work. Please visit this page in some days again.**_
 
     function SubscribeQuery(Query: IStructuredQuery;
       OnChangedDoc: TOnChangedDocument;
