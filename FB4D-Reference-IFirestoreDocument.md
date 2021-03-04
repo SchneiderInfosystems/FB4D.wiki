@@ -92,6 +92,8 @@ Following read functions offers to read the header information and the structure
 ```
 FirestoreDocument = interface(IInterface)
   function DocumentName(FullPath: boolean): string;
+  function DocumentFullPath: TRequestResourceParam;
+  function DocumentPathWithinDatabase: TRequestResourceParam;
   function CreateTime: TDateTime;
   function UpdateTime: TDatetime;
   function CountFields: integer;
@@ -105,11 +107,15 @@ FirestoreDocument = interface(IInterface)
 
 The function `DocumentName` returns the entire path of the document in the _Firestore_ if the boolean parameter is true. If false, the function returns only the document ID in the surrounding collection.
 
+The function `DocumentFullPath` returns the entire path of the document including the project and database identifier split into an array of strings.
+
+The function `DocumentPathWithinDatabase` returns do the same but without the project and database identifier.
+
 The function `CreateTime` returns the time when a document was first written into the database. As long the document is still under construction in FB4D there is no creation time available.
 
 The function `UpdateTime` returns the timestamp of the last write access for this document.
 
-With the function `CountFields` and the function `Fields(Ind)` you can readout the root fields of the document. The function `FieldType(Ind)` informs about the field type `(fftNull..fftMap)` of the field.
+With the function `CountFields` and the function `Fields(Ind)` you can read out the root fields of the document. The function `FieldType(Ind)` informs about the field type `(fftNull..fftMap)` of the field.
 
 ### Read Data of Simple Field Types from Documents
 
@@ -166,7 +172,7 @@ function GetMapValues(const FieldName: string): TJSONObjects;
 
 Note: Currently, the library does not offer a method to access a variable in a map by the element name.
 
-For sub maps, you get the number of elements by the `TJSONObject` class helper method `GetMapSize`. To access an element of the map, you can use the following class helper function: 
+For sub-maps, you get the number of elements by the `TJSONObject` class helper method `GetMapSize`. To access an element of the map, you can use the following class helper function: 
 ```
 function GetMapItem(Ind: integer): TJSONPair;
 ```
