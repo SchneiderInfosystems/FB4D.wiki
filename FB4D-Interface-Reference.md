@@ -7,6 +7,7 @@ This document describes all **FB4D** class interfaces locatable in the unit _FB4
 The interface _IFirebaseConfiguration_ provides an easy way to access all other interfaces of _FB4D_. It contains a class factory to store the instances of the interface to authentication, both databases, the storage, and the Firebase functions. 
 ```
   IFirebaseConfiguration = interface(IInterface)
+    function ProjectID: string;
     function Auth: IFirebaseAuthentication;
     function RealTimeDB: IRealTimeDB;
     function Database: IFirestoreDatabase;
@@ -18,6 +19,10 @@ The interface _IFirebaseConfiguration_ provides an easy way to access all other 
 There are two ways to create an instance of the class _TFirebaseConfiguration_:
 Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
 
+The following class function returns the library version number.
+```
+class function TFirebaseConfiguration.GetLibVersionInfo: string;
+```
 ## Interfaces for Firebase Authentication
 
 In most applications, you will not call any other _Firebase services_ until you have received an authentication token using the _Firebase Authentication Service_. For a quick and dirty application (e.g. _RTDB_SimpleReadWrite_ of the _FB4D Sample Projects_), you can also use a service without such an authentication token. In this case, however, you must disable all access rules for _Firebase_.
