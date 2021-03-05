@@ -16,16 +16,18 @@ There are two start methods available:
     procedure TFraSelfRegistration.Initialize(Auth: IFirebaseAuthentication;
        OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = '';
        AllowSelfRegistration: boolean = true;
-       RequireVerificatedEMail: boolean = false);
+       RequireVerificatedEMail: boolean = false;
+       RegisterDisplayName: boolean = false);
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
     procedure TFraSelfRegistration.InitializeAuthOnDemand(OnGetAuth: TOnGetAuth;
       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = ''; 
       AllowSelfRegistration: boolean = true; 
-      RequireVerificatedEMail: boolean = false);
+      RequireVerificatedEMail: boolean = false;
+      RegisterDisplayName: boolean = false);
 
-The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true.
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time.
 
 Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
