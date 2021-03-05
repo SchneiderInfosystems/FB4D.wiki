@@ -8,6 +8,10 @@ The requirements for the first real-time database sample application are:
 The source code of this application is located here: [FB4D/Samples/RTDB_SimpleReadWrite](https://github.com/SchneiderInfosystems/FB4D/tree/master/Samples/RTDB_SimpleReadWrite). 
 This example does not need user authentication. 
 
+As a precondition, you need to prepare the rules for access to the _Realtime Database_ for your _Firebase Project_ within the _Firebase Console_.
+
+`{"rules": {"Message": {".read": true,".write": true}}}` 
+
 If you like to see how this application was built, check this [video (build our first real-time database application)](https://youtu.be/uqxLGAXoKl0). The next video shows how this application works: [video to test the application](https://youtu.be/I3AIgYaTXLw).
 
 # 2nd Example: One String for each Registered User
