@@ -3,7 +3,8 @@
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
 [GUI Pattern Self-Registration](Self-Registration-Workflow)\
-[RT-DB-Samples](RT-DB-Sample-Apps)
+[RT-DB Sample Applications](RT-DB-Sample-Apps)
+[Firestore Chat Sample Applications](FSChat-Apps)
 
 [**Interface Reference**](FB4D-Interface-Reference)\
 [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)\
