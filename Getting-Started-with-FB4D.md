@@ -164,7 +164,7 @@ For more details see also [CloudClipboard/MainFmx.pas](https://github.com/Schnei
 
 ## First steps with the new _Firestore Database_
 
-The new _Firestore Database_ allows queries comparable to _SQL_ databases. Also for the Firestore Database, there is a listener, which notifies your application in case of changed documents or collection. A good introduction to this possibility is given in the sample application [Firestore Chat](https://github.com/SchneiderInfosystems/FB4D/wiki/FSChat-Apps). 
+The new _Firestore Database_ allows queries comparable to _SQL_ databases. Also for the Firestore Database, there is a listener, which notifies your application in case of changed documents or collection. A good introduction to this possibility is given in the sample application [Firestore Chat](https://github.com/SchneiderInfosystems/FB4D/wiki/Firestore-Chat-Application). 
 
 For a quick overview of using the _Firestore_ in the _Intro Sample Application_, check also this [video _Firestore Demo_](https://youtu.be/evuxBToo--Q)
 
