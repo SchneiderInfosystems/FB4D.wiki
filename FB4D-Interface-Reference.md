@@ -45,7 +45,7 @@ The _Firebase Real-Time Database_ is a NoSQL cloud database for store and synchr
 
 ## Interfaces for Firestore Database
 
-The _Firestore Database_ is newer than the _Realtime Database_ and better scalable and more flexible. It allows queries comparable to SQL databases. Unfortunately, _Firestore_ does not offer a REST API interface for listening to changes in the database. Therefore, *FB4D* cannot offer such a listener handler currently.
+The _Firestore Database_ is newer than the _Realtime Database_ and better scalable and more flexible. It allows queries comparable to SQL databases. The _Firestore_ offers the possibility to listen to changes in documents and collections without polling the database. 
 
 [Interface _IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
 
