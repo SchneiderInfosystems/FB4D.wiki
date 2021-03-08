@@ -2,6 +2,19 @@
 
 This chapter mainly only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
+#### Create an instance for the interface IRealTimeDB
+
+The interface will be created by the constructor of the class _TRealTimeDB_ in the unit FB4D.RealTimeDB. The new constructor _CreateByURL_ expects as parameters the Firebase URL of the Realtime Database and the instance of the interface IFirebaseAuthentication that is in the state signed-in.
+
+    var
+      Database: IRealTimeDB;
+    begin
+      Database := TRealTimeDB.CreateByURL(<FirebaseURL: string>, <IFirebaseAuthentication>);
+
+There was a change in the Firebase console on how to create real-time databases. Previously the Firebase URL was derivable from the project ID. Therefore the former constructor `TRealTimeDB.Create` is marked as deprecated and should not be used anymore.
+
+Alternatively, you can use the class factory TFirebaseConfiguration.RealTimeDB to get an instance of IRealTimeDB.
+
 #### Read a JSON Node
  
 The _Get_ method reads a JSON node and returns it with all subnodes for a given JSON path.
