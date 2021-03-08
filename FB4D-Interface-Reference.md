@@ -15,6 +15,7 @@ The interface _IFirebaseConfiguration_ provides an easy way to access all other 
     function Functions: IFirebaseFunctions;
   end;
 ```
+Because all instances are returned as interfaces, Auto Reference Counting (ARC) is used, where you do not have to release any instances yourself.
 
 There are two ways to create an instance of the class _TFirebaseConfiguration_: Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
 
