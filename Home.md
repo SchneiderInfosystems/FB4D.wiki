@@ -12,7 +12,7 @@
     * [Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
     * [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
     * [Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
-    * [Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
+    * [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
     * [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
 
 ![Logo FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/logoFB4D.png)
