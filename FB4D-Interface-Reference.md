@@ -22,6 +22,14 @@ There are two ways to create an instance of the class _TFirebaseConfiguration_: 
     constructor TFirebaseConfiguration.Create(const ApiKey, ProjectID: string;
       const Bucket: string = ''; const FirebaseURL: string = ''); overload;
 
+If the bucket for the storage is not yet known when the config class is created, for example, because this information is still being requested by the user, the bucket can still be provided with the following method before the first access to the storage takes place. 
+
+    procedure SetBucket(const Bucket: string);
+
+If the Firebase URL is not yet known when the config class is created, this URL can still be provided with the following method before the first access to the RealTimeDB takes place. 
+
+    procedure SetFirebaseURL(const FirebaseURL: string);
+
 The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage also the storage _Bucket_ and for accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
 
     constructor Create(const GoogleServicesFile: string); overload;
