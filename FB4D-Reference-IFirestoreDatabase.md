@@ -4,15 +4,22 @@ This interface provides all functions for accessing the _Firestore Database_.
 
 ### Create an instance for the interface _IFirestoreDatabase_
 
-The interface will be created by the constructor of the class _TFirestoreDatabase_ in the unit _FB4D.Firestore_. The constructor expects as parameters the **Project ID** of the _Firebase Project_ and the instance of the interface _IFirebaseAuthentication_ that is in the state _signed-in_. 
+The interface will be created by the constructor _CreateByURL_ of the class _TFirestoreDatabase_ in the unit _FB4D.Firestore_. 
+The constructor expects as parameters the **FirebaseURL** of the _Firebase Project_ and the instance of the interface _IFirebaseAuthentication_ that is in the state _signed-in_. You find your **FirebaseURL** in the _Firebase Console_ in the Realtime Database/Data view in the header after the link icon.
 
 ```
 var
   Database: IFirestoreDatabase;
 begin
-  Database := TFirestoreDatabase.Create(<ProjectID: string>, <IFirebaseAuthentication>);
+  Database := TFirestoreDatabase.CreateByURL(<FirebaseURL: string>, <IFirebaseAuthentication>);
 ```
+
 Alternatively, you can use the class factory _TFirebaseConfiguration.Database_ to get an instance of _IFirestoreDatabase_.
+
+#### Hint to Deprecated Constructor
+
+In earlier versions of the Realtime Database, this _Firebase URL_ could be calculated based on the _Project ID_. For reasons of backward compatibility with older Firebase projects created and the _FB4D_ in use at that time, there is still the constructor marked as deprecated in the library, which expects the **ProjectID** instead of the **FirebaseURL** as the first parameter. For Firebase projects created today, this approach no longer works. 
+
 
 ### Read one Document of a Collection by their Document Id
 
