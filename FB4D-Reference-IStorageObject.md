@@ -1,4 +1,4 @@
-### Interface _IStorageObject_
+## Interface _IStorageObject_
 
 The _IStorageObject_ returns all information about the stored file. Additionally, it allows downloading the file to a stream by the following synchronous method:
 
