@@ -27,7 +27,9 @@ type
   TOnStorageError = procedure(const ObjectName: TObjectName; const ErrMsg: string) of object;
 ```
 
-**Hint:** In the former version until V1.2 this method was provided with an additional `RequestID` parameter so that in the two callback functions the get request could be assigned on the basis of this ID.  This interface is now simplified and in the callback, the object name with path references the request. The previous method is marked as deprecated and should be replaced by version 1.3.
+**Hint:** 
+* In the former version until V1.2 this method was provided with an additional `RequestID` parameter so that in the two callback functions the get request could be assigned on the basis of this ID.  This interface is now simplified and in the callback, the object name with path references the request. The previous method is marked as deprecated and should be replaced by version 1.3.
+* In the call chain of the asynchronous calls _Get_ and _DownloadToStream_ it could happen up to version 1.2 that _IStorageObject_ objects were released too early and that results in sporadical errors that were difficult to find. To avoid this, the _TFirebaseStorage_ class now manages a list of storage object references, and only releases them when the _IStorageObject_ is deleted or the class _FirebaseStorage_ gets free. 
 
 To upload a new file the method _UploadFromStream_ or _UploadSynchronousFromStream_ takes a stream and stores it into the storage by the given _ObjectName_. If the file or object already exists, it will be overwritten by this method. The _ContentType_ defines the file type.
 
