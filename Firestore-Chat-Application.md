@@ -2,12 +2,28 @@ This sample application demonstrates the use of the _Firestore Listener_.
 
 For preparation you need a new Firebase project, where you have to define the following access rules for Firestore:
 
-` rules_version = '2';`
- `service cloud.firestore {`
-   `match /databases/{database}/documents {`
-     `match /Chat/{document=**} {`
- 	    `allow read, write: if request.auth != null;}}`
+    rules_version = '2';
+    service cloud.firestore {
+       match /databases/{database}/documents {
+       match /Chat/{document=**} {
+         allow read: if request.auth != null; 
+         allow write: if request.auth != null;
+       }
+    }
 
-The application uses the self-registration workflow and asks for a Nik name (display name) when registering a new user.
+The application uses the self-registration workflow and asks for a Nik name (display name) when registering a new user. 
+In addition, the new profile image function from FB4D.SelfRegistrationFra was used. For this, the following access rules must first be set in the storage:
+
+    rules_version = '2';
+    service firebase.storage {
+       match /b/{bucket}/o {
+         match /userProfiles/{userID} {
+           allow read: if request.auth != null;
+           allow write: if request.auth.uid == userID;
+         }
+      }
+    }
 
 Run the application multiple times on different platforms and register different users on each running application. On the left side of the list-view all messages from other users appear. On the right side, the messages that you have entered with the registered user appear, regardless of whether the message was entered in this application or on an application running on another platform. Your own chat messages can be corrected and deleted afterward.
+
+![Firestore Simple Chat Demo App running on an Android Phone](https://github.com/SchneiderInfosystems/FB4D/wiki/FSSimpleChat.jpg)
