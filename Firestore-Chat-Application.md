@@ -5,9 +5,10 @@ For preparation you need a new Firebase project, where you have to define the fo
     rules_version = '2';
     service cloud.firestore {
        match /databases/{database}/documents {
-       match /Chat/{document=**} {
-         allow read: if request.auth != null; 
-         allow write: if request.auth != null;
+         match /Chat/{chatID} {
+           allow read: if request.auth != null; 
+           allow write: if request.auth.uid == request.resource.data.UID;
+         }
        }
     }
 
@@ -24,6 +25,6 @@ In addition, the new profile image function from FB4D.SelfRegistrationFra was us
       }
     }
 
-Run the application multiple times on different platforms and register different users on each running application. On the left side of the list-view all messages from other users appear. On the right side, the messages that you have entered with the registered user appear, regardless of whether the message was entered in this application or on an application running on another platform. Your own chat messages can be corrected and deleted afterward.
+Run the application multiple times on different platforms and register different users on each running application. On the left side of the list-view, all messages from other users appear. On the right side, the messages that you have entered with the registered user appear, regardless of whether the message was entered in this application or on an application running on another platform. Your own chat messages can be corrected and deleted afterward.
 
 ![Firestore Simple Chat Demo App running on an Android Phone](https://github.com/SchneiderInfosystems/FB4D/wiki/FSSimpleChat.jpg)
