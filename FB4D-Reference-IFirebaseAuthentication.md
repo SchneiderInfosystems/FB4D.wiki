@@ -92,4 +92,6 @@ The following function allows starting of the verification of the user's email a
 procedure SendEmailVerificationSynchronous;
 ```
 
-The function `GetTokenRefreshCount: cardinal` returns the number of refreshed token since application (framework) start.
+The function `GetTokenRefreshCount: cardinal` returns the number of refreshed token since the application (framework) start.
+
+The method `InstallTokenRefreshNotification` allows registering a callback method `TOnTokenRefresh`, which informs the main application in each case when the token is updated. In this callback method, you can, for example, store the last token in a safe place to offer automatic login at the next application start (for details see the FirestoreSimpleChat application).

@@ -1,8 +1,8 @@
 # The Self Registration Workflow
 
 Often, a self-registration workflow is used for e-mail/password authorization, in which users register themselves.
-For this purpose, the FB4D offers a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives a mail directly from the Firebase Authentication Server and sets his password outside the application.
-If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatically sign-in by using the last saved refresh token. 
+For this purpose, the FB4D offers a ready-to-use framework by using a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives mail directly from the Firebase Authentication Server and sets his password outside the application.
+If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatic sign-in by using the last saved refresh token. 
 
 This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both frameworks (FMX and VCL) and can be easily integrated into your application. For this purpose just add this unit `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` depending on your used framework.
 
@@ -33,3 +33,24 @@ Once a user is validly logged in, the application is notified via the _OnUserRes
 
     TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
 
+### Optional User Profile Image
+
+In addition to the display name, this framework is also able to upload an optional profile image to the storage for a newly created user and link its URL as PhotoURL to the newly created user. For this purpose, the self-registration framework needs access to its own folder in memory, where a square JPG is stored for all users. The download link to this JPG image is automatically assigned as a photo URL to a newly created user. For this you have to provide a callback method that returns the storage by using the following method. Furthermore, you can define the storage path that contains all profile images under the address _<UserID>_.JPG. Also the square size of the profile image can still be defined.
+
+    procedure RequestProfileImg(OnGetStorage: TOnGetStorage;
+      const StoragePath: string = cDefaultStoragePathForProfileImg;
+      ProfileImgSize: integer = cDefaultProfileImgSize);
+
+Ensure before you can storage the first profile image that the access rules for the storage path are set properly. The following rule must be set for the default path _userProfiles_:
+
+    rules_version = '2';
+    service firebase.storage {
+      match /b/{bucket}/o {
+        match /userProfiles/{userID} {
+          allow read, write: if request.auth != null;
+        }
+      }
+    }
+
+### Note
+The function for setting the display name and the profile picture are currently not implemented in the VCL version. Solutions to do this are welcome.

@@ -1,9 +1,22 @@
-### Interface _IStorageObject_
+## Interface _IStorageObject_
 
-The _IStorageObject_ returns all information about the stored file. Additionally, it allows downloading the file to a stream by the following method:
+The _IStorageObject_ returns all information about the stored file. Additionally, it allows downloading the file to a stream by the following synchronous method:
+
 ```
 procedure DownloadToStreamSynchronous(Stream: TStream);
-````
+```
+
+To download the file asynchronously from the main thread, use the following method:
+
+```
+procedure DownloadToStream(const ObjectName: TObjectName; Stream: TStream;
+  OnSuccess: TOnDownload; OnError: TOnDownloadError);
+
+type
+  TOnDownload = procedure(const ObjectName: TObjectName; Obj: IStorageObject) of object;
+  TOnDownloadError = procedure(Obj: IStorageObject; const ErrorMsg: string) of object; 
+```
+
 The function _ObjectName_ returns either the file name only or the full file name including the path from the _Storage_.
 
     function ObjectName(IncludePath: boolean = true): string;
@@ -62,4 +75,4 @@ The next two functions return the metadata for generation number. For more infor
     function generation: Int64;
     function metaGeneration: Int64;
 
-Hint: Custom metadata is currently not supported by _FB4D_.
+**Hint:** Custom metadata is currently not supported by _FB4D_.

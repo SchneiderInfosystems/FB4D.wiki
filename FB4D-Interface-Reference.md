@@ -15,9 +15,26 @@ The interface _IFirebaseConfiguration_ provides an easy way to access all other 
     function Functions: IFirebaseFunctions;
   end;
 ```
+Because all instances are returned as interfaces, Auto Reference Counting (ARC) is used, where you do not have to release any instances yourself.
 
-There are two ways to create an instance of the class _TFirebaseConfiguration_:
-Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
+There are two ways to create an instance of the class _TFirebaseConfiguration_: Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
+
+    constructor TFirebaseConfiguration.Create(const ApiKey, ProjectID: string;
+      const Bucket: string = ''; const FirebaseURL: string = ''); overload;
+
+If the bucket for the storage is not yet known when the config class is created, for example, because this information is still being requested by the user, the bucket can still be provided with the following method before the first access to the storage takes place. 
+
+    procedure SetBucket(const Bucket: string);
+
+If the Firebase URL is not yet known when the config class is created, this URL can still be provided with the following method before the first access to the RealTimeDB takes place. 
+
+    procedure SetFirebaseURL(const FirebaseURL: string);
+
+The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage also the storage _Bucket_ and for accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
+
+    constructor Create(const GoogleServicesFile: string); overload;
+
+The second constructor parses the google-services.json file that shall be loaded from the Firebase Console after adding an App in the project settings.
 
 The following class function returns the library version number.
 ```

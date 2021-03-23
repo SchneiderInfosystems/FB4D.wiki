@@ -3,7 +3,7 @@
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
 [GUI Pattern Self-Registration](Self-Registration-Workflow)\
-[RT-DB Sample Applications](RT-DB-Sample-Apps)\
+[RT-DB Sample Applications](RT-DB-Sample-Applications)\
 [Firestore Chat Sample Applications](Firestore-Chat-Application)
 
 [**Interface Reference**](FB4D-Interface-Reference)\
@@ -26,7 +26,7 @@
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
 [Firebase Functions](FB4D-Reference-IFirebaseFunctions#interface-ifirebasefunctions)\
-[Firebase Storage](FB4D-Interface-Reference#Interfaces-for-Firebase-Storage)
+[Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
 * [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
 
