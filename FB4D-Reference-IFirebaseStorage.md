@@ -55,3 +55,32 @@ procedure DeleteSynchronous(const ObjectName: TObjectName);
 
 procedure Delete(const ObjectName: TObjectName; OnDelete: TOnDeleteStorage; OnDelError: TOnRequestError);
 ```
+
+### Optional Cache for Storage Objects
+
+Version 1.2 brings new long-term storage of loaded memory files so that the heavy objects do not have to be reloaded from the Google Server at every application start. This function is deliberately kept as an option. Object storage in a cache does not make sense for all applications that use storage. 
+To use this storage cache, the _SetupCacheFolder_ method must be called before the first storage access can be done. This method scans the contents of the entire Storage Folder and generates the MD5 hash code for each file, which takes some time. But this job is done in a background thread so that the application remains responsive. 
+
+    procedure SetupCacheFolder(const FolderName: string;
+      MaxCacheSpaceInBytes: longint = cDefaultCacheSpaceInBytes);
+
+It is recommended to pass a hidden folder in the _FolderName_ parameter so that an average user does not come into contact with the contents of this folder. For this purpose e.g. `TPath.GetHomePath + '\<ApplicationName>'` can be used as _FolderName_. The default cache size is currently set to 500 MByte. Change and set this parameter carefully if necessary, because a cache that is too small in normal operation will only slow down your application. On the other hand, it is important that files that are no longer needed over a long period of operation are also removed from the cash. For this, the method _SetupCacheFolder_ removes the oldest files from the cache when the memory size is exceeded the specified amount. Also with new uploads and downloads, the memory size is supervised, and if necessary older files are removed again. Note that the entire folder is managed by _TFirebaseStorage_ and therefore no additional files may be stored in this folder. The background thread started by _SetupCacheFolder _ takes a moment depending on content size and access speed. Although the later access to the cache is secured with a _Critical Section_, it is strongly recommended to wait for the end of the scan and their following cleanup before the application starts accessing the storage. For this purpose, the following function can be queried to display an animation during startup. 
+
+    function IsCacheScanFinished: boolean;
+
+To clear the cache in the rare cases during the program runtime, the following function is available.
+
+    procedure ClearCache;
+
+To know the cache load, the following function can be used.
+
+    function CacheUsageInPercent: extended;
+
+Internally, the FirebaseStorage needs to know if the cache is being used. The following function, which can also be called from the application, serves this purpose. 
+
+    function IsCacheInUse: boolean;
+
+It is not intended to stop the cache function during program runtime.
+
+
+
