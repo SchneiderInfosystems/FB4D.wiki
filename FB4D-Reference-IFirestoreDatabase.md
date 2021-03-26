@@ -86,7 +86,7 @@ function DeleteSynchronous(Params: TRequestResourceParam): IFirebaseResponse;
 ```
 The status in the response informs if the deletion was successfully done.
 
-Hint: The deprecated version of this method has an additional optional parameter `QuerParams` which had no functional purpose.
+**Hint:** The deprecated version of this method has an additional optional parameter `QuerParams` which had no functional purpose. The previous method is marked as deprecated and will be removed with version 1.3.
 
 ### Search for Documents in a Collection by using a Filter Criteria for Fields
 
