@@ -9,13 +9,24 @@ procedure DownloadToStreamSynchronous(Stream: TStream);
 To download the file asynchronously from the main thread, use the following method:
 
 ```
-procedure DownloadToStream(const ObjectName: TObjectName; Stream: TStream;
-  OnSuccess: TOnDownload; OnError: TOnDownloadError);
+procedure DownloadToStream(Stream: TStream; OnSuccess: TOnDownload; OnError: TOnDownloadError);
 
 type
-  TOnDownload = procedure(const ObjectName: TObjectName; Obj: IStorageObject) of object;
+  TOnDownload = procedure(Obj: IStorageObject) of object;
   TOnDownloadError = procedure(Obj: IStorageObject; const ErrorMsg: string) of object; 
+  TOnStorageError = procedure(const ObjectName: TObjectName; const ErrMsg: string) of object;
 ```
+
+There is a second overloaded method with a different call back method for error situations, where only the object name is returned instead of the storage object:
+
+```
+procedure DownloadToStream(Stream: TStream; OnSuccess: TOnDownload; OnError: TOnStorageError); overload;
+
+type
+  TOnStorageError = procedure(const ObjectName: TObjectName; const ErrMsg: string) of object;
+```
+
+Until version 1.2 the `ObjectName` was added as the first parameter. This method is marked now as deprecated and will be removed with version 1.3.
 
 The function _ObjectName_ returns either the file name only or the full file name including the path from the _Storage_.
 
@@ -74,5 +85,9 @@ The next two functions return the metadata for generation number. For more infor
 
     function generation: Int64;
     function metaGeneration: Int64;
+
+If the cache function is used, the following method returns the local file name for storing the storage object within the cache folders. To avoid mapping the paths in the storage to the local directory, the cache file name is formed from the hash code of the entire storage path. As a side effect, the content of the storage cache is also obfuscated and the user does not see the file names from the storage in plain text. However, the file content is not obfuscated.
+
+    function CacheFileName: string;
 
 **Hint:** Custom metadata is currently not supported by _FB4D_.
