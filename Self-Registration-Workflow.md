@@ -35,7 +35,7 @@ Once a user is validly logged in, the application is notified via the _OnUserRes
 
 ### Optional User Profile Image
 
-In addition to the display name, this framework is also able to upload an optional profile image to the storage for a newly created user and link its URL as PhotoURL to the newly created user. For this purpose, the self-registration framework needs access to its own folder in memory, where a square JPG is stored for all users. The download link to this JPG image is automatically assigned as a photo URL to a newly created user. For this you have to provide a callback method that returns the storage by using the following method. Furthermore, you can define the storage path that contains all profile images under the address _<UserID>_.JPG. Also the square size of the profile image can still be defined.
+In addition to the display name, this framework is also able to upload an optional profile image to the storage for a newly created user and link its URL as PhotoURL to the newly created user. For this purpose, the self-registration framework needs access to its own folder in memory, where a square JPG is stored for all users. The download link to this JPG image is automatically assigned as a photo URL to a newly created user. For this, you have to provide a callback method that returns the storage by using the following method. Furthermore, you can define the storage path that contains all profile images under the address _<UserID>_.JPG. Also, the square size of the profile image can still be defined.
 
     procedure RequestProfileImg(OnGetStorage: TOnGetStorage;
       const StoragePath: string = cDefaultStoragePathForProfileImg;
@@ -47,10 +47,19 @@ Ensure before you can storage the first profile image that the access rules for 
     service firebase.storage {
       match /b/{bucket}/o {
         match /userProfiles/{userID} {
-          allow read, write: if request.auth != null;
+          allow read: if request.auth != null;
+          allow write: if request.auth.uid == userID;
         }
       }
     }
 
+### Information for delayed start
+
+Often there is a waiting period after the user login, where the application remains on the login screen. 
+For example, the sample application FSSimpleChat has to wait for the storage cache to load before the chat list can be displayed. For this purpose the following two methods are available:
+
+    procedure InformDelayedStart(const Msg: string);
+    procedure StopDelayedStart;
+
 ### Note
-The function for setting the display name and the profile picture are currently not implemented in the VCL version. Solutions to do this are welcome.
+The functions for setting the display name and the profile picture and for delayed start information are currently not implemented in the VCL version. Solutions to do this are welcome.
