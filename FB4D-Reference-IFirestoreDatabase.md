@@ -123,6 +123,12 @@ The following function monitors a single document. In case of changes in the doc
       OnChangedDoc: TOnChangedDocument;
       OnDeletedDoc: TOnDeletedDocument): cardinal;
 
+    type
+      TOnChangedDocument = procedure(ChangedDocument: IFirestoreDocument) of object;
+      TOnDeletedDocument = procedure(const DeleteDocumentPath: string;
+        TimeStamp: TDateTime) of object;
+
+
 To be able to monitor all documents in a collection, use `SubstribeQuery`. Thereby you can use the filter options to restrict the resulting set of documents by using a query. The sort ordering of the resulting document set is also possible. For each changed or newly created document you get a call of the call back method `OnChangedDoc`.
 
     function SubscribeQuery(Query: IStructuredQuery;
@@ -133,10 +139,17 @@ After stopping the listener, you can change your subscription by removing previo
 
     procedure Unsubscribe(TargetID: cardinal);
 
-Finally, you can start the Firestore listener. Thereby giving a method that will be called when the listener stops again. Additionally, you register an event handler for the error case. Optionally, you can be informed when the authorization tokens need to be renewed.
+Finally, you can start the Firestore listener. Thereby giving a method that will be called when the listener stops again. Additionally, you register an event handler for the error case. Optionally, you can be informed when the authorization tokens need to be renewed. If the connection to the _Firestore Server_ will be interrupted, the listener will automatically re-establish the connection as soon as the server is available again. To let the application know if the _Firestore Server Connection_ is active, a callback method for OnConnectionStateChange can be registered.
 
     procedure StartListener(OnStopListening: TOnStopListenEvent;
-      OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil);
+      OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil;
+      OnConnectionStateChange: TOnConnectionStateChange = nil);
+
+    type
+      TOnStopListenEvent = procedure(Sender: TObject) of object;
+      TOnRequestError = procedure(const RequestID, ErrMsg: string) of object;
+      TOnAuthRevokedEvent = procedure(TokenRenewPassed: boolean) of object;
+      TOnConnectionStateChange = procedure(ListenerConnected: boolean) of object;
 
 If you are no longer interested in change notification or the monitoring targets need to be changed, call `StopListener`.
 
