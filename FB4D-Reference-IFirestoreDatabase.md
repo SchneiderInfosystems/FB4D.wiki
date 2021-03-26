@@ -82,10 +82,11 @@ function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
 The method _Delete_ allows deleting a distinct document in a collection.
 
 ```
-function DeleteSynchronous(Params: TRequestResourceParam; 
-  QueryParams: TQueryParams = nil): IFirebaseResponse;
+function DeleteSynchronous(Params: TRequestResourceParam): IFirebaseResponse;
 ```
 The status in the response informs if the deletion was successfully done.
+
+Hint: The deprecated version of this method has an additional optional parameter `QuerParams` which had no functional purpose.
 
 ### Search for Documents in a Collection by using a Filter Criteria for Fields
 
