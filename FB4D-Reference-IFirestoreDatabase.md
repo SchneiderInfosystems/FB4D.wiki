@@ -128,7 +128,6 @@ The following function monitors a single document. In case of changes in the doc
       TOnDeletedDocument = procedure(const DeleteDocumentPath: string;
         TimeStamp: TDateTime) of object;
 
-
 To be able to monitor all documents in a collection, use `SubstribeQuery`. Thereby you can use the filter options to restrict the resulting set of documents by using a query. The sort ordering of the resulting document set is also possible. For each changed or newly created document you get a call of the call back method `OnChangedDoc`.
 
     function SubscribeQuery(Query: IStructuredQuery;
@@ -151,9 +150,13 @@ Finally, you can start the Firestore listener. Thereby giving a method that will
       TOnAuthRevokedEvent = procedure(TokenRenewPassed: boolean) of object;
       TOnConnectionStateChange = procedure(ListenerConnected: boolean) of object;
 
-If you are no longer interested in change notification or the monitoring targets need to be changed, call `StopListener`.
+If you are no longer interested in change notification for the subscriptions or the monitoring targets need to be changed, call `StopListener`.
 
     procedure StopListener;
+
+In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived?  The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
+
+    function GetTimeStampOfLastAccess: TDateTime;
 
 ### Transactions
 
