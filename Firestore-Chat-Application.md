@@ -7,7 +7,8 @@ For preparation you need a new Firebase project, where you have to define the fo
        match /databases/{database}/documents {
          match /Chat/{chatID} {
            allow read: if request.auth != null; 
-           allow write: if request.auth.uid == get(/databases/$(database)/documents/Chat/$(chatID)).data.UID;
+           allow create: if request.auth.uid == request.resource.data.UID;
+           allow update, delete: if request.auth.uid == get(/databases/$(database)/documents/Chat/$(chatID)).data.UID;
          }
        }
     }
