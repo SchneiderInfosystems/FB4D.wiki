@@ -58,7 +58,8 @@ procedure Delete(const ObjectName: TObjectName; OnDelete: TOnDeleteStorage; OnDe
 
 ### Optional Cache for Storage Objects
 
-Version 1.2 brings new long-term storage of loaded memory files so that the heavy objects do not have to be reloaded from the Google Server at every application start. This function is deliberately kept as an option. Object storage in a cache does not make sense for all applications that use storage. 
+Version 1.2 brings new long-term storage of loaded memory files so that the heavy objects do not have to be reloaded from the Google Server at every application start. Each time an object is accessed, a check is made to see whether a newer version is available on the server than the one in the cache.
+This function is deliberately kept as an option. The use of the cache for the _Storage_ does not make sense for all applications. 
 To use this storage cache, the _SetupCacheFolder_ method must be called before the first storage access can be done. This method scans the contents of the entire Storage Folder and generates the MD5 hash code for each file, which takes some time. But this job is done in a background thread so that the application remains responsive. 
 
     procedure SetupCacheFolder(const FolderName: string;
