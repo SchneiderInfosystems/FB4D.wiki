@@ -143,11 +143,7 @@ The callback function `OnStopListening` will be called when the listener was sto
 
 The optional callback function 'OnAuthRevoked' informs you when the authentication token was renewed automatically by the listener.
 
-#### Last Time Stamp When Listener Is Running
-
-Get the time stamp of the last alive message from the server when a listener is running:
-
-    function GetLastKeepAliveTimeStamp: TDateTime;
+**Hint:**  The former method `function IRealTimeDB.GetLastKeepAliveTimeStamp: TDateTime` is replaced by the new method `IFirebaseEvent.GetLastReceivedMsg`.
 
 #### Get a Server Variable
 
