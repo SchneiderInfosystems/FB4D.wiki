@@ -138,11 +138,12 @@ After stopping the listener, you can change your subscription by removing previo
 
     procedure Unsubscribe(TargetID: cardinal);
 
-Finally, you can start the Firestore listener. Thereby giving a method that will be called when the listener stops again. Additionally, you register an event handler for the error case. Optionally, you can be informed when the authorization tokens need to be renewed. If the connection to the _Firestore Server_ will be interrupted, the listener will automatically re-establish the connection as soon as the server is available again. To let the application know if the _Firestore Server Connection_ is active, a callback method for OnConnectionStateChange can be registered.
+Finally, you can start the Firestore listener. Thereby giving a method that will be called when the listener stops again. Additionally, you register an event handler for the error case. Optionally, you can be informed when the authorization tokens need to be renewed. If the connection to the _Firestore Server_ will be interrupted, the listener will automatically re-establish the connection as soon as the server is available again. To let the application know if the _Firestore Server Connection_ is active, a callback method for OnConnectionStateChange can be registered. In case the optional flag _DoNotSynchronizeEvents_ is set, the listener calls all callback methods including _OnChangedDoc_ and _OnDeletedDoc from the background thread. This can be useful within a service application or if no GUI update shall be done within the callback methods.
 
     procedure StartListener(OnStopListening: TOnStopListenEvent;
       OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil;
-      OnConnectionStateChange: TOnConnectionStateChange = nil);
+      OnConnectionStateChange: TOnConnectionStateChange = nil;
+      DoNotSynchronizeEvents: boolean = false);
 
     type
       TOnStopListenEvent = procedure(Sender: TObject) of object;
