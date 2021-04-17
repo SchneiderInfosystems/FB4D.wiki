@@ -128,11 +128,11 @@ The following function monitors a single document. In case of changes in the doc
       TOnDeletedDocument = procedure(const DeleteDocumentPath: string;
         TimeStamp: TDateTime) of object;
 
-To be able to monitor all documents in a collection, use `SubstribeQuery`. Thereby you can use the filter options to restrict the resulting set of documents by using a query. The sort ordering of the resulting document set is also possible. For each changed or newly created document you get a call of the call back method `OnChangedDoc`.
+To be able to monitor all documents in a collection, use `SubstribeQuery`. Thereby you can use the filter options to restrict the resulting set of documents by using a query. The sort ordering of the resulting document set is also possible. For each changed or newly created document you get a call of the call back method `OnChangedDoc`. If a document from a subcollection shall be monitored, the subcollection can be specified with the optional parameter `DocumentenPath`.
 
     function SubscribeQuery(Query: IStructuredQuery;
-      OnChangedDoc: TOnChangedDocument;
-      OnDeletedDoc: TOnDeletedDocument): cardinal;
+      OnChangedDoc: TOnChangedDocument; OnDeletedDoc: TOnDeletedDocument;
+      DocumentPath: TRequestResourceParam = []): cardinal;
 
 After stopping the listener, you can change your subscription by removing previous targets with `Unscubscribe` and adding new ones.
 
