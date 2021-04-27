@@ -77,6 +77,10 @@ To know the cache load, the following function can be used.
 
     function CacheUsageInPercent: extended;
 
+To detect a cache overflow, the following flag informs when a newly loaded file must already be removed again due to too-small cache size. You can check this flag after each storage download. 
+
+    function IsCacheOverflowed: boolean;
+
 Internally, the FirebaseStorage needs to know if the cache is being used. The following function, which can also be called from the application, serves this purpose. 
 
     function IsCacheInUse: boolean;
