@@ -10,7 +10,7 @@ The interface _IFirebaseConfiguration_ provides an easy way to access all other 
     function ProjectID: string;
     function Auth: IFirebaseAuthentication;
     function RealTimeDB: IRealTimeDB;
-    function Database: IFirestoreDatabase;
+    function Database(const DatabaseID: string = cDefaultDatabaseID): IFirestoreDatabase;
     function Storage: IFirebaseStorage;
     function Functions: IFirebaseFunctions;
   end;
