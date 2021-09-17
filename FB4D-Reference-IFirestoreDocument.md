@@ -175,7 +175,7 @@ For fast access of a variable in a map use the function GetMapValue(const FieldN
 
 E.g. after creating a complex document in the DemoFB4D application, you can address the `MapStr` in `MyMap` with this new function as follows:
 
-```Doc.GetMapValue('MyMap', 'MapStr').GetStringValue```
+```Doc.GetMapValue('MyMap', 'MapStr').GetStringValue``` returns `Map would be called in Delphi "record"`.
 
 Alternatively, for sub-maps, you get the number of elements by the `TJSONObject` class helper method `GetMapSize`. To access an element of the map, you can use the following class helper function: 
 ```
