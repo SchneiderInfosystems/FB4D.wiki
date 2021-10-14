@@ -166,3 +166,5 @@ TFirestoreDatabase.BeginReadOnlyTransaction -> Transaction: TTransaction;
 Query := TQueryParams.CreateQueryParams.AddTransaction(Transaction);
 fDatabase.Get(['MyCollection', 'MyDocId'], Query, OnFirestoreGet, OnFirestoreError)
 ```
+
+Unfortunately, starting a write transaction in the Firestore is only possible via a cloud function. 
