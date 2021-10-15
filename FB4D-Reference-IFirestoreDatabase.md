@@ -148,11 +148,9 @@ Finally, you can start the Firestore listener. Thereby giving a method that will
 
 If you are no longer interested in change notification for the subscriptions or the monitoring targets need to be changed, call `StopListener`.
 
-    procedure StopListener;
+    procedure StopListener(RemoveAllSubscription: boolean = true);
 
-If you want to restart the listener afterwards, you must first resubscribe the documents again.
-
-In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived?  The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
+In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived? The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
 
     function GetTimeStampOfLastAccess: TDateTime;
 
