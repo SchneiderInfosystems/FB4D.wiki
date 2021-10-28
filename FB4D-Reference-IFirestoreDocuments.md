@@ -25,7 +25,7 @@ var
   Doc: IFirestoreDocument;
 begin
   for Doc in Docs do
-     ShowDocument(Doc);
+    ShowDocument(Doc);
 end;
 ```
 
