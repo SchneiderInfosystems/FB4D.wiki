@@ -1,8 +1,8 @@
 ### Interface _IFirebaseFunctions_ 
 
-For understanding the concept of the _Cloud Functions_ read this first: [Cloud Functions Documentation from Firebase](https://firebase.google.com/docs/functions). Afterward, you have to write your first _Firebase Function_ and deploy it your _Firebase Project_: see also [Firebase Functions Getting Started Documentation](https://firebase.google.com/docs/functions/get-started).
+For understanding the concept of the _Cloud Functions_ read this first: [Cloud Functions Documentation from Firebase](https://firebase.google.com/docs/functions). Afterward, you have to write your first _Firebase Function_ and deploy it in your _Firebase Project_: see also [Firebase Functions Getting Started Documentation](https://firebase.google.com/docs/functions/get-started).
 
-_FB4D_ offers the following interface for calling a cloud function from your application and passing the parameters of the function and retrieving the result of the called function.
+_FB4D_ offers the following interface for calling a cloud function from your application, passing the function's parameters, and retrieving the result of the called function. Depending on the region of the Google server where the function was uploaded, this region must also be specified when calling the function.
 
 ```
   TOnFunctionSuccess = procedure(const Info: string; ResultObj: TJSONObject) of
@@ -10,10 +10,38 @@ _FB4D_ offers the following interface for calling a cloud function from your app
   IFirebaseFunctions = interface(IInterface)
     procedure CallFunction(OnSuccess: TOnFunctionSuccess;
       OnRequestError: TOnRequestError; const FunctionName: string;
-      Params: TJSONObject = nil);
+      Params: TJSONObject = nil; const Region: string = cRegionUSCent1);
     function CallFunctionSynchronous(const FunctionName: string;
-      Params: TJSONObject = nil): TJSONObject;
+      Params: TJSONObject = nil; 
+      const Region: string = cRegionUSCent1): TJSONObject;
   end;
+```
+Constants for The following server locations are predefined:
+
+```
+const
+  cRegionUSCent1 = 'us-central1';             // Iowa
+  cRegionUSEast1 = 'us-east1';                // South Carolina
+  cRegionUSEast4 = 'us-east4';                // Nothern Virginia
+  cRegionUSWest2 = 'us-west2';                // Los Angeles
+  cRegionUSWest3 = 'us-west3';                // Salt Lake City
+  cRegionUSWest4 = 'us-west4';                // Las Vegas
+  cRegionUSNoEa1 = 'northamerica-northeast1'; // Montreal
+  cRegionUSSoEa1 = 'southamerica-east1';      // Sao Paulo
+  cRegionEUWest1 = 'europe-west1';            // Belgium
+  cRegionEUWest2 = 'europe-west2';            // London
+  cRegionEUWest3 = 'europe-west3';            // Frankfurt
+  cRegionEUWest6 = 'europe-west6';            // Zürich
+  cRegionEUCent2 = 'europe-central2';         // Warsaw
+  cRegionAUSoEa1 = 'australia-southeast1';    // Sydney
+  cRegionASEast1 = 'asia-east1';              // Taiwan
+  cRegionASEast2 = 'asia-east2';              // Hong Kong
+  cRegionASNoEa1 = 'asia-northeast1';         // Tokyo
+  cRegionASNoEa2 = 'asia-northeast2';         // Osaka
+  cRegionASSout1 = 'asia-south1';             // Mumbai
+  cRegionASSoEa1 = 'asia-southeast1';         // Singapore
+  cRegionASSoEa2 = 'asia-southeast2';         // Jakarta
+  cRegionASSoEa3 = 'asia-southeast3';         // Seoul
 ```
 
 Suppose you have the following function _addMessage_ deployed to _Firebase_.
@@ -40,4 +68,4 @@ begin
 end;
 ```
 
-Warning: Note that JavaScript is a case-sensitive language. Therefore, write the function name and input parameters in correct uppercase and lowercase letters!
+Warning: Note that JavaScript is a case-sensitive language. Therefore, write the function name and input parameters incorrect uppercase and lowercase letters!
