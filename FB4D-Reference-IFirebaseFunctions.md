@@ -2,20 +2,14 @@
 
 For understanding the concept of the _Cloud Functions_ read this first: [Cloud Functions Documentation from Firebase](https://firebase.google.com/docs/functions). Afterward, you have to write your first _Firebase Function_ and deploy it in your _Firebase Project_: see also [Firebase Functions Getting Started Documentation](https://firebase.google.com/docs/functions/get-started).
 
-_FB4D_ offers the following interface for calling a cloud function from your application, passing the function's parameters, and retrieving the result of the called function. Depending on the region of the Google server where the function was uploaded, this region must also be specified when calling the function.
+_FB4D_ offers the following interface for calling a cloud function from your application, passing the function's parameters, and retrieving the result of the called function. Depending on the region of the Google server where the function was uploaded, this region must also be specified before calling any function.
 
-```
-  TOnFunctionSuccess = procedure(const Info: string; ResultObj: TJSONObject) of
-    object;
-  IFirebaseFunctions = interface(IInterface)
-    procedure CallFunction(OnSuccess: TOnFunctionSuccess;
-      OnRequestError: TOnRequestError; const FunctionName: string;
-      Params: TJSONObject = nil; const Region: string = cRegionUSCent1);
-    function CallFunctionSynchronous(const FunctionName: string;
-      Params: TJSONObject = nil; 
-      const Region: string = cRegionUSCent1): TJSONObject;
-  end;
-```
+You can create an instance of _IFirebaseFunction _with the following constructor or you can use the class factory _IFirebaseConfiguration _for this purpose.
+
+    constructor TFirebaseFunctions.Create(const ProjectID: string;
+      Auth: IFirebaseAuthentication = nil;
+      const ServerRegion: string = cRegionUSCent1);
+
 Constants for The following server locations are predefined:
 
 ```
@@ -52,6 +46,18 @@ exports.addMessage = functions.https.onCall(async (data, context) => {
   // add your FB function and return the results as JSON object
   return { result: 'ok' };
 });
+```
+
+```
+  TOnFunctionSuccess = procedure(const Info: string; ResultObj: TJSONObject) of
+    object;
+  IFirebaseFunctions = interface(IInterface)
+    procedure CallFunction(OnSuccess: TOnFunctionSuccess;
+      OnRequestError: TOnRequestError; const FunctionName: string;
+      Params: TJSONObject = nil);
+    function CallFunctionSynchronous(const FunctionName: string;
+      Params: TJSONObject = nil): TJSONObject;
+  end;
 ```
 
 You can call this function from your application with the following wrapper code:
