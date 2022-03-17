@@ -10,7 +10,7 @@ You can create an instance of _IFirebaseFunction _with the following constructor
       Auth: IFirebaseAuthentication = nil;
       const ServerRegion: string = cRegionUSCent1);
 
-Constants for The following server locations are predefined:
+The following server locations are predefined in constants:
 
 ```
 const
