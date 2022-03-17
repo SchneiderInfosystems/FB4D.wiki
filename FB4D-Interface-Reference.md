@@ -20,7 +20,8 @@ Because all instances are returned as interfaces, Auto Reference Counting (ARC) 
 There are two ways to create an instance of the class _TFirebaseConfiguration_: Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
 
     constructor TFirebaseConfiguration.Create(const ApiKey, ProjectID: string;
-      const Bucket: string = ''; const FirebaseURL: string = ''); overload;
+      const Bucket: string = ''; const FirebaseURL: string = ''; 
+      const ServerRegion: string = cRegionUSCent1); overload;
 
 If the bucket for the storage is not yet known when the config class is created, for example, because this information is still being requested by the user, the bucket can still be provided with the following method before the first access to the storage takes place. 
 
@@ -30,9 +31,14 @@ If the Firebase URL is not yet known when the config class is created, this URL 
 
     procedure SetFirebaseURL(const FirebaseURL: string);
 
-The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage also the storage _Bucket_ and for accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
+Before the first use of functions you can change or define the region of the Firebase Function Server.
 
-    constructor Create(const GoogleServicesFile: string); overload;
+    procedure SetServerRegion(const ServerRegion: string);
+
+The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage and the storage _Bucket_ and accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
+
+    constructor Create(const GoogleServicesFile: string; 
+      const ServerRegion: string = cRegionUSCent1); overload;
 
 The second constructor parses the google-services.json file that shall be loaded from the Firebase Console after adding an App in the project settings.
 
