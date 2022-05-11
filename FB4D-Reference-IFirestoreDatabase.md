@@ -19,6 +19,7 @@ Alternatively, you can use the class factory _TFirebaseConfiguration.Database_ t
 ### Read one Document of a Collection by their Document Id
 
 The method _Get_ retrieves one distinct document from a collection when the collection and the document ID are passed in the params array.
+If the document was present in the Firestore collection, the function GetSynchronous returns a document list with one document. If no document was found in the Firestore, nil is returned.
 ```
   function GetSynchronous(Params: TRequestResourceParam; 
     QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
