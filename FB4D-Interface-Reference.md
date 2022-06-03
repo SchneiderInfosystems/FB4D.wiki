@@ -65,10 +65,10 @@ const
 
 The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage and the storage _Bucket_ and accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
 
-    constructor Create(const GoogleServicesFile: string; 
-      const ServerRegion: string = cRegionUSCent1); overload;
+    constructor Create(const GoogleServicesFile: string); overload;
 
-The second constructor parses the google-services.json file that shall be loaded from the Firebase Console after adding an App in the project settings.
+The second constructor parses the google-services.json file that shall be loaded from the Firebase Console after adding an App to the project settings.
+If you need to configure another server region than the default one (us-central1) for Firebase Function call `SetServerRegion` as this information is unfortunately not in the service file.
 
 The following class function returns the library version number.
 ```
