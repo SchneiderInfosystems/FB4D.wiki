@@ -26,6 +26,7 @@ For this purpose the `TJSONHelper` class helper offers these functions that retu
 ```
 class function SetString(const VarName, Val: string): TJSONPair;
 class function SetInteger(const VarName: string; Val: integer): TJSONPair;
+class function SetInt64Value(Val: Int64): TJSONObject;
 class function SetBoolean(const VarName: string; Val: boolean): TJSONPair;
 class function SetDouble(const VarName: string; Val: double): TJSONPair;
 class function SetTimeStamp(const VarName: string; Val: TDateTime): TJSONPair;
@@ -34,7 +35,9 @@ class function SetReference(const Name, ProjectID, Ref: string): TJSONPair;
 class function SetGeoPoint(const VarName: string; Val: TLocationCoord2D): TJSONPair;
 class function SetBytes(const VarName: string; Val: TBytes): TJSONPair;
 class function SetMap(const VarName: string; MapVars: array of TJSONPair): TJSONPair;
-class function SetArray(const VarName: string; ArrayVars: array of TJSONValue): TJSONPair
+class function SetMapValue(MapVars: array of TJSONPair): TJSONObject;
+class function SetArray(const VarName: string; ArrayVars: array of TJSONValue): TJSONPair;
+class function SetStringArray(const VarName: string; Strings: TStringDynArray|TStringList|TList<string>): TJSONPair; overload;
 ```
 The type array and map are nested data types that are built by combinations of other simple data types.
 
@@ -54,7 +57,7 @@ class function SetString(const VarName, Val: string): TJSONPair;
 class function SetStringValue(const Val: string): TJSONObject;
 ```
 
-The following examples creates an array that contains three elements: Firstly a string, secondly an integer and thirdly a boolean field:
+The following example creates an array that contains three elements: Firstly a string, secondly an integer and thirdly a boolean field:
 ```
 TJSONObject.SetArray('MyArr', 
   [TJSONObject.SetStringValue('Element0'),
@@ -62,7 +65,7 @@ TJSONObject.SetArray('MyArr',
    TJSONObject.SetBooleanValue(true)]);
 ```
 
-In arrays, each element often contains an identical map as following example shows:
+In arrays, each element often contains an identical map as the following example shows:
 ```
 TJSONObject.SetArray('MyCompoundArr', 
  [TJSONObject.SetMapValue(
@@ -145,6 +148,7 @@ function GetArrayType(const FieldName: string; Index: integer): TFirestoreFieldT
 function GetArrayItem(const FieldName: string; Index: integer): TJSONPair;
 function GetArrayValue(const FieldName: string; Index: integer): TJSONValue;
 function GetArrayValues(const FieldName: string): TJSONObjects;
+function GetArrayStringValues(const FieldName: string): TStringDynArray;
 ```
 While `GetArraySize` returns the number of element, the function `GetArrayType(Index)` informs about the element type which can be different for each element! Note that in this point an array of _Firebase_ differs significantly from an array in _Delphi_. 
 
@@ -165,13 +169,18 @@ function GetArrayMapValues(const FieldName: string): TJSONObjects;
 For read maps (similar to records in _Delphi_), the _IFirestoreDocument_ interface offers the following functions:
 ```
 function GetMapSize(const FieldName: string): integer;
+function GetMapSubFieldName(const FieldName: string; Index: integer): string;
 function GetMapType(const FieldName: string; Index: integer): TFirestoreFieldType;
 function GetMapValue(const FieldName: string; Index: integer): TJSONValue; overload;
 function GetMapValue(const FieldName, SubFieldName: string): TJSONObject; overload;
 function GetMapValues(const FieldName: string): TJSONObjects;
 ```
 
-For fast access of a variable in a map use the function GetMapValue(const FieldName, SubFieldName: string).
+For fast access to the map subfield name in a map use the function GetMapSubFieldName for an index between 0 and GetMapSize - 1:
+
+```Doc.GetMapSubFieldName('MyMap', Index)```
+
+For fast access to a variable in a map use the function GetMapValue(const FieldName, SubFieldName: string).
 
 E.g. after creating a complex document in the DemoFB4D application, you can address the `MapStr` in `MyMap` with this new function as follows:
 
