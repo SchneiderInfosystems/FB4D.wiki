@@ -171,7 +171,7 @@ For read maps (similar to records in _Delphi_), the _IFirestoreDocument_ interfa
 function GetMapSize(const FieldName: string): integer;
 function GetMapSubFieldName(const FieldName: string; Index: integer): string;
 function GetMapType(const FieldName: string; Index: integer): TFirestoreFieldType;
-function GetMapValue(const FieldName: string; Index: integer): TJSONValue; overload;
+function GetMapValue(const FieldName: string; Index: integer): TJSONObject; overload;
 function GetMapValue(const FieldName, SubFieldName: string): TJSONObject; overload;
 function GetMapValues(const FieldName: string): TJSONObjects;
 ```
@@ -185,6 +185,8 @@ For fast access to a variable in a map use the function GetMapValue(const FieldN
 E.g. after creating a complex document in the DemoFB4D application, you can address the `MapStr` in `MyMap` with this new function as follows:
 
 ```Doc.GetMapValue('MyMap', 'MapStr').GetStringValue``` returns `'Map would be called in Delphi "record"'`.
+
+```Doc.GetMapValue(MyMap', 2).GetStringValue``` returns the same string in the DemoFB4D application.
 
 Alternatively, for sub-maps, you get the number of elements by the `TJSONObject` class helper method `GetMapSize`. To access an element of the map, you can use the following class helper function: 
 ```
