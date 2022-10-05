@@ -121,8 +121,10 @@ Install a listener to be notified of any changes in and under a particular JSON 
 
 The function returns an interface to [IFirebaseEvent](FB4D-Reference-IFirebaseEvent) to stop the listener again.
 
+You can also start multiple listeners, but each needs its own IFirebaseEvent variable. As soon as the IFirebaseEvent is freed, the listener thread is automatically terminated.
+
 The callback function `ListenEvent` will be called when there is a data change with the node addressed by the database path passed in `ResourceParams`. 
-With the default value `DoNotSynchronizeEvents=false` the functions `ListenEvent`, `OnError`, and `OnAuthRevoked` are called in the main thread to ensure that the GUI can be accessed within these events. If there is no GUI access in the events and for a possible database access a separate database session is available, the necessary synchronization can be omitted with `DoNotSynchronizeEvents=true`.   
+With the default value `DoNotSynchronizeEvents=false` the functions `ListenEvent`, `OnError`, and `OnAuthRevoked` are called in the main thread to ensure that the GUI can be accessed within these events. If there is no GUI access in the events and for possible database access, a separate database session is available, the necessary synchronization can be omitted with `DoNotSynchronizeEvents=true`.   
 
     TOnReceiveEvent = procedure(const Event: string;
       Params: TRequestResourceParam; JSONObj: TJSONObject) of object;
