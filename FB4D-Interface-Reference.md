@@ -74,6 +74,11 @@ The following class function returns the library version number.
 ```
 class function TFirebaseConfiguration.GetLibVersionInfo: string;
 ```
+
+The following class function returns the library license information.
+```
+class function TFirebaseConfiguration.GetLibLicenseInfo: string;
+```
 ## Interfaces for Firebase Authentication
 
 In most applications, you will not call any other _Firebase services_ until you have received an authentication token using the _Firebase Authentication Service_. For a quick and dirty application (e.g. _RTDB_SimpleReadWrite_ of the _FB4D Sample Projects_), you can also use a service without such an authentication token. In this case, however, you must disable all access rules for _Firebase_.
