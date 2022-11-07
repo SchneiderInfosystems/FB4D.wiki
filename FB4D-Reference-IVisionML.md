@@ -67,6 +67,8 @@ The first getter method _GetFormatedJSON_ returns the JSON Object returned from 
 
 For PDF documents which, unlike an image, may contain more than one page, the _GetNoPages_ function returns the number of pages. In all getter methods for feature-specific results the number of pages for analyzed PDF documents must be specified in the range between 0 and NoPages - 1. 
 
+#### Label Annotation List
+
 The method _LabelAnnotations_ returns a list of labels when the feature _vmlLabelDetection_ was selected for _Annotate_.
 
     TEntityAnnotation = record
@@ -90,4 +92,63 @@ The _Score_ number is used for the confidence value, which ranges from 0 (no con
 
 The _Topicality_ value is a measure for the relevancy of the label within the entire image. It measures how important or how central a label is to the overall context of a page.
 
-All other values of _TEntityAnnotation_ are empty for label detection and are used for other features. 
+The methode _AddStrings_ can be used to 
+All other values of _TEntityAnnotation_ are empty for label detection and are used for other features.
+
+#### Localized Object Annotation List
+
+The Vision API can detect and extract multiple objects in an image. For this purpose use the feature _vmlObjectLocalization_ and call the method _LocalizedObjectAnnotation_ that returns a list of the following records:
+
+    TLocalizedObjectAnnotation = record
+      Id: string;
+      LanguageCode: string;
+      Name: string;
+      Score: double;
+      BoundingPoly: TBoundingPoly;
+      procedure AddStrings(s: TStrings; Indent: integer);
+    end;
+
+Object localization identifies multiple objects in an image and provides localized object annotations for each object in the image. 
+Each _LocalizedObjectAnnotation_ identifies information about the object, the position of the object, and rectangular bounds for the region of the image that contains the object.
+
+The _Name_ describes the object in english. The _Id_ contains a machine-generated identifier (MID) corresponding to the entity's Google Knowledge Graph entry.
+
+    TVertex = record
+      x: integer;
+      y: integer;
+    end;
+
+    TNormalizedVertex = record
+      x: double;
+      y: double;
+    end;  
+
+    TBoundingPoly = record  
+      Vertices: array of TVertex;
+      NormalizedVertices: array of TNormalizedVertex;
+    end;
+
+The _BoundingPoly_ contains for this call normalized vertices only. Therefore, the coordinates are normalized (0..1) to the width and height of the image.
+
+#### Text Annotation List
+
+#### Full Text Annotation List
+
+#### Landmark Annotation List
+
+#### Logo Annotation List
+
+#### Web Detection
+
+#### Safe Search Annotation
+
+#### Face Annotation List
+
+#### Product Search Annotation
+
+#### Image Annotation Context
+
+#### Image Prop Annotation
+
+#### Crop Hints Annotation
+ 
