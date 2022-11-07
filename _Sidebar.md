@@ -25,8 +25,8 @@
 * [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
-[Firebase Functions](FB4D-Reference-IFirebaseFunctions)
-[Vision ML](FB4D-Reference-IVisionML)
+[Firebase Functions](FB4D-Reference-IFirebaseFunctions)\
+[Vision ML](FB4D-Reference-IVisionML)\
 [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
 * [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
