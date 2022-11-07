@@ -132,6 +132,63 @@ The _BoundingPoly_ contains for this call normalized vertices only. Therefore, t
 
 #### Text Annotation List
 
+    TDetectedLanguage = record
+      LanguageCode: string;
+      Confidence: double;
+    end;
+
+    TDetectedBreakType = (dbtUnknown, dbtSpace, dbtSureSpace, dbtEOLSureSpace, dtbHyphen, dbtLineBreak);
+
+    TTextProperty = record
+      DetectedLanguages: array of TDetectedLanguage;
+      DetectedBreakType: TDetectedBreakType;
+      DetectedBreakIsPrefix: boolean;
+    end;
+
+    TSymbols = record
+      TextProperty: TTextProperty;
+      BoundingBox: TBoundingPoly;
+      Text: string;
+      Confidence: double;
+    end;
+
+    TWord = record
+      TextProperty: TTextProperty;
+      BoundingBox: TBoundingPoly;
+      Symbols: array of TSymbols;
+      Confidence: double;
+    end;
+
+    TParagraph = record
+      TextProperty: TTextProperty;
+      BoundingBox: TBoundingPoly;
+      Words: array of TWord;
+      Confidence: double;
+    end;
+
+    TBlockType = (btUnkown, btText, btTable, btPicture, btRuler, btBarcode);
+    TBlock = record
+      TextProperty: TTextProperty;
+      BoundingBox: TBoundingPoly;
+      Paragraphs: array of TParagraph;
+      BlockType: TBlockType;
+      Confidence: double;
+    end;
+
+    TTextPages = record
+      TextProperty: TTextProperty;
+      Width, Height: integer;
+      Blocks: array of TBlock;
+      Confidence: double;
+    end;
+
+    TTextAnnotation = record
+      Text: string;
+      EncodedText: string;
+      TextPages: array of TTextPages;
+      function GetText(MinConfidence: double): string;
+    end;
+
 #### Full Text Annotation List
 
 #### Landmark Annotation List
