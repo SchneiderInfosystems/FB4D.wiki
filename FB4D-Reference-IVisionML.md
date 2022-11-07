@@ -130,7 +130,7 @@ The _Name_ describes the object in english. The _Id_ contains a machine-generate
 
 The _BoundingPoly_ contains for this call normalized vertices only. Therefore, the coordinates are normalized (0..1) to the width and height of the image.
 
-#### Text Annotation List
+#### Full Text Annotation List
 
     TDetectedLanguage = record
       LanguageCode: string;
@@ -188,8 +188,6 @@ The _BoundingPoly_ contains for this call normalized vertices only. Therefore, t
       TextPages: array of TTextPages;
       function GetText(MinConfidence: double): string;
     end;
-
-#### Full Text Annotation List
 
 #### Landmark Annotation List
 
