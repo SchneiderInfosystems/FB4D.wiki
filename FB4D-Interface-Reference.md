@@ -121,6 +121,12 @@ The _Firebase Cloud Functions_ lets you automatically run backend-code called fr
 
 [Interface _IFirebaseFunctions_](FB4D-Reference-IFirebaseFunctions)
 
+## Interface for VisionML
+
+The _Vision ML_ offers functions based on machine learning for image recognition and interpretation.
+
+[Interface _IVisionML_](FB4D-Reference-IVisionML)
+
 ## Interface for Firebase Storage
 
 The _Firebase Storage_ stores any kind of files in a directory structure. For more information about the Firebase Storage read first the [Google Cloud Storage Documentation](https://cloud.google.com/storage).
