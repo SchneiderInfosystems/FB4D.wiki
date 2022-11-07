@@ -13,6 +13,7 @@
     * [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
     * [Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
     * [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
+    * [Vision ML](FB4D-Reference-IVisionML)
     * [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
 
 ![Logo FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/logoFB4D.png)
