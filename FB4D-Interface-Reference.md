@@ -4,7 +4,7 @@ This document describes all **FB4D** class interfaces locatable in the unit _FB4
 
 ## Interface for Firebase Configuration and Class Factory
 
-The interface _IFirebaseConfiguration_ provides an easy way to access all other interfaces of _FB4D_. It contains a class factory to store the instances of the interface to authentication, both databases, the storage, and the Firebase functions. 
+The interface _IFirebaseConfiguration_ provides an easy way to access all other interfaces of _FB4D_. It contains a class factory to store the instances of the interface to authentication, both databases, the storage, the Firebase functions, and the VisionML. 
 ```
   IFirebaseConfiguration = interface(IInterface)
     function ProjectID: string;
@@ -13,6 +13,8 @@ The interface _IFirebaseConfiguration_ provides an easy way to access all other 
     function Database(const DatabaseID: string = cDefaultDatabaseID): IFirestoreDatabase;
     function Storage: IFirebaseStorage;
     function Functions: IFirebaseFunctions;
+    function VisionML: IVisionML;
+    procedure SetBucket(const Bucket: string);
   end;
 ```
 Because all instances are returned as interfaces, Auto Reference Counting (ARC) is used, where you do not have to release any instances yourself.
