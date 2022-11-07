@@ -162,9 +162,9 @@ These rules match the following _Firebase Realtime Database_ structure:
 ![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
-## First steps with the new _Firestore Database_
+## First steps with the _Firestore Database_
 
-The new _Firestore Database_ allows queries comparable to _SQL_ databases. Also for the Firestore Database, there is a listener, which notifies your application in case of changed documents or collection. A good introduction to this possibility is given in the sample application [Firestore Chat](https://github.com/SchneiderInfosystems/FB4D/wiki/Firestore-Chat-Application). 
+The newer _Firestore Database_ allows queries comparable to _SQL_ databases. Also for the Firestore Database, there is a listener, which notifies your application in case of changed documents or collection. A good introduction to this possibility is given in the sample application [Firestore Chat](https://github.com/SchneiderInfosystems/FB4D/wiki/Firestore-Chat-Application). 
 
 For a quick overview of using the _Firestore_ in the _Intro Sample Application_, check also this [video _Firestore Demo_](https://youtu.be/evuxBToo--Q)
 
@@ -220,7 +220,7 @@ If you call this button with ticked child document the first time you will see a
 Furthermore, this second _RunQuery_ demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
 For testing also the methods _StartAt_ and _EndAt_ you have to uncomment some lines of code and insert real values for the _testInt_ field from your _Firestore Database_.
 
-## First steps with the Storage
+## First steps with the _Firebase Storage_
 
 The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving.
 
@@ -229,3 +229,19 @@ For a quick overview of using the _Storage_ in the _Intro Sample Application_, c
 First, you need to enter the field _Storage Bucket_ that you received from the _Storage_ tab using the _Firebase Console_. It is the link URL without the prefix "gs://". If you have already uploaded a file into the root of the bucket using the _Firebase Console_, you can enter in the field _Object_ the file name only. For a file uploaded into a subfolder enter the file name and its folder path separated by a "/" in the field _Object_. Now you can press _Get Synchronous_ or _Get Asynchronous_ to retrieve the metadata of this object.
 
 ![For a stored file in the Firebase Storage you get information with the method Get](https://github.com/SchneiderInfosystems/FB4D/wiki/StorageGet.png)
+
+## First steps with _Firebase Functions_: Calling a back end function from an application
+
+Before a server-side function can be started, a function that can be called via HTTP must be uploaded to Firebase. For this purpose pleaseread the Firebase documentation [//firebase.google.com/docs/functions](https://firebase.google.com/docs/functions).
+
+On the functions tab you can then call this function client-side and supply the arguments expected in the function. 
+
+## First steps with _Vision ML_: Analyze images to locate objects, recognize text and more
+
+For getting familary with the possibilities of Vision ML, it is recommended to read the introductions to ML Kit:
+[firebase.google.com/docs/ml-kit](https://firebase.google.com/docs/ml-kit)
+Note, however, that FB4D offers only the cloud side image processing capabilities and does not include a Local Machine Learning Engine (Tensor Flow). Therefore, barcode scanning for example is not available.
+
+For the first steps, the function _Annotate from file_ is recommended, which you can find in the VisionML tab in second line. First you have to provide a file in GIF, TIFF or PDF format as Base64. For this purpose use the "Upload File" button. Note that ML Vision does not support other file image formats. 
+
+Then select the desired image processing functions under Feature. Press "Annotate from file" and check the results.
