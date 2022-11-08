@@ -242,15 +242,56 @@ The `function IVisionMLResponse.LandmarkAnnotations(PageNo: integer = 0): TAnnot
 
 #### Logo Annotation List
 
-With the feature _vmlLogoDetection_ detects popular logos of widely used brands. 
+With the feature _vmlLogoDetection_ the VisionML detects popular logos of widely used brands. 
 
 The function `IVisionMLResponse.LogoAnnotations` returns a list of _TEntityAnnotation_
+
+#### Face Annotation List
+
+With the feature _vmlFaceDetection_ The VisionML recognizes all faces of persons in the image. 
+Thereby the faces are measured and simple emotions are checked. It is important to note that this function does not yet enable the identification of persons. It also does not return estimated values about age and gender.
+
+The function `IVisionMLResponse.FaceAnnotation` returns a list of _TFaceAnnotation_.
+
+    TFaceAnnotation = record
+      BoundingPoly: TBoundingPoly;
+      FaceDetectionBP: TBoundingPoly;
+      FaceLandmarks: array of TFaceLandmark;
+      RollAngle: double; // -180..180
+      PanAngle: double; // -180..180
+      TiltAngle: double; // -180..180
+      DetectionConfidence: double; // 0..1
+      LandmarkingConfidence: double; // 0..1
+      JoyLikelihood: TLikelihood; // (lhUnknown, lhVeryUnlikely, lhUnlikely, lhPossible, lhLikely, lhVeryLikely)
+      SorrowLikelihood: TLikelihood;
+      AngerLikelihood: TLikelihood;
+      SurpriseLikelihood: TLikelihood;
+      UnderExposedLikelihood: TLikelihood;
+      BlurredLikelihood: TLikelihood;
+      HeadwearLikelihood: TLikelihood;
+    end;
+
+   TFaceLandmarkType = (flmUnkown, flmLeftEye, flmRightEye,
+      flmLeftOfLeftEyeBrow, flmRightOfLeftEyeBrow,
+      flmLeftOfRightEyeBrow, flmRightOfRightEyeBrow,
+      flmMidpointBetweenEyes, flmNoseTip, flmUpperLip, flmLowerLip,
+      flmMouthLeft, flmMouthRight, flmMouthCenter,
+      flmNoseBottomRight, flmNoseBottomLeft, flmNoseBottomCenter,
+      flmLeftEyeTopBoundary, flmLeftEyeRightCorner,
+      flmLeftEyeBottomBoundary, flmLeftEyeLeftCorner,
+      flmRightEyeTopBoundary, flmRightEyeRightCorner,
+      flmRightEyeBottomBoundary, flmRightEyeLeftCorner,
+      flmLeftEyebrowUpperMidpoint, flmRightEyebrowUpperMidpoint,
+      flmLeftEarTragion, flmRightEarTragion,
+      flmLeftEyePupil, flmRightEyePupil,
+      flmForeheadGlabella, flmChinGnathion,
+      flmChinLeftGonion, flmChinRightGonion,
+      flmLeftCheekCenter, flmRightCheekCenter);
 
 #### Web Detection
 
 #### Safe Search Annotation
 
-#### Face Annotation List
 
 #### Product Search Annotation
 
