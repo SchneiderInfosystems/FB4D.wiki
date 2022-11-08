@@ -136,10 +136,12 @@ The Vision API can detect and extract text from images. There are two annotation
 * The feature _vmlTextDetection_ detects and extracts text from any image. For example, a photograph might contain a street sign or traffic sign. The JSON includes the entire extracted string, as well as individual words, and their bounding boxes.
 * The feature _vmlDocTextDetection_ also extracts text from an image, but the response is optimized for dense text and documents. 
 
+Text analysis divides the text in four levels: Blocks, Paragraph, Word and Symbol (single character or glyph).
+
 For both features, only the method `function FullTextAnnotations(PageNo: integer = 0): TTextAnnotation;` delivers result. 
 During the development of the FB4D wrapper, the cloud never returned any results in `function TextAnnotations(PageNo: integer = 0): TAnnotationList`.
 With the feature _vmlDocTextDetection_ 
-With the function _vmlDocTextDetection_ in comparison to _vmlTextDetection_ more information is returned within the structure _TTextAnnotation_. So the confidence values are returned up to the level of the symbol.
+With the function _vmlDocTextDetection_ in comparison to _vmlTextDetection_ more information is returned within the structure _TTextAnnotation_. So the confidence values are returned down to the level of the symbol.
 
     TTextAnnotation = record
       Text: string;
@@ -172,9 +174,16 @@ The record _TTextPages_ essentially contains an array for text blocks _TBlock_. 
 
     TDetectedBreakType = (dbtUnknown, dbtSpace, dbtSureSpace, dbtEOLSureSpace, dtbHyphen, dbtLineBreak);
 
-The _DetectedBreakType_ informs about the type of block separation.
+The _DetectedBreakType_ informs about the type of block separation:
 
-The _BlockType informs about the detected block kind.
+* EolSureSpace: Line-wrapping break.
+* Hyphen: End-line hyphen that is not present in text; does not co-occur with SPACE, LEADER_SPACE, or LINE_BREAK.
+* LineBreak: Line break that ends a paragraph.
+* Space: Regular space.
+* SureSpace: Sure space (very wide).
+* Unknown: Unknown break label type.
+
+The _BlockType_ informs about the detected block kind.
 
     TBlockType = (btUnkown, btText, btTable, btPicture, btRuler, btBarcode);
 
@@ -185,6 +194,8 @@ The _BlockType informs about the detected block kind.
 * Text: Regular text block.
 * Unknown: Unknown block type.
 
+The record _TBlock_ essentially contains an array for text blocks _TParagraph_.
+
     TBlock = record
       TextProperty: TTextProperty;
       BoundingBox: TBoundingPoly;
@@ -193,12 +204,16 @@ The _BlockType informs about the detected block kind.
       Confidence: double;
     end;
 
+The record _TParagraph_ essentially contains an array for text blocks _TWord_.
+
     TParagraph = record
       TextProperty: TTextProperty;
       BoundingBox: TBoundingPoly;
       Words: array of TWord;
       Confidence: double;
     end;
+
+The record _TWord_ essentially contains an array for text blocks _TSymbols_.
 
     TWord = record
       TextProperty: TTextProperty;
@@ -207,6 +222,8 @@ The _BlockType informs about the detected block kind.
       Confidence: double;
     end;
 
+The record _TSymbols_ corresponds to the bottom level of text analysis. The character/glyph is stored in the _Text_ as string.
+
     TSymbols = record
       TextProperty: TTextProperty;
       BoundingBox: TBoundingPoly;
@@ -214,15 +231,15 @@ The _BlockType informs about the detected block kind.
       Confidence: double;
     end;
 
-
-
-
-
-
-
-
-
 #### Landmark Annotation List
+
+With the feature _vmlLandmarkDetection_ the VisionML detects popular natural and human-made structures within an image.
+
+The `function LandmarkAnnotations(PageNo: integer = 0): TAnnotationList` returns a list of landmarks wheres in the resulting record _TEntityAnnotation_ the variable _Locations_ contains an array of _TLocationInfo_:
+
+    TLocationInfo = record
+      Latitude, Longitude: Extended;
+    end;
 
 #### Logo Annotation List
 
