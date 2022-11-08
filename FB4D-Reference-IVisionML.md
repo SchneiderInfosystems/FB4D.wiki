@@ -69,7 +69,7 @@ For PDF documents which, unlike an image, may contain more than one page, the _G
 
 #### Label Annotation List
 
-The method _LabelAnnotations_ returns a list of labels when the feature _vmlLabelDetection_ was selected for _Annotate_.
+The method _IVisionMLResponse.LabelAnnotations_ returns a list of labels when the feature _vmlLabelDetection_ was selected for _Annotate_.
 
     TEntityAnnotation = record
       Id: string;
@@ -97,7 +97,7 @@ All other values of _TEntityAnnotation_ are empty for label detection and are us
 
 #### Localized Object Annotation List
 
-The Vision API can detect and extract multiple objects in an image. For this purpose use the feature _vmlObjectLocalization_ and call the method _LocalizedObjectAnnotation_ that returns a list of the following records:
+The Vision API can detect and extract multiple objects in an image. For this purpose use the feature _vmlObjectLocalization_ and call the method _IVisionMLResponse.LocalizedObjectAnnotation_ to receive a list of the following records:
 
     TLocalizedObjectAnnotation = record
       Id: string;
@@ -138,9 +138,8 @@ The Vision API can detect and extract text from images. There are two annotation
 
 Text analysis divides the text in four levels: Blocks, Paragraph, Word and Symbol (single character or glyph).
 
-For both features, only the method `function FullTextAnnotations(PageNo: integer = 0): TTextAnnotation;` delivers result. 
-During the development of the FB4D wrapper, the cloud never returned any results in `function TextAnnotations(PageNo: integer = 0): TAnnotationList`.
-With the feature _vmlDocTextDetection_ 
+For both features, only the method `function IVisionMLResponse.FullTextAnnotations(PageNo: integer = 0): TTextAnnotation;` delivers result. 
+During the development of the FB4D wrapper, the cloud never returned any results in `function IVisionMLResponse.TextAnnotations(PageNo: integer = 0): TAnnotationList`.
 With the function _vmlDocTextDetection_ in comparison to _vmlTextDetection_ more information is returned within the structure _TTextAnnotation_. So the confidence values are returned down to the level of the symbol.
 
     TTextAnnotation = record
@@ -235,13 +234,17 @@ The record _TSymbols_ corresponds to the bottom level of text analysis. The char
 
 With the feature _vmlLandmarkDetection_ the VisionML detects popular natural and human-made structures within an image.
 
-The `function LandmarkAnnotations(PageNo: integer = 0): TAnnotationList` returns a list of landmarks wheres in the resulting record _TEntityAnnotation_ the variable _Locations_ contains an array of _TLocationInfo_:
+The `function IVisionMLResponse.LandmarkAnnotations(PageNo: integer = 0): TAnnotationList` returns a list of landmarks wheres in the resulting record _TEntityAnnotation_ the variable _Locations_ contains an array of _TLocationInfo_:
 
     TLocationInfo = record
       Latitude, Longitude: Extended;
     end;
 
 #### Logo Annotation List
+
+With the feature _vmlLogoDetection_ detects popular logos of widely used brands. 
+
+The function `IVisionMLResponse.LogoAnnotations` returns a list of _TEntityAnnotation_
 
 #### Web Detection
 
