@@ -132,12 +132,32 @@ The _BoundingPoly_ contains for this call normalized vertices only. Therefore, t
 
 #### Full Text Annotation List
 
-    TDetectedLanguage = record
-      LanguageCode: string;
+The Vision API can detect and extract text from images. There are two annotation features that support optical character recognition (OCR):
+* The feature _vmlTextDetection_ detects and extracts text from any image. For example, a photograph might contain a street sign or traffic sign. The JSON includes the entire extracted string, as well as individual words, and their bounding boxes.
+* The feature _vmlDocTextDetection_ also extracts text from an image, but the response is optimized for dense text and documents. 
+
+For both features, only the method `function FullTextAnnotations(PageNo: integer = 0): TTextAnnotation;` delivers result. 
+During the development of the FB4D wrapper, the cloud never returned any results in `function TextAnnotations(PageNo: integer = 0): TAnnotationList`.
+With the feature _vmlDocTextDetection_ 
+With the function _vmlDocTextDetection_ in comparison to _vmlTextDetection_ more information is returned within the structure _TTextAnnotation_. So the confidence values are returned up to the level of the symbol.
+
+    TTextAnnotation = record
+      Text: string;
+      EncodedText: string;
+      TextPages: array of TTextPages;
+      function GetText(MinConfidence: double): string;
+    end;
+
+The record _TTextAnnotation_ essentially contains an array for the pages _TTextPages_. Beside this the whole detected text is returned by ML Vision, where FB4D provides it in the original version _Text_ and in the encoded version _EncodedText_. Additionally, TTextAnnotation.GetText(MinConfidence: double) allows to recursively search for all texts that contain a confidence value greater than or equal to the passed minimum value.
+
+    TTextPages = record
+      TextProperty: TTextProperty;
+      Width, Height: integer;
+      Blocks: array of TBlock;
       Confidence: double;
     end;
 
-    TDetectedBreakType = (dbtUnknown, dbtSpace, dbtSureSpace, dbtEOLSureSpace, dtbHyphen, dbtLineBreak);
+The record _TTextPages_ essentially contains an array for text blocks _TBlock_. Beside of this it returns width and height for PDF only. _TextProperty_ contains information about the detected language and their confidence walue. The helper function `TFirebaseHelpers.GetLanguageInEnglishFromCode` converts the LanguageCode into the english name of the language. See this docuement which language is supported: (cloud.google.com/vision/docs/languages)[https://cloud.google.com/vision/docs/languages].
 
     TTextProperty = record
       DetectedLanguages: array of TDetectedLanguage;
@@ -145,17 +165,31 @@ The _BoundingPoly_ contains for this call normalized vertices only. Therefore, t
       DetectedBreakIsPrefix: boolean;
     end;
 
-    TSymbols = record
-      TextProperty: TTextProperty;
-      BoundingBox: TBoundingPoly;
-      Text: string;
+    TDetectedLanguage = record
+      LanguageCode: string;
       Confidence: double;
     end;
 
-    TWord = record
+    TDetectedBreakType = (dbtUnknown, dbtSpace, dbtSureSpace, dbtEOLSureSpace, dtbHyphen, dbtLineBreak);
+
+The _DetectedBreakType_ informs about the type of block separation.
+
+The _BlockType informs about the detected block kind.
+
+    TBlockType = (btUnkown, btText, btTable, btPicture, btRuler, btBarcode);
+
+* Barcode: Barcode block.
+* Picture: Image block.
+* Ruler: Horizontal/vertical line box.
+* Table: Table block.
+* Text: Regular text block.
+* Unknown: Unknown block type.
+
+    TBlock = record
       TextProperty: TTextProperty;
       BoundingBox: TBoundingPoly;
-      Symbols: array of TSymbols;
+      Paragraphs: array of TParagraph;
+      BlockType: TBlockType;
       Confidence: double;
     end;
 
@@ -166,28 +200,27 @@ The _BoundingPoly_ contains for this call normalized vertices only. Therefore, t
       Confidence: double;
     end;
 
-    TBlockType = (btUnkown, btText, btTable, btPicture, btRuler, btBarcode);
-    TBlock = record
+    TWord = record
       TextProperty: TTextProperty;
       BoundingBox: TBoundingPoly;
-      Paragraphs: array of TParagraph;
-      BlockType: TBlockType;
+      Symbols: array of TSymbols;
       Confidence: double;
     end;
 
-    TTextPages = record
+    TSymbols = record
       TextProperty: TTextProperty;
-      Width, Height: integer;
-      Blocks: array of TBlock;
+      BoundingBox: TBoundingPoly;
+      Text: string;
       Confidence: double;
     end;
 
-    TTextAnnotation = record
-      Text: string;
-      EncodedText: string;
-      TextPages: array of TTextPages;
-      function GetText(MinConfidence: double): string;
-    end;
+
+
+
+
+
+
+
 
 #### Landmark Annotation List
 
