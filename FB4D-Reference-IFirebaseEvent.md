@@ -6,7 +6,7 @@ For stopping a running event handler the method `procedure IFirebaseEvent.StopLi
 
 Hints:
 * Since [RSP-20827](https://quality.embarcadero.com/browse/RSP-20827) is solved, there is no longer a workaround required to stop the listener by writing a stop node. 
-* When running the application in the Delphi IDE, you will see this silent exception of the class ENetHTTPResponseException with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect because it is a silent exception which the user will never see.
+* When running the application in the Delphi IDE, you will see this silent exception of the class ENetHTTPResponseException with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect, because it is a silent exception that the user will never see.
 
 The function `IFirebaseEvent.GetLastReceivedMsg: TDateTime` returns the timestamp of the last message received from the _Firebase RT DB Service_.
 
