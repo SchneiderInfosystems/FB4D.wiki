@@ -158,6 +158,8 @@ If you are no longer interested in change notification for the subscriptions or 
 
     procedure StopListener(RemoveAllSubscription: boolean = true);
 
+When running the application in the Delphi IDE, you will see this silent exception of the class _ENetHTTPResponseException_ with message 'Error reading data: (12017) The operation has been canceled'. This is no defect because it is a silent exception which the user will never see.
+
 In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived? The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
 
     function GetTimeStampOfLastAccess: TDateTime;
