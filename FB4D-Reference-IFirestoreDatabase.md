@@ -164,7 +164,7 @@ In case of a connection interruption to the _Firestore Server_, you would like t
 
 ### Note about the exception while stopping the listener
  
-When running the application in the Delphi IDE, you will see this silent exception of the class _ENetHTTPResponseException_ with message 'Error reading data: (12017) The operation has been canceled'. This is no defect because it is a silent exception which the user will never see.
+When running the application in the Delphi IDE, you will see this silent exception of the class _ENetHTTPResponseException_ with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect, because it is a silent exception that the user will never see.
 
 ### Transactions
 
