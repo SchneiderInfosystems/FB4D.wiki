@@ -52,13 +52,13 @@ The next function returns the bucket name of the file:
 
     function Bucket: string;
 
-The next function returns the creation date and time in UTC time:
+The next function returns the creation date and time in UTC or local time:
 
-    function createTime: TDateTime;
+    function createTime(TimeZone: TTimeZone = tzLocalTime): TDateTime;
 
-The next function returns the date and time of the last update in UTC time:
+The next function returns the date and time of the last update in UTC or local time:
 
-    function updateTime: TDatetime;
+    function updateTime(TimeZone: TTimeZone = tzLocalTime): TDatetime;
 
 By default, the _Storage_ provides a download URL for each object. To download the file later the `DownloadUrl` contains this Url.
 
