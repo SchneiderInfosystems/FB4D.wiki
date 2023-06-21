@@ -85,7 +85,7 @@ procedure SignOut;
 
 The interface _IFirebaseAuthentication_ provides with the `function Authenticated: boolean` an easy check if the user is signed-in.
 
-For retrieving the token as a string call the function _Token_. In order to extract the token's headers and claims, FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be got by the `function TokenExpiryDT: TDateTime`. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose, an additional _RefreshToken_ will be sent to the authentication service.
+For retrieving the token as a string call the function _Token_. In order to extract the token's headers and claims, FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be got by the `function TokenExpiryDT: TDateTime` and is always calculated in local time. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose, an additional _RefreshToken_ will be sent to the authentication service.
 
 The following function allows starting of the verification of the user's email address. In order that the user can request this verification mail, he must be signed-in.
 ```
@@ -96,4 +96,4 @@ The function `GetTokenRefreshCount: cardinal` returns the number of refreshed to
 
 The method `InstallTokenRefreshNotification` allows registering a callback method `TOnTokenRefresh`, which informs the main application in each case when the token is updated. In this callback method, you can, for example, store the last token in a safe place to offer automatic login at the next application start (for details see the FirestoreSimpleChat application).
 
-The function `GetLastUTCServerTime:TDateTime` returns the last server time in UTC from the last access to the Firebase server.
+The function `GetLastServerTime(TimeZone: TTimeZone = tzLocalTime):TDateTime` returns the last server access time in selectable time zone from the Firebase server.
