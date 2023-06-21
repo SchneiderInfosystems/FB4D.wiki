@@ -166,15 +166,47 @@ In case of a connection interruption to the _Firestore Server_, you would like t
  
 When running the application in the Delphi IDE, you will see this silent exception of the class _ENetHTTPResponseException_ with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect, because it is a silent exception that the user will never see.
 
-### Transactions
+### Read Transactions
 
 To read documents from different collections from the same timestamp, you can use a Read-Transaction. For this purpose use the following methods:
 
 ```
-TFirestoreDatabase.BeginReadOnlyTransaction -> Transaction: TTransaction;
+IFirestoreDatabase.BeginReadTransaction: TFirestoreReadTransaction;
 
 Query := TQueryParams.CreateQueryParams.AddTransaction(Transaction);
 fDatabase.Get(['MyCollection', 'MyDocId'], Query, OnFirestoreGet, OnFirestoreError)
 ```
 
-Unfortunately, starting a write transaction in the Firestore is currently only possible via a cloud function. 
+### Write Transactions
+
+To start a write transaction, the `BeginWriteTransaction` method is called, which returns an interface to create, modify or extend documents. 
+
+```
+function BeginWriteTransaction: IFirestoreWriteTransaction;
+
+type
+  IFirestoreWriteTransaction = interface
+    procedure UpdateDoc(Document: IFirestoreDocument);
+    procedure PatchDoc(Document: IFirestoreDocument;
+      UpdateMask: TStringDynArray);
+  end;
+```
+
+The `UpdateDoc` method prepares to create a new document or overwrite an existing one. 
+
+The `PatchDoc` method prepares the modification of an existing document by adding or changing existing fields. 
+
+However, the documents in the database are not changed until a commit write transaction is executed, which executes all cumulated changes from the `IFirestoreWriteTransaction`. 
+
+```
+  function CommitWriteTransactionSynchronous(
+    Transaction: IFirestoreWriteTransaction): IFirestoreCommitTransaction;
+
+  IFirestoreCommitTransaction = interface
+    function CommitTime(TimeZone: TTimeZone = tzUTC): TDateTime;
+    function NoUpdates: cardinal;
+    function UpdateTime(Index: cardinal; TimeZone: TTimeZone = tzUTC): TDateTime;
+  end;
+```
+If all changes could be written into the database with Commit, the method `CommitWriteTransaction` returns all timestamps of the updates and the whole Commit action.  
+ 
