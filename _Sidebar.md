@@ -4,7 +4,8 @@
 [Project Settings](Project-settings-for-FB4D)\
 [GUI Pattern Self-Registration](Self-Registration-Workflow)\
 [RT-DB Sample Applications](RT-DB-Sample-Applications)\
-[Firestore Chat Sample Applications](Firestore-Chat-Application)
+[Firestore Chat Sample Applications](Firestore-Chat-Application)\
+[PhotoBox demonstrates Firestore, Storage, VisionML](Firestore-Photobox-Application)
 
 [**Interface Reference**](FB4D-Interface-Reference)\
 [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)\
