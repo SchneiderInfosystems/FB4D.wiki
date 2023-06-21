@@ -59,12 +59,12 @@ function IsLastLoginAtAvailable: boolean;
 ```
 Timestamp of the last login:
 ```
-function LastLoginAt: TDateTime;
+function LastLoginAt(TimeZone: TTimeZone = tzLocalTime): TDateTime;
 ```
 When was the user registered in _Firebase_?
 ```
 function IsCreatedAtAvailable: boolean;
-function CreatedAt: TDateTime;
+function CreatedAt(TimeZone: TTimeZone = tzLocalTime): TDateTime;
 ```    
 #### Get Token Details and Claim Fields
 
