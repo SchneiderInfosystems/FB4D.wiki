@@ -8,6 +8,14 @@ In *FB4D*, the interface _IFirestoreDocument_ enables read access to documents r
 
 The constructor `TFirestoreDocument.Create` in the unit `FB4D.Document` allows to create an empty document that can be written later into the database by using the method `IFirestoreDatabase.InsertOrUpdateDocument` or `IFirestoreDatabase.PatchDocument`.
 
+```
+constructor TFirestoreDocument.Create(DocumentPath: TRequestResourceParam;
+  const ProjectID: string; const Database: string = cDefaultDatabaseID);
+```
+
+**Note:** Since version 1.5 the full path of the document is required as well as the `ProjectID` and optionally the database ID.
+In the older versions only the document ID was required.
+
 To add content to the document, the `AddOrUpdateField` method allows you to insert a new field or, if the field already exists, to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects field data with the field name, the declared data type and the value in a _Firestore_ specific JSON format.
 For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how easy it is to generate a string value that is added to the field named `strField`: 
 
@@ -97,8 +105,8 @@ FirestoreDocument = interface(IInterface)
   function DocumentName(FullPath: boolean): string;
   function DocumentFullPath: TRequestResourceParam;
   function DocumentPathWithinDatabase: TRequestResourceParam;
-  function CreateTime: TDateTime;
-  function UpdateTime: TDatetime;
+  function CreateTime(TimeZone: TTimeZone = tzUTC): TDateTime;
+  function UpdateTime(TimeZone: TTimeZone = tzUTC): TDatetime;
   function CountFields: integer;
   function Fields(Ind: integer): TJSONObject;
   function FieldName(Ind: integer): string;
@@ -106,6 +114,7 @@ FirestoreDocument = interface(IInterface)
   function FieldValue(Ind: integer): TJSONObject;
   function FieldType(Ind: integer): TFirestoreFieldType;
   function FieldTypeByName(const FieldName: string): TFirestoreFieldType;
+  function AllFields: TStringDynArray;
 ```
 
 The function `DocumentName` returns the entire path of the document in the _Firestore_ if the boolean parameter is true. If false, the function returns only the document ID in the surrounding collection.
@@ -114,11 +123,13 @@ The function `DocumentFullPath` returns the entire path of the document includin
 
 The function `DocumentPathWithinDatabase` returns do the same but without the project and database identifier.
 
-The function `CreateTime` returns the time when a document was first written into the database. As long the document is still under construction in FB4D there is no creation time available.
+The function `CreateTime` returns the time when a document was first written into the database. As long the document is still under construction in FB4D there is no creation time available. With the optional parameter `TimeZone` you can convert the time as local time when using `tzLocalTime`.
 
-The function `UpdateTime` returns the timestamp of the last write access for this document.
+The function `UpdateTime` returns the timestamp of the last write access for this document. With the optional parameter `TimeZone` you can convert the time as local time when using `tzLocalTime`.
 
 With the function `CountFields` and the function `Fields(Ind)` you can read out the root fields of the document. The function `FieldType(Ind)` informs about the field type `(fftNull..fftMap)` of the field.
+
+The function `AllFields` returns the list of fields in the document as array of string.
 
 ### Read Data of Simple Field Types from Documents
 
