@@ -23,7 +23,7 @@ Synchronous function-methods returns the result from the _Firebase_ either as a 
 The _FB4D_ library supports both generations of Non-SQL Firebase database. 
 
 There are several aspects to consider when making a choice. 
-For simpler structured data that changes frequently (e.g. sensor data) the _RealTime Database_ is more suitable. For more complex data structures with many read accesses and few data changes the _Firestore_ is recommended. 
+For simpler structured data that changes frequently (e.g. sensor data) the _RealTime Database_ is more suitable. For more complex data structures with many read accesses and few data changes the _Firestore_ is recommended. Read and write transactions are only supported in the _Firestore_.
 
 For more information about the differences see also the _Google Firebase Documentation_:
 [Firebase documentation about RT DB vs. Firestore](https://firebase.google.com/docs/database/rtdb-vs-firestore)
