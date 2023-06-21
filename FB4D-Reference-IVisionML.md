@@ -262,7 +262,7 @@ The function `IVisionMLResponse.FaceAnnotation` returns a list of _TFaceAnnotati
       TiltAngle: double; // -180..180
       DetectionConfidence: double; // 0..1
       LandmarkingConfidence: double; // 0..1
-      JoyLikelihood: TLikelihood; // (lhUnknown, lhVeryUnlikely, lhUnlikely, lhPossible, lhLikely, lhVeryLikely)
+      JoyLikelihood: TLikelihood; 
       SorrowLikelihood: TLikelihood;
       AngerLikelihood: TLikelihood;
       SurpriseLikelihood: TLikelihood;
@@ -271,7 +271,14 @@ The function `IVisionMLResponse.FaceAnnotation` returns a list of _TFaceAnnotati
       HeadwearLikelihood: TLikelihood;
     end;
 
-   TFaceLandmarkType = (flmUnkown, flmLeftEye, flmRightEye,
+    TLikelihood = (lhUnknown, lhVeryUnlikely, lhUnlikely, lhPossible, lhLikely, lhVeryLikely);
+
+    TFaceLandmark = record
+      FaceLandmarkType: TFaceLandmarkType;
+      Position: TFacePosition;
+    end;
+
+    TFaceLandmarkType = (flmUnkown, flmLeftEye, flmRightEye,
       flmLeftOfLeftEyeBrow, flmRightOfLeftEyeBrow,
       flmLeftOfRightEyeBrow, flmRightOfRightEyeBrow,
       flmMidpointBetweenEyes, flmNoseTip, flmUpperLip, flmLowerLip,
@@ -290,14 +297,105 @@ The function `IVisionMLResponse.FaceAnnotation` returns a list of _TFaceAnnotati
 
 #### Web Detection
 
-#### Safe Search Annotation
+    TWebDetection = record
+      WebEntities: array of TWebEntity;
+      FullMatchingImages: array of TWebImage;
+      PartialMatchingImages: array of TWebImage;
+      PagesWithMatchingImages: array of TWebPage;
+      VisuallySimilarImages: array of TWebImage;
+      BestGuessLabels: array of TWebLabel;
+    end;
 
+    TWebPage = record
+      URL: string;
+      Score: Double;
+      PageTitle: string;
+      FullMatchingImages: array of TWebImage;
+      PartialMatchingImages: array of TWebImage;
+    end;
+
+    TWebLabel = record
+      LabelText: string;
+      LanguageCode: string;
+    end;
+
+    TWebImage = record
+      URL: string;
+      Score: Double;
+    end;
+
+#### Safe Search Annotation  
+
+    TSafeSearchAnnotation = record
+      AdultContent: TLikelihood;
+      Spoof: TLikelihood;
+      MedicalImage: TLikelihood;
+      ViolentContent: TLikelihood;
+      RacyContent: TLikelihood;
+    end;
 
 #### Product Search Annotation
 
+    TProductSearchAnnotation = record
+      IndexTime: TDateTime;
+      ProductResults: array of TProductResult;
+      GroupedProductResults: array of TGroupedProductResult;
+    end;
+
+    TProductResult = record
+      Product: TProduct;
+      Score: double;
+      Image: string;
+    end;
+
+    TKeyValue = record
+      Key: string;
+      Value: string;
+    end;
+
+    TProduct = record
+      Name: string;
+      DisplayName: string;
+      Description: string;
+      ProductCategory: string;
+      ProductLabels: array of TKeyValue;
+    end;
+
+    TGroupedProductResult = record
+      BoundingPoly: TBoundingPoly;
+      ProductResults: array of TProductResult;
+      ObjectAnnotations: array of TObjectAnnotation;
+    end;
+
+    TObjectAnnotation = record
+      Id: string;
+      LanguageCode: string;
+      Name: string;
+      Score: double;
+    end;
+
 #### Image Annotation Context
+
+    TImageAnnotationContext = record
+      URI: string;
+      PageNumber: integer;
+    end;
 
 #### Image Prop Annotation
 
+    TImagePropertiesAnnotation = record
+      DominantColors: array of TColorInfo;
+    end;
+
 #### Crop Hints Annotation
+
+    TCropHintsAnnotation = record
+      CropHints: array of TCropHints; 
+    end;
+
+    TCropHint = record
+      BoundingPoly: TBoundingPoly;
+      Confidence: double;
+      ImportanceFraction: double;
+    end;
  
