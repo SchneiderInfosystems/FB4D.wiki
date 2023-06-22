@@ -242,6 +242,8 @@ For getting familary with the possibilities of Vision ML, it is recommended to r
 [firebase.google.com/docs/ml-kit](https://firebase.google.com/docs/ml-kit). 
 Note, however, that FB4D offers only the cloud side image processing capabilities and does not include a local machine learning engine (Tensor Flow). Therefore, barcode scanning for example is not available.
 
+This video [Vision ML Intro Demo](https://youtu.be/M6c8vBn6Fs0) demonstrates the VisionML functionality integrated in the Intro Sample application.
+
 For the first steps, the function _Annotate from file_ is recommended, which you can find in the VisionML tab in second line. First you have to provide a file in GIF, TIFF or PDF format as Base64. For this purpose use the "Upload File" button. Note that ML Vision does not support other file image formats. 
 
 Then select the desired image processing functions under Feature. Press "Annotate from file" and check the results.
