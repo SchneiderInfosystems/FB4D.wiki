@@ -19,6 +19,8 @@ The multi-device application contains a tab control with 3 tabs. The first tab _
 
 In order to better understand the building and structure of this sample application, the implementation was divided into 4 Scrum stories.
 
+If you just need a quick start, create a Firebase project with the final rules from step 4. These firebase project will run together with the code in the main directory _Samples\PhotoBox_.
+
 ## Step 1: Writing/reading documents to the Firestore
 1. Edit and save the Firebase project settings.
 2. Capture a photo from the camera and the picture library by using the Firmonkey framework FMX.
@@ -55,8 +57,11 @@ To use the _Firebase Storage_ for storing photos, the following access rules mus
     }
 
 ## Step 3: Analyze the photo with Vision ML
-1. Upload the picture to the Vision ML service and start annotate image
-2. Interpret the results of this service and add new fields to the document in the Firestore database.
+1. Enable the usage of VisionML within the Firebase Console. Unfortunately you need a credit card to upgrade to the blaze plan (Pay as you go).
+2. Upload the picture to the Vision ML service and start annotate image. 
+  * Hint: The current VisonML supports only raw pictures in the following formats: GIF, TIFF or PDF!
+  * Problem: The Firemonkey FMX.Graphics does not yet support conversion into GIF on Android platform! (On Windows this service is available).
+3. Interpret the results of this service and add new fields to the document in the Firestore database.
 
 ## Step 4: Integrate login and self registration workflow 
 1. Use the implemented frame of FB4D for this job!
