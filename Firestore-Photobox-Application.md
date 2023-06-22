@@ -60,7 +60,8 @@ To use the _Firebase Storage_ for storing photos, the following access rules mus
 1. Enable the usage of VisionML within the Firebase Console. Unfortunately you need a credit card to upgrade to the blaze plan (Pay as you go).
 2. Upload the picture to the Vision ML service and start annotate image. 
   * Hint: The current VisonML supports only raw pictures in the following formats: GIF, TIFF or PDF!
-  * Problem: The Firemonkey FMX.Graphics does not yet support conversion into GIF on Android platform! (On Windows this service is available).
+  * Problem: The Firemonkey FMX.Graphics does not yet support conversion into GIF on Android platform! (On Windows this service is available).\
+For more information view and vote for [RSP-17682](https://quality.embarcadero.com/browse/RSP-17682)!
 3. Interpret the results of this service and add new fields to the document in the Firestore database.
 
 ## Step 4: Integrate login and self registration workflow 
