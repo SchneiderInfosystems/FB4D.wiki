@@ -10,7 +10,7 @@ This was the initial requirements for the *Photobox* Application, which was show
 * While uploading new photos the system shall catch image captions retrieve from the Vision ML service.
 * Firestore and storage are protected by access rules so that each user sees only his own uploaded photos.
 
-![PhotoBox Application]((https://github.com/SchneiderInfosystems/FB4D/wiki/PhotoBox.jpg)
+![PhotoBox Application](https://github.com/SchneiderInfosystems/FB4D/wiki/PhotoBox.jpg)
 
 For preparation you need a new Firebase project, where you have to define the following access rules for the _Firestore_:
 
