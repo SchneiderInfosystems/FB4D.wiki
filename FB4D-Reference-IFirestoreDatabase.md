@@ -168,7 +168,7 @@ When running the application in the Delphi IDE, you will see this silent excepti
 
 ### Read Transactions
 
-To read multiple documents from the same or even different collections at the same time, you can use a Read transaction. For example, use the following methods to read both _MyCollection/MyDocId1_ and _MyCollection2/MyDocId2_ documents from the same state:
+To read multiple documents from the same or even different collections at the same time, you can use a Read transaction. For example, use the following methods to read both documents _MyCollection/MyDocId1_ and _MyCollection2/MyDocId2_ from the same timestamp:
 
 ```
 var Transaction: TFirestoreReadTransaction;
