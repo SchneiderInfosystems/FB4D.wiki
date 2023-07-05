@@ -171,10 +171,13 @@ When running the application in the Delphi IDE, you will see this silent excepti
 To read documents from different collections from the same timestamp, you can use a Read-Transaction. For this purpose use the following methods:
 
 ```
-IFirestoreDatabase.BeginReadTransaction: TFirestoreReadTransaction;
+var Transaction: TFirestoreReadTransaction;
+
+Transaction := IFirestoreDatabase.BeginReadTransaction;
 
 Query := TQueryParams.CreateQueryParams.AddTransaction(Transaction);
 fDatabase.Get(['MyCollection', 'MyDocId'], Query, OnFirestoreGet, OnFirestoreError)
+fDatabase.Get(['MyCollection2', 'MyDocId2'], Query, OnFirestoreGet, OnFirestoreError)
 ```
 
 ### Write Transactions
