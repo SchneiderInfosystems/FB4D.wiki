@@ -66,3 +66,4 @@ For example, the sample application FSSimpleChat has to wait for the storage cac
 For a quick introduction to this complex topic, a VCL demo application is available, which makes it possible to try out the workflow options. 
 
 ![Auth_SelfReg Demo Application](https://github.com/SchneiderInfosystems/FB4D/wiki/Auth_SelfReg.png)
+:mag_right: [Show larger figure](https://github.com/SchneiderInfosystems/FB4D/wiki/Auth_SelfReg.png)
