@@ -189,15 +189,21 @@ function BeginWriteTransaction: IFirestoreWriteTransaction;
 
 type
   IFirestoreWriteTransaction = interface
+    function NumberOfTransactions: cardinal;
     procedure UpdateDoc(Document: IFirestoreDocument);
     procedure PatchDoc(Document: IFirestoreDocument;
       UpdateMask: TStringDynArray);
+    procedure DeleteDoc(const DocumentFullPath: string);
   end;
 ```
+
+The `NumberOfTransactions` method returns the number of UpdateDoc, PatchDoc or DeleteDoc calls. 
 
 The `UpdateDoc` method prepares to create a new document or overwrite an existing one. 
 
 The `PatchDoc` method prepares the modification of an existing document by adding or changing existing fields. 
+
+The `DeleteDoc` method prepares to delete an existing document. 
 
 However, the documents in the database are not changed until a commit write transaction is executed, which executes all cumulated changes from the `IFirestoreWriteTransaction`. 
 
