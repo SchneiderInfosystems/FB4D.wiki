@@ -27,7 +27,7 @@ Or in cases where the Authentification object shall be initialized not before fi
       RequireVerificatedEMail: boolean = false;
       RegisterDisplayName: boolean = false);
 
-The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time.
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique.
 
 Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
@@ -61,5 +61,8 @@ For example, the sample application FSSimpleChat has to wait for the storage cac
     procedure InformDelayedStart(const Msg: string);
     procedure StopDelayedStart;
 
-### Note
-The functions for setting the display name and the profile picture and for delayed start information are currently not implemented in the VCL version. Solutions to do this are welcome.
+### Demo Application Auth_SelfReg_VCL
+
+For a quick introduction to this complex topic, a VCL demo application is available, which makes it possible to try out the workflow options. 
+
+![Auth_SelfReg Demo Application](https://github.com/SchneiderInfosystems/FB4D/wiki/Auth_SelfReg.png)
