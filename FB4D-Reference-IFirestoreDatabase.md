@@ -55,11 +55,10 @@ function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
 
 ### Insert or Update all Fields of a Document
 
-The method _InsertOrUpdateDocument_ allows storing a complete document with a set of fields. In case the document for the given _DocumentPath_ exists already this method overwrites the entire document.
+The method _InsertOrUpdateDocument_ allows storing a complete document with a set of fields. In case the document for the given _Document.DocumentPath_ exists already this method overwrites the entire document.
 
 ```
-function InsertOrUpdateDocumentSynchronous(
-  DocumentPath: TRequestResourceParam; Document: IFirestoreDocument;
+function InsertOrUpdateDocumentSynchronous(Document: IFirestoreDocument;
   QueryParams: TQueryParams = nil): IFirestoreDocument;
 ```
 
@@ -68,9 +67,8 @@ function InsertOrUpdateDocumentSynchronous(
 The method _PatchDocument_ allows updating only some fields of a document. For this purpose, the parameter _UpdateMask_ contains the list of fields which shall be overwritten from the given _DocumentPart_. With the empty _Mask_ parameter, the method returns the entire updated document. If a list of fields is defined in the parameter _Mask_ just these fields will be packed into the document that will be returned.
 
 ```
-function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
-  DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
-  Mask: TStringDynArray = []): IFirestoreDocument;
+function PatchDocumentSynchronous(DocumentPart: IFirestoreDocument; 
+  UpdateMask: TStringDynArray; Mask: TStringDynArray = []): IFirestoreDocument;
 ```
 
 ### Delete a Document in a Collection
