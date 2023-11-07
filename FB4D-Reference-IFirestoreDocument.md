@@ -58,7 +58,7 @@ IFirestoreDocument.AddOrUpdateField(TJSONObject.SetMap('MyMap', [
 
 The array type is more flexible than its pendant in Pascal. The array type is more flexible than an array in Pascal because each element can store a different type. Unlike the type map, the array does not have a field name per element.
 
-In order to build nested data structures with arrays, the `TJSONHelper` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named `Set<Type>Value` and requires only the field value as a parameter:
+In order to build nested data structures with arrays, the `TJSONHelpers` class helper offers for each field type a second class functions to build just the field body without a field name. This second function is named `Set<Type>Value` and requires only the field value as a parameter:
 
 ```
 class function SetString(const VarName, Val: string): TJSONPair;
