@@ -38,12 +38,9 @@ The following code excerpt shows an application for using the asynchronous _Get_
     begin
       Query := TQueryParams.Create;
       try
-        with Query do
-        begin
-          Add(cGetQueryParamOrderBy, ['"' + SortNodeName + '"']);
-          Add(cGetQueryParamLimitToFirst, [NumberOfFirstRow]);
-          Add(cGetQueryParamLimitToLast, [NumberOfLastRow]);
-        end;
+        Query.AddOrderBy(SortNodeName);
+        Query.AddLimitToFirst(NumberOfFirstRow);
+        Query.AddLimitToLast(NumberOfLastRow);
         fRealTimeDB.Get([TopNodeName, MidNodeName], OnGetResponse, OnGetError, Query);
       finally
         Query.Free;
@@ -54,6 +51,35 @@ The following code excerpt shows an application for using the asynchronous _Get_
       Val: TJSONValue); ...
 
     procedure TMyForm.OnGetError(const RequestID, ErrMsg: string); ...
+
+It is important that the nodes do not necessarily appear in the desired order in the resulting JSON, even with an OrderBy. In combination with LimitToFirst or LimitToLast, however, the desired nodes are always returned.
+
+##### Filter by a specific field
+
+In cases where you use the same structures for a lot of data, you can use data filtering to read out only a subset of the nodes.
+E.g. your database contains the following tree in the top node _Chat_: 
+```
+Chat
+> -NDX92PHk-M-qf3TZUDd
+--> Ind: 1 
+--> Msg: "First chat message"
+> -Nk-Hl4_TP-wOrB4D2_4
+--> Ind: 2 
+--> Msg: "Second chat message"
+> -NwE72Wh_MQPYqlD4-1a
+--> Ind: 3 
+--> Msg: "Third chat message"
+```
+
+A query built with 
+`TQueryParams.CreateQueryParams.AddOrderByAndEqualTo('Ind', 2)`
+allows to retrieve just the second node:
+
+```
+-Nk-Hl4_TP-wOrB4D2_4: {Ind: 2, Msg: "Second chat message"}
+```
+
+The _TQueryParams_ helper class offers this method for 3 different filter value types: string, integer and float.
   
 #### Write a JSON Node
 
