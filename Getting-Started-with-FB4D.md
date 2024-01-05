@@ -21,9 +21,11 @@ For this purpose set up in the _Firebase Console_ in the area of _Authentication
 * Email/Password
 * Anonymous
 
-Hint: Since version 0.9.4 of _FB4D_, you can access the databases and the storage without using the authentication.
-
 For the first tests in the next chapter enable at least the Email/Password provider in the _Firebase Console_. 
+
+#### Hint 
+Since version 1.6 of _FB4D_, you can access both database (RTDB and Firestore), the storage and the ML Kit without using the authentication.
+This may be a good idea for a quick test. Just keep in mind that your data will be freely accessible. The project ID does not protect against unauthorized access, as it is far too short and easy to access.
 
 ## Start with the Delphi Project DemoFB4D
 
