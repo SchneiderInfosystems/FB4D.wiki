@@ -33,6 +33,13 @@ Once a user is validly logged in, the application is notified via the _OnUserRes
 
     TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
 
+### Disable the _EMail enumeration protection_ within the Firebase console before using this Workflow
+
+The Firebase Authentication Service has introduced a new security check that prevents new ones from checking whether an email address is already registered. This feature is used in the workflow to decide whether an email address is new or existing.
+For all newly created Firebase projects, this security check is enabled by default. For older Firebase projects, this check is still disabled.
+
+![image](https://github.com/SchneiderInfosystems/FB4D/assets/9332047/b649edba-f916-4db6-945c-5fbaee12ad69)
+
 ### Optional User Profile Image
 
 In addition to the display name, this framework is also able to upload an optional profile image to the storage for a newly created user and link its URL as PhotoURL to the newly created user. For this purpose, the self-registration framework needs access to its own folder in memory, where a square JPG is stored for all users. The download link to this JPG image is automatically assigned as a photo URL to a newly created user. For this, you have to provide a callback method that returns the storage by using the following method. Furthermore, you can define the storage path that contains all profile images under the address _<UserID>_.JPG. Also, the square size of the profile image can still be defined.
