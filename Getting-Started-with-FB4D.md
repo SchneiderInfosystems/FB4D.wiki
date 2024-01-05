@@ -9,7 +9,9 @@ Before you can use this library, you need your _Firebase_ project. For this purp
 https://console.firebase.google.com.
 For a quick overview to create your first _Firebase_ project, check also this [video](https://youtu.be/wAg-CIEhvvE).
 
-For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.  
+For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
+#### Hint 
+If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
 
 ### Setup Authentication Methods
 
