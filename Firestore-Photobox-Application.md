@@ -100,3 +100,5 @@ To use the _Firebase Storage_ for storing photos, the following access rules mus
 
 This rule prevents a user from changing and viewing pictures for another user.
 
+As this application uses the self-registration workflow you need firstly to [disable the email enumeration protection](https://github.com/SchneiderInfosystems/FB4D/wiki/Self-Registration-Workflow#disable-the-email-enumeration-protection-within-the-firebase-console-before-using-this-workflow) for a newly created Firebase project.
+
