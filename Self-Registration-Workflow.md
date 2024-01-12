@@ -17,7 +17,8 @@ There are two start methods available:
        OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = '';
        AllowSelfRegistration: boolean = true;
        RequireVerificatedEMail: boolean = false;
-       RegisterDisplayName: boolean = false);
+       RegisterDisplayName: boolean = false;
+       AutoCheckEMail: boolean = true);
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
@@ -25,9 +26,12 @@ Or in cases where the Authentification object shall be initialized not before fi
       OnUserLogin: TOnUserResponse; const LastRefreshToken, LastEMail: string = ''; 
       AllowSelfRegistration: boolean = true; 
       RequireVerificatedEMail: boolean = false;
-      RegisterDisplayName: boolean = false);
+      RegisterDisplayName: boolean = false;
+      AutoCheckEMail: boolean = true);
 
-The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, and _RequireVerificatedEMail_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique.
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _RequireVerificatedEMail_, RegisterDisplayName, and AuthoCheckEMail are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique. 
+
+If you have passed a valid email address from the last login and the AutoCheckEMail is true, it will check whether this email address is active. If it is, the next step with the password entry is activated immediately. If another user wants to log in, he can still switch to the still visible edit box for the email and change to his email address. 
 
 Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
