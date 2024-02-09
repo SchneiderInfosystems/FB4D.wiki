@@ -22,4 +22,4 @@ In a new project, you can either add the FB4D source directory to the project pa
 
 With the second approach, you may see the following message, as Delphi does not currently take the set conditionals into account by importing existing units. Simply ignore the following message. 
 
-![image](https://github.com/SchneiderInfosystems/FB4D/assets/9332047/886cbc41-c45b-4d57-8f4f-8a2689aa7c1d)
+![image](https://github.com/SchneiderInfosystems/FB4D/wiki/DelphiWarning.png)
