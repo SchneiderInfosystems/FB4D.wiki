@@ -33,6 +33,8 @@ The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _Requir
 
 If you have passed a valid email address from the last login and the AutoCheckEMail is true, it will check whether this email address is active. If it is, the next step with the password entry is activated immediately. If another user wants to log in, he can still switch to the still visible edit box for the email and change to his email address. 
 
+Since version 1.6.2 there is an **eye button** that allows you to make the entered password visible for a short time. If you do not want to offer this function, this button can simply be made invisible on the target form. Then you should set for the edtPassword component the right margin and right padding value to 0 and adjust the width of the box by adding 30 pixels. 
+
 Once a user is validly logged in, the application is notified via the _OnUserResponse_ callback method:
 
     TOnUserResponse = procedure(const Info: string; User: IFirebaseUser) of object;
