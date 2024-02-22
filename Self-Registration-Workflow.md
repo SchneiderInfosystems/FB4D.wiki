@@ -42,7 +42,7 @@ Once a user is validly logged in, the application is notified via the _OnUserRes
 ### Disable the _EMail enumeration protection_ within the Firebase console before using this Workflow
 
 The Firebase Authentication Service has introduced a new security check that prevents it from correctly checking whether an email address is already registered. This feature is used in the workflow to decide in the first step whether an email address is new or existing.
-For all newly created Firebase projects, this security check is enabled by default. For older Firebase projects, this check is still disabled. Disable this security check in the Firebase Console under Authentication>UserActions>EMail enumeration protection for all newly created Firebase projects:
+For all newly created Firebase projects, this security check is enabled by default. For older Firebase projects, this check is still disabled. Disable this security check in the Firebase Console under Authentication>UserActions>EMail enumeration protection for all newly created Firebase projects when using this frame in your project:
 
 ![image](https://github.com/SchneiderInfosystems/FB4D/assets/9332047/b649edba-f916-4db6-945c-5fbaee12ad69)
 
