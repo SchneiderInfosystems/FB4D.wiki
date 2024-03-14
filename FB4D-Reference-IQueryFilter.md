@@ -19,13 +19,15 @@ class function TimestampFieldFilter(const WhereFieldPath: string;
   WhereOperator: TWhereOperator; WhereValue: TDateTime): IQueryFilter; 
 ```
 
-As where-operator, _Firestore_ supports only the following operators: _<, <=,>, >=, =, Array-Contains_
+As where-operator, _Firestore_ supports only the following operators: _<, <=,>, >=, =, <>, Array-Contains, ArrayContainsAny, InArray, NotInArray_
 
 ```
 TWhereOperator = (woUnspecific, woLessThan, woLessThanOrEqual,
-    woGreaterThan, woGreaterThanOrEqual, woEqual, woArrayContains);
+    woGreaterThan, woGreaterThanOrEqual, woEqual, woNotEqual, 
+    woArrayContains, woInArray, woArrayContainsAny, woNotInArray);
 ```
-Be aware that no _<>_ operator is available. According to the _Firestore_ documentation, you should combine the two queries for _<_ and _>_ to get the not-equal result set. For using the _Array-Contains_ operator see also this blog 
+Be aware that the NotEqual operator currently can apply only on one field only. 
+For using the _Array-Contains_ operator see also this blog 
 [Firebase Blog: Better Arrays in Firestore](https://firebase.googleblog.com/2018/08/better-arrays-in-cloud-firestore.html)
 
 You need nothing else than listed class functions from the interface _IQueryFilter_. 
