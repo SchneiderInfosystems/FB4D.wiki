@@ -16,6 +16,8 @@ constructor TFirestoreDocument.Create(DocumentPath: TRequestResourceParam;
 **Note:** Since version 1.5 the full path of the document is required as well as the `ProjectID` and optionally the database ID.
 In the older versions only the document ID was required.
 
+There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Write Pascal Objects as Document by usiung the Object to Document Mapper"](#WritePascalObjectsasDocumentbyusingtheObjecttoDocumentMapper). The classic approach is described first below. 
+
 To add content to the document, the `AddOrUpdateField` method allows you to insert a new field or, if the field already exists, to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects field data with the field name, the declared data type and the value in a _Firestore_ specific JSON format.
 For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how easy it is to generate a string value that is added to the field named `strField`: 
 
@@ -204,4 +206,104 @@ Alternatively, for sub-maps, you get the number of elements by the `TJSONObject`
 function GetMapItem(Ind: integer): TJSONPair;
 ```
 Here you get a `TJSONPair` that contains the name of the element and the value as `TJSONObject`. Note that elements in maps are not nameless like elements of arrays.
+
+### Write Pascal Objects as Document by using the Object to Document Mapper
+
+Since version 1.6 FB4D offers a much easier solution for writing and reading documents in the Firestore instead of adressing anbd filling all fields manually. 
+
+To do this, you only need to derive your own class from TFirestoreDocument, in which your own fields are declared. The method TFirestoreDocument.SaveObjectToDocument then transfers all fields of the class to a new document using Delphi RTTI technology.  The following example shows a simple application for writing a document with an string and integer field.
+
+```
+type
+  TMyFirestoreDocument = class(TFirestoreDocument)
+  public
+    MyStringField: string;
+    MyIntField: integer;
+  end;
+
+var 
+  Doc: TMyFirestoreDocument; 
+begin
+  Doc := TMyFirestoreDocument.Create(['MyCol','DocId'], Config.Database);
+  try
+    Doc.MyStringField := 'MyTest’; 
+    Doc.MyIntField := 4711; 
+    Database.InsertOrUpdateDocumentSynchronous(Doc.SaveObjectToDocument);
+  finally
+    Doc.Free;
+  end;
+end;
+```
+
+Instead of introducing class attributes as other object mappers do, the ObjToDoc mapper uses an optional set of options: _TOTDMapperOptions_.
+
+See the following defintion from _FB4D.Interfaces_:
+
+```
+type
+  TOTDMapperOption = (
+    omSupressSaveDefVal, // Don't save empty string, integer with value 0, etc..
+    omSupressSavePrivateFields,   // Don't save private fields
+    omSupressSaveProtectedFields, // Don't save protected fields
+    omSupressSavePublicFields,    // Don't save public fields
+    omSupressSavePublishedFields, // Don't save published fields
+    omEliminateFieldPrefixF,      // Eliminate F and f as field prefix
+    omSaveEnumAsString);          // Convert Enum to string instead of ord number
+  TOTDMapperOptions = set of TOTDMapperOption;
+
+  IFirestoreDocument = interface(IInterface)
+    function SaveObjectToDocument(Options: TOTDMapperOptions = []): IFirestoreDocument;
+  end;
+```
+In a Firestore document, it is recommended to write only those fields that are actually used in the specific document. The _omSupressSaveDefVal_ option is used for this purpose and suppresses the writing of empty fields that contain a default value.
+
+In order to create fields for internal management, e.g. of business logic, in addition to the fields that are to be written to the document, there are 4 types for suppressing the object to document wrapper for fields due to their visibility: 
+* _omSupressSavePrivateFields_,   // Don't save private fields
+* _omSupressSaveProtectedFields_, // Don't save protected fields
+* _omSupressSavePublicFields_,    // Don't save public fields
+* _omSupressSavePublishedFields_, // Don't save published fields
+
+**Note**: It makes no sense to set all these four options, because then no fields will be transferred to the document.
+
+In Delphi, it is common for fields to have a prefix f (lower or upper case). The _omEliminateFieldPrefixF_ option is used to remove this prefix. 
+
+The _omSaveEnumAsString_ option can be used to control that enumerators are written to the Firestore document as a string and not as an ordinal number.
+
+#### Notes on data types supported by the mapper
+
+There are restrictions on the declaration of fields that can be written to documents by the mapper. 
+This means that references to other classes cannot be processed by the mapper.
+Records, arrays and dynamic arrays as well as enumerators and sets are supported and can be used nested. 
+Note the maximum nesting depth of 20, which is predetermined by the Firestore. 
+
+The following class shows a comprehensive application from the demo project FSObj2Doc_VCL.
+```
+type
+  TMyEnum = (_Alpha, _Beta, _Gamma);
+  TMySet = set of TMyEnum;
+  TMyFSDoc = class(TFirestoreDocument)
+  private
+    fMyPrivate: string;
+  protected
+    fMyProtected: string;
+  public
+    // The class TMyFSDoc contains member variables for
+    // synchronization from and to the Firestore.
+    // Replace these members with specific fields required in your project
+    DocTitle: string;
+    Msg: AnsiString;
+    Ch: Char;
+    CreationDateTime: TDateTime;
+    TestInt: integer;
+    LargeNumber: Int64;
+    B: Byte;
+    MyEnum: TMyEnum; // Don't define ad-hoc type here because of limitation in RTTI
+    MySet: TMySet;
+    MyArr: array of integer;
+    MyArrStr: array of string;
+    MyArrTime: array of TDateTime;
+  end;
+```
+
+
 
