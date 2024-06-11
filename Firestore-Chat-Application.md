@@ -37,3 +37,6 @@ Run the application multiple times on different platforms and register different
 The following screenshot shows the application in action on an Android phone. The screenshot was slightly pimped-up for the visualization of the Chat's edit function. 
 
 ![Firestore Simple Chat Demo App running on an Android Phone](https://github.com/SchneiderInfosystems/FB4D/wiki/FSSimpleChat.jpg)
+
+**Hint:** 
+In this project, the old document loading without Object-To-Document mapper was still used. Today it is recommended to use the new Object-To-Document mapper straight away.
