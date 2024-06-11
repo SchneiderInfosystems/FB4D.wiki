@@ -16,7 +16,7 @@ constructor TFirestoreDocument.Create(DocumentPath: TRequestResourceParam;
 **Note:** Since version 1.5 the full path of the document is required as well as the `ProjectID` and optionally the database ID.
 In the older versions only the document ID was required.
 
-There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Write Pascal Objects as Document by using the Object to Document Mapper"](FB4D-Reference-IFirestoreDocument#write-pascal-objects-as-document-by-using-the-object-to-document-mapper). The classic approach is described first below. 
+There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Write Pascal Objects as Document by using the Object to Document Mapper"](FB4D-Reference-IFirestoreDocument#write-pascal-objects-as-document-by-using-the-object-to-document-mapper). The classic approach for writing fields manually into the document is described below. 
 
 To add content to the document, the `AddOrUpdateField` method allows you to insert a new field or, if the field already exists, to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects field data with the field name, the declared data type and the value in a _Firestore_ specific JSON format.
 For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how easy it is to generate a string value that is added to the field named `strField`: 
@@ -79,7 +79,7 @@ In arrays, each element often contains an identical map as the following example
 ```
 TJSONObject.SetArray('MyCompoundArr', 
  [TJSONObject.SetMapValue(
-   [TJSONObject.SetString('FieldA', 'Delphi rocks with Firebase 👨'),
+   [TJSONObject.SetString('FieldA', 'Delphi rocks with Firestore 👨'),
     TJSONObject.SetInteger('FieldB', 4711)],
  [TJSONObject.SetMapValue(
    [TJSONObject.SetString('FieldA', 'A second map element'),
@@ -132,6 +132,8 @@ The function `UpdateTime` returns the timestamp of the last write access for thi
 With the function `CountFields` and the function `Fields(Ind)` you can read out the root fields of the document. The function `FieldType(Ind)` informs about the field type `(fftNull..fftMap)` of the field.
 
 The function `AllFields` returns the list of fields in the document as array of string.
+
+There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Read Pascal Objects from Document by using the Object to Document Mapper"](FB4D-Reference-IFirestoreDocument#read-pascal-objects-from-document-by-using-the-object-to-document-mapper). The classic approach for reading fields manually from the document is described in the next chapter. 
 
 ### Read Data of Simple Field Types from Documents
 
@@ -209,7 +211,7 @@ Here you get a `TJSONPair` that contains the name of the element and the value a
 
 ### Write Pascal Objects as Document by using the Object to Document Mapper
 
-Since version 1.6 FB4D offers a much easier solution for writing and reading documents in the Firestore instead of adressing anbd filling all fields manually. 
+Since version 1.6 FB4D offers a much easier solution for writing and reading documents in the Firestore instead of adressing and filling all fields manually. 
 
 To do this, you only need to derive your own class from TFirestoreDocument, in which your own fields are declared. The method TFirestoreDocument.SaveObjectToDocument then transfers all fields of the class to a new document using Delphi RTTI technology.  The following example shows a simple application for writing a document with an string and integer field.
 
@@ -234,6 +236,7 @@ begin
   end;
 end;
 ```
+This code originates from the _FB4D_Samples_ Project _FSObj2Doc_.
 
 Instead of introducing class attributes as other object mappers do, the ObjToDoc mapper uses an optional set of options: _TOTDMapperOptions_.
 
@@ -305,5 +308,66 @@ type
   end;
 ```
 
+### Read Pascal Objects from Document by using the Object to Document Mapper
 
+As for writing, there is also an adequate method for reading a document. The constructor _TFirestoreDocument.LoadObjectFromDocument_ is used to transfer a loaded document to an object derived from _TFirestoreDocument_.
 
+```
+type
+  TFirestoreDocument = class(TInterfacedObject, IFirestoreDocument)
+  public
+    constructor LoadObjectFromDocument(Doc: IFirestoreDocument;
+      Options: TOTDMapperOptions = []);
+  end;
+```
+The optional parameter _Options: TOTDMapperOptions_ can be used to control the behavior in the same way as when writing with the _IFirestoreDocument.SaveObjectToDocument_ method. It is important that the identical settings are used when writing as when reading. 
+
+The following code shows how easy an object can be loaded from a document.
+```
+type
+  TMyFirestoreDocument = class(TFirestoreDocument)
+  public
+    MyStringField: string;
+    MyIntField: integer;
+  end;
+var
+  Docs: IFirestoreDocuments;
+  Obj: TMyFirestoreDocument;
+begin
+  Docs := fDatabase.GetSynchronous(['MyCol','DocId']);
+  if Docs.Count = 1 then
+  begin
+    Obj := TMyFirestoreDocument.LoadObjectFromDocument(Docs.Document(0), GetOptions);
+    try
+      edtMyStringField.Text := Obj.MyStringField;
+      edtMyIntField.Text := Obj.MyIntField.ToString;
+    finally
+      Obj.Free;
+    end;
+  end;
+end; 
+```
+This code originates from the _FB4D_Samples_ Project _FSObj2Doc_.
+
+On the other hand the _FB4D_Samples_VCL_ project _FSObj2Doc_VCL_, which goes further in this topic, also shows how this document to object conversion can be integrated in a receive handler of the database listener in a comparable way.
+
+```
+  // Starting the listener to monitor an entire collection
+  GetDatabase.SubscribeQuery(TStructuredQuery.CreateForCollection(cDocs),
+    OnChangedDocument, OnDeletedDocument);
+  GetDatabase.StartListener(OnStopListening, OnError);
+  ...
+
+// OnChangedDocument handler
+procedure OnChangedDocument(ChangedDoc: IFirestoreDocument);
+var
+  Doc: TMyFSDoc;
+begin
+  Doc := TMyFSDoc.LoadObjectFromDocument(ChangedDoc, GetOptions);
+  try
+    // Evaluate the Doc object
+  finally
+    Doc.Free;
+  end;
+end;
+```
