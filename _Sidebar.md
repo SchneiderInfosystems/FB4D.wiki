@@ -26,7 +26,7 @@
 * [_IQueryFilter_](FB4D-Reference-IQueryFilter)
 * [_IFirestoreDocument_](FB4D-Reference-IFirestoreDocument)
   * [Write Pascal Objects as Document by using the Object to Document Mapper](FB4D-Reference-IFirestoreDocument#write-pascal-objects-as-document-by-using-the-object-to-document-mapper)
-  * [Read Pascal Objects from Document by using the Opject to Document Mapper](FB4D-Reference-IFirestoreDocument#read-pascal-objects-from-document-by-using-the-object-to-document-mapper)
+  * [Read Pascal Objects from Document by using the Object to Document Mapper](FB4D-Reference-IFirestoreDocument#read-pascal-objects-from-document-by-using-the-object-to-document-mapper)
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
 [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)\
