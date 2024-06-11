@@ -16,7 +16,7 @@ constructor TFirestoreDocument.Create(DocumentPath: TRequestResourceParam;
 **Note:** Since version 1.5 the full path of the document is required as well as the `ProjectID` and optionally the database ID.
 In the older versions only the document ID was required.
 
-There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Write Pascal Objects as Document by usiung the Object to Document Mapper"](FB4D-Reference-IFirestoreDocument#write-pascal-objects-as-document-by-using-the-object-to-document-mapper). The classic approach is described first below. 
+There is a new object to document wrapper that simplifies read and write access. It is recommended to use this approach for new projects: More information can be found in the [chapter "Write Pascal Objects as Document by using the Object to Document Mapper"](FB4D-Reference-IFirestoreDocument#write-pascal-objects-as-document-by-using-the-object-to-document-mapper). The classic approach is described first below. 
 
 To add content to the document, the `AddOrUpdateField` method allows you to insert a new field or, if the field already exists, to overwrite it with new content. As field value a JSON value is expected. Because the _Firestore_ expects field data with the field name, the declared data type and the value in a _Firestore_ specific JSON format.
 For this purpose the unit `FB4D.Helpers` contains a class helper for `TJSONObject` that offers several class functions to build all types of _Firestore_ fields. The following example shows how easy it is to generate a string value that is added to the field named `strField`: 
