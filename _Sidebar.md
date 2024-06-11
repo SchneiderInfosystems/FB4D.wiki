@@ -29,7 +29,7 @@
   * [Read Pascal Objects from Document by using the Object to Document Mapper](FB4D-Reference-IFirestoreDocument#read-pascal-objects-from-document-by-using-the-object-to-document-mapper)
 * [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments)
 
-[Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)\
+[Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
 * [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
 
