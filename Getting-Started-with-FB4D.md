@@ -254,7 +254,7 @@ First, you need to enter the field _Storage Bucket_ that you received from the _
 
 ## First steps with _Firebase Functions_: Calling a back end function from an application
 
-Before a server-side function can be started, a function that can be called via HTTP must be uploaded to Firebase. For this purpose pleaseread the Firebase documentation [//firebase.google.com/docs/functions](https://firebase.google.com/docs/functions).
+Before a server-side function can be started, a function that can be called via HTTP must be uploaded to Firebase. For this purpose pleaseread the Firebase documentation [firebase.google.com/docs/functions](https://firebase.google.com/docs/functions).
 
 On the functions tab you can then call this function client-side and supply the arguments expected in the function. 
 
