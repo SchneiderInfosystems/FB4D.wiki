@@ -220,14 +220,27 @@ The _Run Query_ demo function works also for first-level child documents. For th
 Also, this example shows the usage of a two-level sort order (first level: _testInt_ ascending, second-level _documentCreated_ descending).
 If you call this button with ticked child document the first time you will see an error from Firebase because two-level sort order execution requires an index on this collection. To create this index, you can use the delivered URL which is attached to the error message from _Firebase_.
 
-![The Firebase requires an index on the collection to execute two-level sort orders](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreTwoLevelOrderErrorCreateIndex.png)
+![The Firestore requires an index on the collection to execute two-level sort orders](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreTwoLevelOrderErrorCreateIndex.png)
 
 Furthermore, this second _RunQuery_ demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
 For testing also the methods _StartAt_ and _EndAt_ you have to uncomment some lines of code and insert real values for the _testInt_ field from your _Firestore Database_.
 
+### Using Database Listener
+
+The listener makes it possible to be informed about all changes in the database.
+The demo application allows you to set up two destinations: 
+* Target-1 is used to specify a collection to be monitored, whereby a flag is used to specify whether the subfolders should also be monitored. 
+* Target-2 is used to monitor only one defined document for changes. 
+
+![The listener is started for a monitor a collection in the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreListener.png)
+
+The green status icon shows whether the listener is running and writing its messages to the log even if you are on a different tab (e.g Insert/Update). 
+
 ### Using Transactions
 
 In a further step, it is advisable to familiarize yourself with the possibilities of the Write and Read Transaction. In the read transaction, documents from the same point in time are read. With the write transaction, several documents can be changed atomically to ensure consistency in the data. The write transaction also offers the possibility of using simple server-side decisions and calculations. Start a _Write Transaction_ and use the function _Insert/Update Doc_ for more than one document. To write the documents by commiting the transaction, press the _Commit_ button. This transaction shows how to set a time-date field with the server time when choosing the document type _Complex_. It is also possible to increment numeric fields with a value or decrement them with a negative value. Max and Min functions are also available, which allow a numeric field to be kept within definable limits.  
+
+![The write transaction is started for atomic write access into the Firestore](https://github.com/SchneiderInfosystems/FB4D/wiki/FirestoreTransactions.png)
 
 ## First steps with the _Firebase Storage_
 
