@@ -250,7 +250,7 @@ For a quick overview of using the _Storage_ in the _Intro Sample Application_, c
  
 First, you need to enter the field _Storage Bucket_ that you received from the _Storage_ tab using the _Firebase Console_. It is the link URL without the prefix "gs://". If you have already uploaded a file into the root of the bucket using the _Firebase Console_, you can enter in the field _Object_ the file name only. For a file uploaded into a subfolder enter the file name and its folder path separated by a "/" in the field _Object_. Now you can press _Get Synchronous_ or _Get Asynchronous_ to retrieve the metadata of this object.
 
-![For a stored file in the Firebase Storage you get information with the method Get](https://github.com/SchneiderInfosystems/FB4D/wiki/StorageGet.png)
+![For a stored file in the Firebase Storage you get information with the method Get](https://github.com/SchneiderInfosystems/FB4D/wiki/StorageGet.png)                                                                      
 
 ## First steps with _Firebase Functions_: Calling a back end function from an application
 
