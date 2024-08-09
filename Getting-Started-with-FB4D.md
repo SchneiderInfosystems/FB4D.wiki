@@ -224,6 +224,10 @@ If you call this button with ticked child document the first time you will see a
 Furthermore, this second _RunQuery_ demonstrates also the limit method (the result contains not more than this number of documents) and the offset method (how many documents shall be skipped before the first document is added to the result).
 For testing also the methods _StartAt_ and _EndAt_ you have to uncomment some lines of code and insert real values for the _testInt_ field from your _Firestore Database_.
 
+### Using Transactions
+
+In a further step, it is advisable to familiarize yourself with the possibilities of the Write and Read Transaction. In the read transaction, documents from the same point in time are read. With the write transaction, several documents can be changed atomically to ensure consistency in the data. The write transaction also offers the possibility of using simple server-side decisions and calculations. Start a _Write Transaction_ and use the function _Insert/Update Doc_ for more than one document. To write the documents by commiting the transaction, press the _Commit_ button. This transaction shows how to set a time-date field with the server time when choosing the document type _Complex_. It is also possible to increment numeric fields with a value or decrement them with a negative value. Max and Min functions are also available, which allow a numeric field to be kept within definable limits.  
+
 ## First steps with the _Firebase Storage_
 
 The _Storage_ can be used to store files in a directory structure. There is currently no possibility to query the directory structure contents. That is why an application needs to write the file references into a structure in the _Firestore_ or the _Real Time Database_ for later retrieving.

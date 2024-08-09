@@ -191,6 +191,8 @@ type
     procedure UpdateDoc(Document: IFirestoreDocument);
     procedure PatchDoc(Document: IFirestoreDocument;
       UpdateMask: TStringDynArray);
+   procedure TransformDoc(const FullDocumentName: string;
+      Transform: IFirestoreDocTransform);
     procedure DeleteDoc(const DocumentFullPath: string);
   end;
 ```
@@ -202,6 +204,23 @@ The `UpdateDoc` method prepares to create a new document or overwrite an existin
 The `PatchDoc` method prepares the modification of an existing document by adding or changing existing fields. 
 
 The `DeleteDoc` method prepares to delete an existing document. 
+
+The `TransformDoc` method offers to update a document by using the following server side calculations.
+```
+  IFirestoreDocTransform = interface
+    function SetServerTime(const FieldName: string): IFirestoreDocTransform;
+    function Increment(const FieldName: string;
+      Value: TJSONObject): IFirestoreDocTransform;
+    function Maximum(const FieldName: string;
+      Value: TJSONObject): IFirestoreDocTransform;
+    function Minimum(const FieldName: string;
+      Value: TJSONObject): IFirestoreDocTransform;
+  end;
+```
+* `SetServerTime` set the server time of the commited write transaction into a timestamp field.
+* `Increment` allows to increment an integer of double field with a given increment value.
+* `Maximum` calculates the maximal value of the field content and a given value and stores the result into an integer or a double field.
+* `Minimum` calculates the minimum value of the field content and a given value and stores the result into an integer or a double field.
 
 However, the documents in the database are not changed until a commit write transaction is executed, which executes all cumulated changes from the `IFirestoreWriteTransaction`. 
 
