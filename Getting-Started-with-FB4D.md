@@ -59,7 +59,7 @@ If you do not have installed the _OpenSSL_ library on your development PC, you n
 You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from https://github.com/IndySockets/OpenSSL-Binaries. Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
 
 #### MacOS64 Platform
-Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS but you need to remove the versions number before adding the files into the deployment list.
+Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
 
 #### Linux64 Platform
 Depending on the based Linux System, you need to build the _OpenSSL_ library file libcrpto.so and libssl.so in version 1.0.2 by yourself. I recommend also to deploy this library within the application package.
@@ -164,6 +164,7 @@ Each user writes and reads his node underneath the root node by using a path tha
 These rules match the following _Firebase Realtime Database_ structure:
 
 ![Data structure of CloudClipboard project](https://github.com/SchneiderInfosystems/FB4D/wiki/ClipBoardStructure.png)
+
 For more details see also [CloudClipboard/MainFmx.pas](https://github.com/SchneiderInfosystems/FB4D/blob/master/Samples/CloudClipboard/MainFmx.pas).
 
 ## First steps with the _Firestore Database_
