@@ -90,9 +90,9 @@ The unit FB4D.Helpers offers important helper functions in .
 
 [Class _TFirestorePath_](FB4D-Reference-TFirebasePath)
 
-[Class Helper _TJSONHelpers_)(FB4D-Reference-TJSONHelpers)
+[Class Helper _TJSONHelpers_](FB4D-Reference-TJSONHelpers)
 
-[Class Helper _TQueryParamsHelper_)(FB4D-Reference-TQueryParamsHelper)
+[Class Helper _TQueryParamsHelper_](FB4D-Reference-TQueryParamsHelper)
 
 ## Interfaces for Firebase Authentication
 
