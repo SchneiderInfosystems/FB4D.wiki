@@ -1,4 +1,4 @@
-### TQueryParamsHelper
+### Class Helper TQueryParamsHelper
 
 This class can be used for both databases: RT-DB and Firestore.
 It helps to setup the QueryParams.
