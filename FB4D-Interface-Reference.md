@@ -81,6 +81,19 @@ The following class function returns the library license information.
 ```
 class function TFirebaseConfiguration.GetLibLicenseInfo: string;
 ```
+
+## Helper Classes 
+
+The unit FB4D.Helpers offers important helper functions in .
+
+[Class _TFirebaseHelpers_](FB4D-Reference-TFirebaseHelpers)
+
+[Class _TFirestorePath_](FB4D-Reference-TFirebasePath)
+
+[Class Helper _TJSONHelpers_)(FB4D-Reference-TJSONHelpers)
+
+[Class Helper _TQueryParamsHelper_)(FB4D-Reference-TQueryParamsHelper)
+
 ## Interfaces for Firebase Authentication
 
 In most applications, you will not call any other _Firebase services_ until you have received an authentication token using the _Firebase Authentication Service_. For a quick and dirty application (e.g. _RTDB_SimpleReadWrite_ of the _FB4D Sample Projects_), you can also use a service without such an authentication token. In this case, however, you must disable all access rules for _Firebase_.
