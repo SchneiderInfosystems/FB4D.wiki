@@ -1,4 +1,4 @@
-### Class helper _TJSONHelpers_
+### Class Helper _TJSONHelpers_
 
 This class helper for TJSONObject extends TJSONObject for accessing Firestore data types with getter and setter methods. 
 
