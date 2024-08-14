@@ -84,7 +84,7 @@ class function TFirebaseConfiguration.GetLibLicenseInfo: string;
 
 ## Helper Classes 
 
-The unit FB4D.Helpers offers important helper functions in .
+The unit FB4D.Helpers offers important helper functions in different classes and class helpers.
 
 [Class _TFirebaseHelpers_](FB4D-Reference-TFirebaseHelpers)
 
