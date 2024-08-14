@@ -1,4 +1,4 @@
-### Interface _TFirebaseHelpers_
+### Class _TFirebaseHelpers_
 
 This class offers many helper class functions for different topics.
 These functions are used internally by libray, but also help a lot when using the library. 
