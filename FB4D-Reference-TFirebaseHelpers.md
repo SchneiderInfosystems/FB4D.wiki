@@ -94,3 +94,8 @@ Get a string with the build configuration and platfrom.
     class function GetConfigAndPlatform: string;
     class function GetPlatform: string;
  
+#### ML helpers
+
+Returns a language name in englsih from the language code used in ML Vision:
+
+    class function GetLanguageInEnglishFromCode(const Code: string): string;
