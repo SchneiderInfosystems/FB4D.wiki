@@ -1,6 +1,6 @@
 ### Class Helper TQueryParamsHelper
 
-This class can be used for both databases: RT-DB and Firestore.
+This class helper extends TQueryParams (TDictionary<string, TStringDynArray>) and can be used for both databases (RT-DB and Firestore).
 It helps to setup the QueryParams.
 
     class function CreateQueryParams(CheckThisInstanceFirst: TQueryParams =
