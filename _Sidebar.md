@@ -10,6 +10,7 @@
 
 [**Interface Reference**](FB4D-Interface-Reference)\
 [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)\
+[Helper Classes](FB4D-Interface-Reference#Helpers)
 [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
 * [_IFirebaseAuthentication_](FB4D-Reference-IFirebaseAuthentication)
 * [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
