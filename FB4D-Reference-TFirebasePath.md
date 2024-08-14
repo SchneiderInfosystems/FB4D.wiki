@@ -1,4 +1,4 @@
-### Interface _TFirestorePath_
+### Class _TFirestorePath_
 
 This class offers helper class functions for handling the database path in the Firestore.
 
