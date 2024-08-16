@@ -2,7 +2,11 @@ For your first steps with the _Firebase for Delphi Library_ this document contai
 
 ## Be familiar with Firebase
 
-A good starting point is documentation from _Google_:
+For a quick introduction, we recommend this video, which was first shown at the “Dev Days of Summer 24” by Embarcadero. It gives a good overview of the library within 45 minutes.
+
+Video about [Connect the Firestore Cloud database and other Firebase services from Delphi applications by the FB4D open-source library](https://youtu.be/a-XmJskEjmI).
+
+The Firebase documentation from _Google_ is also recommended:
 https://firebase.google.com/docs.
 
 Before you can use this library, you need your _Firebase_ project. For this purpose create a test project in the _Firebase Console_ at
