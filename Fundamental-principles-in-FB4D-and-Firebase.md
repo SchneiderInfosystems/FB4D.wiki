@@ -25,5 +25,13 @@ The _FB4D_ library supports both generations of Non-SQL Firebase database.
 There are several aspects to consider when making a choice. 
 For simpler structured data that changes frequently (e.g. sensor data) the _RealTime Database_ is more suitable. For more complex data structures with many read accesses and few data changes the _Firestore_ is recommended. Read and write transactions are only supported in the _Firestore_.
 
+The following graphic shows the application scope of the both database types in relation to classical SQL databases.
+
+![image](https://github.com/user-attachments/assets/7765296f-410c-4553-bfc4-4ce99f8b88b8)
+
+This results in the following typical application for the different kind of databases.
+
+![image](https://github.com/user-attachments/assets/2b2a18e8-a39e-434a-b9ad-1d9a341dce55)
+
 For more information about the differences see also the _Google Firebase Documentation_:
 [Firebase documentation about RT DB vs. Firestore](https://firebase.google.com/docs/database/rtdb-vs-firestore)
