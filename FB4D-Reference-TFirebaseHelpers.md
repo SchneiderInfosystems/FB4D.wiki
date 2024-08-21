@@ -33,18 +33,30 @@ Application in Realtime Database:
 
 To create an ID on the client side, the CreateAutoID function can be called up. There are different types of IDs for the two databases RTDB (FBID, PUSHID) and Firestore (FSID, FSPUSHID) and different purposes with and without TimeStamp integration. TimeStamp based IDs allow alphabetical sorting according to the most recent ID. 
 
-    type TIDKind = (FBID {random 22 Chars},
-                    PUSHID {timestamp and random: total 20 Chars},
-                    FSID {random 20 Chars},
-                    FSPUSHID {timestamp and random: total 24 Chars});
+    type TIDKind = (FBID {random 22 Base64 chars},
+                    PUSHID {timestamp and random: total 20 chars of cPushID64},
+                    FSID {random 20 Base64 chars},
+                    FSPUSHID {timestamp and random: total 24 Base64 chars});
     class function TFirebaseHelpers.CreateAutoID(IDKind: TIDKind = FBID): string;
+
+For _FBID_ and _FSID_:
+
     class function TFirebaseHelpers.ConvertGUIDtoFBID(Guid: TGuid): string;
     class function TFirebaseHelpers.ConvertFBIDtoGUID(const FBID: string): TGuid;
+
+For _PUSHID_:
+
     class function TFirebaseHelpers.ConvertTimeStampAndRandomPatternToPUSHID(timestamp: TDateTime;
       Random: TBytes; TimeIsUTC: boolean = false): string;
     class function TFirebaseHelpers.DecodeTimeStampFromPUSHID(const PUSHID: string;
       ConvertToLocalTime: boolean = true): TDateTime;
 
+For _FSPUSHID_:
+
+    class function ConvertTimeStampAndRandomPatternToBase64(timestamp: TDateTime;
+      Random: TBytes; TimeIsUTC: boolean = false): string;
+    class function DecodeTimeStampFromBase64(const FSPUSHID: string;
+      ConvertToLocalTime: boolean = true): TDateTime;
 
 #### File
 
