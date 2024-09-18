@@ -33,16 +33,28 @@ Application in Realtime Database:
 
 To create an ID on the client side, the CreateAutoID function can be called up. There are different types of IDs for the two databases RTDB (FBID, PUSHID) and Firestore (FSID, FSPUSHID) and different purposes with and without TimeStamp integration. TimeStamp based IDs allow alphabetical sorting according to the most recent ID. 
 
-    type TIDKind = (FBID {random 22 Base64 chars},
-                    PUSHID {timestamp and random: total 20 chars of cPushID64},
-                    FSID {random 20 Base64 chars},
-                    FSPUSHID {timestamp and random: total 24 Base64 chars});
+    type TIDKind = (FBID {random 22 ID64 chars},
+                    PUSHID {timestamp and random: total 20 chars of PushID64},
+                    FSID {random 20 ID64 chars},
+                    FSPUSHID {timestamp and random: total 24 ID64 chars});
     class function TFirebaseHelpers.CreateAutoID(IDKind: TIDKind = FBID): string;
+
+The different character sets for ID64 and PushID64 consist of 64 characters, which are almost identical to Base64. Since the characters + and / cause problems in paths of both databases, these characters are replaced by _ and -. For PushID64 only the order of the characters is different, so that they are identical to the Post and Push operation of the Realtime DB.
+
+    cID64 =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+    // Base64 with exception of the last two chars '_' and '-' are not real Base64
+    // because '+' and '/' causes troubles in IDs
+    cPushID64 =
+      '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+    // This notification is used in the Realtime DB for Post and Push operation
 
 For _FBID_ and _FSID_:
 
-    class function TFirebaseHelpers.ConvertGUIDtoFBID(Guid: TGuid): string;
-    class function TFirebaseHelpers.ConvertFBIDtoGUID(const FBID: string): TGuid;
+    class function TFirebaseHelpers.ConvertGUIDtoID64(Guid: TGuid): string;
+    class function TFirebaseHelpers.ConvertID64toGUID(const FBID: string): TGuid;
+
+**Migration Note**: Since version 1.6.4.616 _FBID_ is renamed to _ID64_. You must therefore change the names _ConvertGUIDtoFBID_ to _ConvertGUIDtoID64_ and _ConvertFBIDtoGUID_ to _ConvertID64toGUID_.
 
 For _PUSHID_:
 
@@ -53,10 +65,12 @@ For _PUSHID_:
 
 For _FSPUSHID_:
 
-    class function ConvertTimeStampAndRandomPatternToBase64(timestamp: TDateTime;
+    class function ConvertTimeStampAndRandomPatternToID64(timestamp: TDateTime;
       Random: TBytes; TimeIsUTC: boolean = false): string;
-    class function DecodeTimeStampFromBase64(const FSPUSHID: string;
+    class function DecodeTimeStampFromID64(const FSPUSHID: string;
       ConvertToLocalTime: boolean = true): TDateTime;
+
+**Migration Note**: Since version 1.6.4.616 _Base64_ is renamed to _ID64_. You must therefore change the names _ConvertTimeStampAndRandomPatternToBase64_ to _ConvertTimeStampAndRandomPatternToID64_ and _DecodeTimeStampFromBase64_ to _DecodeTimeStampFromID64_.
 
 #### File
 
