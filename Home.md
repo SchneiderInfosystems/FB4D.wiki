@@ -9,6 +9,7 @@
 7. [PhotoBox application demonstrates Firestore, Storage, and VisionML](Firestore-Photobox-Application)
 8. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
     * [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
+    * [Helper Class](FB4D-Interface-Reference#helper-classes)
     * [Authentication](FB4D-Interface-Reference#Interfaces-for-Firebase-Authentication)
     * [Realtime Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
     * [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
