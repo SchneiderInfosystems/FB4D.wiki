@@ -62,6 +62,14 @@ function InsertOrUpdateDocumentSynchronous(Document: IFirestoreDocument;
   QueryParams: TQueryParams = nil): IFirestoreDocument;
 ```
 
+If you want to save a loaded and existing document to a different path, the following overloaded method with the additional parameter _DocumentPath_ is useful.  
+
+```
+procedure InsertOrUpdateDocumentSynchronous(DocumentPath: TRequestResourceParam;
+  Document: IFirestoreDocument; QueryParams: TQueryParams;
+  OnDocument: TOnDocument; OnRequestError: TOnRequestError); overload;
+```
+
 ### Update parts of a Document
 
 The method _PatchDocument_ allows updating only some fields of a document. For this purpose, the parameter _UpdateMask_ contains the list of fields which shall be overwritten from the given _DocumentPart_. With the empty _Mask_ parameter, the method returns the entire updated document. If a list of fields is defined in the parameter _Mask_ just these fields will be packed into the document that will be returned.
@@ -69,6 +77,13 @@ The method _PatchDocument_ allows updating only some fields of a document. For t
 ```
 function PatchDocumentSynchronous(DocumentPart: IFirestoreDocument; 
   UpdateMask: TStringDynArray; Mask: TStringDynArray = []): IFirestoreDocument;
+```
+If you want to patch a loaded and existing document to a different path, the following overloaded method with the additional parameter _DocumentPath_ is useful.  
+
+```
+function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
+  DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
+  Mask: TStringDynArray = []): IFirestoreDocument; overload;
 ```
 
 ### Delete a Document in a Collection
@@ -159,6 +174,8 @@ If you are no longer interested in change notification for the subscriptions or 
 In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived? The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
 
     function GetTimeStampOfLastAccess: TDateTime;
+
+There are situations in `OnChangedDoc` and `OnDeletedDoc` of the listener in which it is important to know whether other document changes have already been received and will be processed next. In this situation, for example, a GUI update can be postponed, which makes the application faster and can eliminate annoying flickering. For this purpose, the method `CheckListenerHasUnprocessedDocument` or the `property ListenerHasUnprocessedDocuments: boolean` was introduced, which informs about pending documents. 
 
 ### Note about the exception while stopping the listener
  
