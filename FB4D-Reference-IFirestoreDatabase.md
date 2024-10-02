@@ -28,6 +28,21 @@ If the document was present in the Firestore collection, the function GetSynchro
  
 ```
 Database.Get(['MyCollection', DocumentID: string], nil, OnDocuments, OnError); 
+
+procedure OnDocuments(const Info: string; Documents: IFirestoreDocuments);
+var
+  Doc: IFirestoreDocument;
+begin
+  if assigned(Documents) and (Documents.Count = 1) then
+  begin
+    Doc := Documents.Document(0);
+  end;
+end;
+
+procedure OnError(const RequestID, ErrMsg: string);
+begin
+  ShowMessage(ErrMsg);
+end;
 ```
 
 ### Read all Documents of a Collection
