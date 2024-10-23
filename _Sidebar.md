@@ -35,7 +35,7 @@
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
 
 [Firebase Functions](FB4D-Reference-IFirebaseFunctions)\
-[Vision ML](FB4D-Reference-IVisionML)
+[Vision ML](FB4D-Reference-IVisionML)\
 [Gemini AI](FB4D-Reference-IGeminiAI)
 
 [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
