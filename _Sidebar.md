@@ -38,7 +38,8 @@
 
 [Vision ML](FB4D-Reference-IVisionML)
 
-[Gemini AI](FB4D-Reference-IGeminiAI)
+[Gemini AI](FB4D-Interface-Reference#interface-for-gemini-ai)
+* [Interface _GeminiAI_](FB4D-Reference-IGeminiAI)
 * [Interface _IGeminiAIResponse_](FB4D-Reference-IGeminiAIResponse)
 * [Interface _IGeminiAIRequest_](FB4D-Reference-IGeminiAIRequest)
 
