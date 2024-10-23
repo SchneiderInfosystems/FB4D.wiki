@@ -37,5 +37,7 @@
 [Firebase Functions](FB4D-Reference-IFirebaseFunctions)\
 [Vision ML](FB4D-Reference-IVisionML)\
 [Gemini AI](FB4D-Reference-IGeminiAI)
+* [Interface _IGeminiAIResponse](FB4D-Reference-IGeminiAIResponse)
+* [Interface _IGeminiAIRequest](FB4D-Reference-IGeminiAIRequest)
 
 [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
