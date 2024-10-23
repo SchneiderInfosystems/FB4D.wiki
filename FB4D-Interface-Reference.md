@@ -142,11 +142,25 @@ The _Firebase Cloud Functions_ lets you automatically run backend-code called fr
 
 [Interface _IFirebaseFunctions_](FB4D-Reference-IFirebaseFunctions)
 
-## Interface for VisionML
+## Interface for Vision ML
 
 The _Vision ML_ offers functions based on machine learning for image recognition and interpretation.
 
 [Interface _IVisionML_](FB4D-Reference-IVisionML)
+
+## Interface for Gemini AI
+This interface provides machine-generated text capabilities based on the Gemini AI API.
+
+[Interface _IGeminiAI_](FB4D-Reference-IGeminiAI)
+
+The results of the AI are returned in the _IGeminiAIResponse_ interface.
+
+[Interface _IGeminiAIResponse_](FB4D-Reference-IGeminiAIResponse)
+
+For more complex questions to the AI with attached media files or model parameters 
+the _IGeminiAIRequest_ interface is used.
+
+[Interface _IGeminiAIRequest_](FB4D-Reference-IGeminiAIRequest)
 
 ## Interfaces for access the Firebase REST API 
 
