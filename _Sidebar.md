@@ -34,8 +34,10 @@
 * [Interface _IFirebaseStorage_](FB4D-Reference-IFirebaseStorage)
 * [Interface _IStorageObject_](FB4D-Reference-IStorageObject)
 
-[Firebase Functions](FB4D-Reference-IFirebaseFunctions)\
-[Vision ML](FB4D-Reference-IVisionML)\
+[Firebase Functions](FB4D-Reference-IFirebaseFunctions)
+
+[Vision ML](FB4D-Reference-IVisionML)
+
 [Gemini AI](FB4D-Reference-IGeminiAI)
 * [Interface _IGeminiAIResponse](FB4D-Reference-IGeminiAIResponse)
 * [Interface _IGeminiAIRequest](FB4D-Reference-IGeminiAIRequest)
