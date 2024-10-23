@@ -273,3 +273,7 @@ This video [Vision ML Intro Demo](https://youtu.be/M6c8vBn6Fs0) demonstrates the
 For the first steps, the function _Annotate from file_ is recommended, which you can find in the VisionML tab in second line. First you have to provide a file in GIF, TIFF or PDF format as Base64. For this purpose use the "Upload File" button. Note that ML Vision does not support other file image formats. 
 
 Then select the desired image processing functions under Feature. Press "Annotate from file" and check the results.
+
+## First steps with _Gemini AI_
+
+The content is comming soon.
