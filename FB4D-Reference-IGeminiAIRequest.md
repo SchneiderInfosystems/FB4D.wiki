@@ -1,0 +1,1 @@
+### Interface _IGeminiAIRequest_
