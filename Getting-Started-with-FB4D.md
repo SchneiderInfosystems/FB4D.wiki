@@ -276,4 +276,6 @@ Then select the desired image processing functions under Feature. Press "Annotat
 
 ## First steps with _Gemini AI_
 
+![The step with Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
+
 The content is comming soon.
