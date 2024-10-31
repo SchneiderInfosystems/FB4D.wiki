@@ -276,6 +276,11 @@ Then select the desired image processing functions under Feature. Press "Annotat
 
 ## First steps with _Gemini AI_
 
+On the Gemini AI tab, you must first insert the Gemini AI API key, which you get from the Google AI Studio.
+Follow this link [Google AI Studio](https://aistudio.google.com/) and press the button Get API key.
+
+**Hint**: For windows platform you need to install the WebView2 SDK to enable TWebBrowser for Edge. This is required to display PDF and 
+for modern HTML notation in the result, e.g. to view SVG vector drawings.
+
 ![The step with Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
 
-The content is comming soon.
