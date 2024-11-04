@@ -288,7 +288,7 @@ In the _meta data_ tab, all meta information is extracted from the result. The p
 The tab _Markdown formated result_ shows the created text which is extracted from the JSON object and is available in markdown format.
 The tab _HTML formated result_ contains a web browser where the markdown text has been converted to HTML. FB4D uses for this purpose the submodule delphi-markdown from the Australian Delphi developer Grahame Grieve.
 
-Within the request to provide a document or an image to which the question relates, a media file can be specified by using the buttons _Load PDF_ and _Load Image_. 
+Within the request to provide a document or an image to which the question refers, a media file can be specified by using the _Load PDF_ and _Load Image_ buttons. 
 
 The button _Next Question in Chat_ allows to send the last question and answer pair together with a new question. If you press this button several times in a row, you enable a chat conversation with _Gemini AI_.
 
