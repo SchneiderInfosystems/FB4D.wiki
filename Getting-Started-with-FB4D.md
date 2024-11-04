@@ -291,3 +291,5 @@ The tab _HTML formated result_ contains a web browser where the markdown text ha
 The button _Next Question in Chat_ allows to send the last question and answer pair together with a new question. If you press this button several times in a row, you enable a chat conversation with _Gemini AI_.
 
 The _Calc Token of Prompt_ button allows you to calculate the cost of the currently entered question. The _Calc Token of Chat_ button calculates the token of the entire request including all answers and questions within the chat history. The cost of the output can only be limited by the model parameter _Max Output Token_.
+
+In _Gemini Configuration_, you can specify alternative model parameters to influence the output of the Gemini AI if required. _Safty settings_ can be used to specify the AI's own security requirements when making a request.
