@@ -283,7 +283,9 @@ Follow this link to open the [Google AI Studio](https://aistudio.google.com/) an
 
 ![Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
 
-Start with a simple question for Gemini AI. The answer is output in various formats. On the one hand, the resulting JSON object from the Gemini AI web service is displayed in the _Raw JSON Result_ tab. 
+Start with a simple question for Gemini AI by entering your question in the prompt memo field and press the button _Ask Gemini AI_. The answer is output in various formats. On the one hand, the resulting JSON object from the Gemini AI web service is displayed in the _Raw JSON Result_ tab. 
 In the _meta data_ tab, all meta information is extracted from the result. The processed prompt tokens and the number of tokens of the result are listed in the section _Usage_. The result state and the finish reason are displayed here. Safety ratings of the generated code are also output here.
 The tab _Markdown formated result_ shows the created text which is extracted from the JSON object and is available in markdown format.
 The tab _HTML formated result_ contains a web browser where the markdown text has been converted to HTML. FB4D uses for this purpose the submodule delphi-markdown from the Australian Delphi developer Grahame Grieve.
+
+The button _Calc Token of Prompt_ allows to calculate the cost of the prompt of the question. The cost of the output can only be limited by the model parameter _Max Output Token_.
