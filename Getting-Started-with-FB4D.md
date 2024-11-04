@@ -276,11 +276,14 @@ Then select the desired image processing functions under Feature. Press "Annotat
 
 ## First steps with _Gemini AI_
 
-On the Gemini AI tab, you must first insert the Gemini AI API key, which you get from the Google AI Studio.
-Follow this link [Google AI Studio](https://aistudio.google.com/) and press the button Get API key.
+On the Gemini AI tab, the first step is to enter your private _Gemini AI API_ key within the Gemini Configuration. You will receive this API key after logging in to Google AI Studio. This key will save the _Demo App_ unencrypted in a local inifile and insert it again the next time it is started.
+Follow this link to open the [Google AI Studio](https://aistudio.google.com/) and press the button Get API key.
 
-**Hint**: For windows platform you need to install the WebView2 SDK to enable TWebBrowser for Edge. This is required to display PDF and 
-for modern HTML notation in the result, e.g. to view SVG vector drawings.
+**Hint**: For windows platform you need to install the WebView2 SDK to enable _Edge_ in the _TWebBrowser_ instead of _IE_. This is required to display PDF as a document file and for modern HTML notation in the result, e.g. to view SVG vector drawings.
 
-![The step with Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
+![Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
 
+Start with a simple question for Gemini AI. The answer is output in various formats. On the one hand, the resulting JSON object from the Gemini AI web service is displayed in the _Raw JSON Result_ tab. 
+In the _meta data_ tab, all meta information is extracted from the result. The processed prompt tokens and the number of tokens of the result are listed in the section _Usage_. The result state and the finish reason are displayed here. Safety ratings of the generated code are also output here.
+The tab _Markdown formated result_ shows the created text which is extracted from the JSON object and is available in markdown format.
+The tab _HTML formated result_ contains a web browser where the markdown text has been converted to HTML. FB4D uses for this purpose the submodule delphi-markdown from the Australian Delphi developer Grahame Grieve.
