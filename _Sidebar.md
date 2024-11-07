@@ -42,5 +42,6 @@
 * [Interface _GeminiAI_](FB4D-Reference-IGeminiAI)
 * [Interface _IGeminiAIResponse_](FB4D-Reference-IGeminiAIResponse)
 * [Interface _IGeminiAIRequest_](FB4D-Reference-IGeminiAIRequest)
+* [Interface _IGeminiSchema_](FB4D-Reference-IGeminiSchema)
 
 [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
