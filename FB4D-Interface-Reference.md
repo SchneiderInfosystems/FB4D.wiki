@@ -162,6 +162,8 @@ the _IGeminiAIRequest_ interface is used.
 
 [Interface _IGeminiAIRequest_](FB4D-Reference-IGeminiAIRequest)
 
+[Interface _IGeminiSchema_](FB4D-Reference-IGeminiSchema)
+
 ## Interfaces for access the Firebase REST API 
 
 The following two interfaces are normally used internally in the library only.
