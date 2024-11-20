@@ -2,11 +2,57 @@
 
 This interface provides machine-generated text capabilities based on the _Gemini AI API_. Questions can be posted to the AI and, if required, accompanied by images, documents, video or audio to which the questions relate. 
 
+In order to create an interface _IGeminiAI_ use this method from the unit `FB4D.GeminiAI`.
+
+```
+constructor TGeminiAI.Create(const ApiKey: string; const Model: string = cGeminiAIDefaultModel);
+```
+
+If you work always with the same model you can takeover the model name already here. Otherwise you can set the model name later too.
+
+#### Fetch list of models and model details
+
+The interface method `IGeminiAI.FetchListOfModelsSynchronous(ModelNames: TStrings)` gets the list of model names from Gemini AI and fills it into string list ModelNames. The caller has to create and free the string list. As side effect the returned details will be stored in the class for faster access.
+
+```
+procedure IGeminiAI.FetchListOfModelsSynchronous(ModelNames: TStrings);
+```
+
+The following method allows to get the details of a model:
+
+```
+function FetchModelDetailsSynchronous(const ModelName: string): TGeminiModelDetails;
+
+type
+  TGeminiModelDetails = record
+    ModelFullName: string;
+    BaseModelId: string;
+    Version: string;
+    DisplayName: string;
+    Description: string;
+    InputTokenLimit: integer;
+    OutputTokenLimit: integer;
+    SupportedGenerationMethods: array of string;
+    Temperature: double;
+    MaxTemperature: double;
+    TopP: double;
+    TopK: integer;
+  end;
+```
+
+The following method allows to set the model name for all subsequent request after get the interface _IGeminiAI_. You can also use this function to change between several models while life time of _IGeminiAI_.
+
+```
+procedure IGeminiAI.SetModel(const ModelName: string);
+```
+
 #### GenerateContentByPrompt
 
-The Interface method `IGeminiAI.GenerateContentByPromptSynchronous` generates text content as a response based on the provided simple text prompt containing the question. Use this blocking function not in the main thread of a GUI application but in threads, services or console applications. The function returns the [IGeminiAIResponse](FB4D-Reference-IGeminiAIResponse) interface that represents the AI's response.
+The interface method `IGeminiAI.GenerateContentByPromptSynchronous` generates text content as a response based on the provided simple text prompt containing the question. Use this blocking function not in the main thread of a GUI application but in threads, services or console applications. The function returns the [IGeminiAIResponse](FB4D-Reference-IGeminiAIResponse) interface that represents the AI's response.
 
-`function GenerateContentByPromptSynchronous(const Prompt: string): IGeminiAIResponse`
+```
+function GenerateContentByPromptSynchronous(const Prompt: string): IGeminiAIResponse
+```
 
 The Interface method `IGeminiAI.GenerateContentbyPrompt` is the asynchronous and non-blocking variant of the above method and can be safely used in GUI applications within the mainform thread. The response is returned with a delay by the callback method OnResponse. For this purpose, firstly write a method `OnGeminiGenContent` with the following signature in your form class:
 ```
