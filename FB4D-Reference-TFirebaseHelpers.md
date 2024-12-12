@@ -96,6 +96,15 @@ Checks whether the entered e-mail contains a valid address format without checki
 
     class function TFirebaseHelpers.IsEMailAdress(const EMail: string): boolean;
 
+Firebase _Authentication_ service offers an optional and configurable password policy. This can be found in the Firebase Console under _Authentication_ in the _Settings_ tab under _Password Policy_. The following function enables a application-side check analogous to the settings in the console.
+
+    type
+      TPasswordPolicyItem = (RequireUpperCase, RequireLowerCase, RequireSpecialChar, RequireNumericChar);
+      TPasswordPolicy = set of TPasswordPolicyItem;
+
+    class function IsPasswordPolicyFulfilled(const Password: string; Policy: TPasswordPolicy = [];
+      MinPasswordLength: integer = 6; MaxPasswordLength: integer = 4096): boolean;
+
 #### Application
 
 Depending on the platform, Log enables the output of debug information to the console or DebugView for Windows. This function is used both within the library and can also be used in the application.
