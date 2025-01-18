@@ -295,3 +295,5 @@ The button _Next Question in Chat_ allows to send the last question and answer p
 The _Calc Token of Prompt_ button allows you to calculate the cost of the currently entered question. The _Calc Token of Chat_ button calculates the token of the entire request including all answers and questions within the chat history. The cost of the output can only be limited by the model parameter _Max Output Token_.
 
 In _Gemini Configuration_, you can specify alternative model parameters to influence the output of the Gemini AI if required. _Safty settings_ can be used to specify own security requirements when making a request in the AI.
+
+This 47 minute video [Integrate Gemini AI into Delphi Apps](https://www.youtube.com/watch?v=ExtnRxLjD70), which was broadcasted in the Embarcadero Webinar Series on January 14th 2025, gives a good introduction to Gemini AI with FB4D. There are also many ideas of what can be done with NLP in a Delphi business application.
