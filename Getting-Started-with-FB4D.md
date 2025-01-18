@@ -11,7 +11,7 @@ https://firebase.google.com/docs.
 
 Before you can use this library, you need your _Firebase_ project. For this purpose create a test project in the _Firebase Console_ at
 https://console.firebase.google.com.
-For a quick overview to create your first _Firebase_ project, check also this [video](https://youtu.be/wAg-CIEhvvE).
+For a quick overview to create your first _Firebase_ project, check also this [video](https://www.youtube.com/watch?v=7JsT_63uIUc).
 
 For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
 #### Hint 
