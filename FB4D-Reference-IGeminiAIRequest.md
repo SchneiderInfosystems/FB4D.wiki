@@ -12,7 +12,7 @@ For command prompt that referes to a media file (document, picture, video, audio
 ```
   function PromptWithMediaData(const PromptText, MimeType: string; MediaStream: TStream): IGeminiAIRequest;
 ```
-For application based on Firemonkey or on FGX framework, you can simply use for images the following method which extracts the mime type automatically from the media stream. Keep in mind, this is working for images only. PDF, Video and audio need to constructed with the above method.
+For application based on Firemonkey or on FGX framework when using Delphi 11 and higher, you can simply use for images the following method which extracts the mime type automatically from the media stream. Keep in mind, this is working for images only. PDF, Video and audio need to constructed with the above method.
 ```
   function PromptWithImgData(const PromptText: string; ImgStream: TStream): IGeminiAIRequest;
 ```
