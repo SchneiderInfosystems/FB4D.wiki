@@ -22,19 +22,16 @@ This constructor supports fluent interface design. You can pass a previously cre
 
 #### OrderBy and Filter for equal condition
 
-    function AddOrderByAndEqualTo(const FieldName,
-      FilterValue: string): TQueryParams; overload;
-    function AddOrderByAndEqualTo(const FieldName: string;
-      FilterValue: integer): TQueryParams; overload;
-    function AddOrderByAndEqualTo(const FieldName: string;
-      FilterValue: extended): TQueryParams; overload;
+    function AddOrderByAndEqualTo(const FieldName, FilterValue: string): TQueryParams; overload;
+    function AddOrderByAndEqualTo(const FieldName: string; FilterValue: integer): TQueryParams; overload;
+    function AddOrderByAndEqualTo(const FieldName: string; FilterValue: extended): TQueryParams; overload;
 
 #### Paging support 
 
     function AddPageSize(PageSize: integer): TQueryParams;
     function AddPageToken(const PageToken: string): TQueryParams;
 
-#### OrderBy and limit from Start to End
+#### OrderBy and limit from Start to End (for integer / number field only)
  
     function AddOrderByAndStartAt(const FieldName: string; StartValue: integer): TQueryParams;
     function AddOrderByAndEndAt(const FieldName: string; EndValue: integer): TQueryParams;
