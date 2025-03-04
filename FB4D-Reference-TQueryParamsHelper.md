@@ -31,16 +31,27 @@ This constructor supports fluent interface design. You can pass a previously cre
     function AddPageSize(PageSize: integer): TQueryParams;
     function AddPageToken(const PageToken: string): TQueryParams;
 
-#### OrderBy and limit from Start to End (for integer and extended)
+#### OrderBy and limit from Start 
  
-    function AddOrderByAndStartAt(const FieldName: string; StartValue: integer/extended): TQueryParams;
-    function AddOrderByAndEndAt(const FieldName: string; EndValue: integer/extended): TQueryParams;
-    function AddOrderByAndStartEndAt(const FieldName: string; StartValue, EndValue: integer/extended): TQueryParams;
+    function AddOrderByAndStartAt(const FieldName: string; StartValue: string): TQueryParams; overload;
+    function AddOrderByAndStartAt(const FieldName: string; StartValue: integer): TQueryParams; overload;
+    function AddOrderByAndStartAt(const FieldName: string; StartValue: extended): TQueryParams; overload;
+
+#### OrderBy and limit to End
+
+    function AddOrderByAndEndAt(const FieldName: string; EndValue: string): TQueryParams; overload;
+    function AddOrderByAndEndAt(const FieldName: string; EndValue: integer): TQueryParams; overload;
+    function AddOrderByAndEndAt(const FieldName: string; EndValue: extended): TQueryParams; overload;
+
+#### OrderBy and limit from Start to End
+
+    function AddOrderByAndStartEndAt(const FieldName: string; StartValue, EndValue: string): TQueryParams; overload;
+    function AddOrderByAndStartEndAt(const FieldName: string; StartValue, EndValue: integer): TQueryParams; overload;
+    function AddOrderByAndStartEndAt(const FieldName: string; StartValue, EndValue: extended): TQueryParams; overload;
 
 #### Reference to a Read Transaction (Firestore only)
 
-    function AddTransaction(
-      Transaction: TFirestoreReadTransaction): TQueryParams;
+    function AddTransaction(Transaction: TFirestoreReadTransaction): TQueryParams;
 
 #### Examples 
 
