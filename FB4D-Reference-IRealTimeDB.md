@@ -80,6 +80,7 @@ allows to retrieve just the second node:
 ```
 
 The _TQueryParams_ helper class offers this method for 3 different filter value types: string, integer and float.
+[For more filtering and sort functions check class TQueryParamsHelper](https://github.com/SchneiderInfosystems/FB4D/wiki/FB4D-Reference-TQueryParamsHelper#class-helper-tqueryparamshelper)
   
 #### Write a JSON Node
 
