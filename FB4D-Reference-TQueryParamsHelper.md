@@ -34,6 +34,12 @@ This constructor supports fluent interface design. You can pass a previously cre
     function AddPageSize(PageSize: integer): TQueryParams;
     function AddPageToken(const PageToken: string): TQueryParams;
 
+#### OrderBy and limit from Start to End
+ 
+    function AddOrderByAndStartAt(const FieldName: string; StartValue: integer): TQueryParams;
+    function AddOrderByAndEndAt(const FieldName: string; EndValue: integer): TQueryParams;
+    function AddOrderByAndStartEndAt(const FieldName: string; StartValue, EndValue: integer): TQueryParams;
+
 #### Reference to a Read Transaction (Firestore only)
 
     function AddTransaction(
