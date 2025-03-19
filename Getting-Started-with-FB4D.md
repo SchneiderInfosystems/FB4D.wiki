@@ -46,6 +46,10 @@ $ cd FB4D
 $ git submodule update --init --recursive
 ```
 
+When using TortoiseGit, only the Recursive flag needs to be set so that the submodules are also cloned at the same time.
+
+![Git clone by TortoiseGit](https://github.com/SchneiderInfosystems/FB4D/wiki/GitCloneByTortoiseGit.png)
+
 For a quick overview of starting with the _FB4D_, check also this [video _Clone FB4D from GitHub_](https://www.youtube.com/watch?v=atOf_2z7s2w).
 
 ## Build the Application DemoFB4B.exe
