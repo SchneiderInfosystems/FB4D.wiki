@@ -14,6 +14,7 @@ https://console.firebase.google.com.
 For a quick overview to create your first _Firebase_ project, check also this [video](https://www.youtube.com/watch?v=7JsT_63uIUc).
 
 For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
+
 #### Hint 
 If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
 
@@ -81,12 +82,28 @@ The _OpenSSL_ is preinstalled and can by used from _FB4D_ without additional act
 #### iOS32/64 Platform
 The library files _libcrypto.a_ and _libssl.a_ must be deployed within the package and will be statically linked from _Indy_.
 
-### Start the Application and Register your first User
+### Start the Application 
 
-You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
+Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
+
+For this purpose start the application and press in the tool bar on _Open Firebase Console_ [1] in order to create a new Firebase project or to open an existing. 
+
+![Toolbar in the demo app](https://github.com/SchneiderInfosystems/FB4D/wiki/ToolbarDemoApp.png)
+
+Copy the _project ID_ from the _Firebase Console_ and press in the demo app on _Firebase Project Settings_ [2] to access the edit fields of the project settings. Paste the value into the corresponding edit field and repeat this step for the Web API key in the same way.
+
+![Project Settings in expanded tool bar](https://github.com/SchneiderInfosystems/FB4D/wiki/ToolbarExpandedDemoApp.png)
+
+After entering the project settings, you can collapse the toolbar again by clicking a second time on the Firebase Project Settings [3] and select a service area in the control tab below. By clicking [4] you can quickly switch to the Firebase Console for this service. Click on 4 to display this wiki in the browser.
+
+### Register your first User
+
+You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. 
 Afterward, enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As a result, you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
 
 It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see the newly created user in the table _Authentication/Users_ after pressing the reload button.
+
+We will look at the other functions of _Authentication_ later. In particular, the use of login via _Google Account_ still requires more preparation.
 
 ### Second run of the Application ###
 
