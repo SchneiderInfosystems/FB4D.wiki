@@ -8,6 +8,8 @@
 [Firestore Chat Sample Applications](Firestore-Chat-Application)\
 [PhotoBox demonstrates Firestore, Storage, VisionML](Firestore-Photobox-Application)
 
+[Sponsorship and Support Request](Sponsorships-and-Support-Request-for-FB4D)
+
 [**Interface Reference**](FB4D-Interface-Reference)\
 [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)\
 [Helper Classes](FB4D-Interface-Reference#helper-classes)\
