@@ -69,13 +69,14 @@ function CheckAndRefreshTokenSynchronous(IgnoreExpiryCheck: boolean = false): bo
 ```
 To simplify the asynchronous method call, the check function has been omitted here. For the previous expiration check, you can call the getter function _NeedTokenRefresh_. It compares the expiration time of the token with the current time of the Firebase server. If the optional flag `IgnoreExpiryCheck` will be set to true the token will be refreshed nevertheless if the token was not expired before.
 
-The functions _RefreshToken_ renew the token as needed. The first function renews a token from the previous sign-in or sign-up action. The second function allows starting your application with _LastRefreshToken_ from your last application run. This enables automatic login to be integrated into your application. To store the _LastRefreshToken_ is much safer than to store a secret user password. For higher security, this refresh token should be stored encrypted.
+The functions _RefreshToken_ renew the token as needed. The first function renews a token from the previous sign-in or sign-up action. The second function allows starting your application with _LastRefreshToken_ from your last application run. This enables automatic login to be integrated into your application. To store the _LastRefreshToken_ is much safer than to store a secret user password. The functions _GetRefreshToken_ will be called typically at the end of the application to store the refresh token in case where auto logon is desired. For higher security, this refresh token should be stored encrypted. 
 
 ```
 procedure RefreshToken(OnTokenRefresh: TOnTokenRefresh;
   OnError: TOnRequestError); overload;
 procedure RefreshToken(const LastRefreshToken: string;
   OnTokenRefresh: TOnTokenRefresh; OnError: TOnRequestError); overload;
+function GetRefreshToken: string;
 ```
 
 The REST API  of the _Firebase Authentication Service_ does not provide logoff functionality. Therefore, the next method sets the internal class states to "logged out" only.

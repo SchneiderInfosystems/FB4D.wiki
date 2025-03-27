@@ -20,10 +20,11 @@ If the **Web API Key** is not yet available in the project settings, an authenti
 ### Setup Authentication Methods
 
 To allow users to access the _Firebase_ cloud database, you have to set up the authentication methods.
-For this purpose set up in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers only:
+For this purpose set up in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers:
 
 * Email/Password
 * Anonymous
+* Google Account
 
 For the first tests in the next chapter enable at least the Email/Password provider in the _Firebase Console_. 
 
@@ -46,6 +47,10 @@ $ cd FB4D
 $ git submodule update --init --recursive
 ```
 
+When using TortoiseGit, only the Recursive flag needs to be set so that the submodules are also cloned at the same time.
+
+![Git clone by TortoiseGit](https://github.com/SchneiderInfosystems/FB4D/wiki/GitCloneByTortoiseGit.png)
+
 For a quick overview of starting with the _FB4D_, check also this [video _Clone FB4D from GitHub_](https://www.youtube.com/watch?v=atOf_2z7s2w).
 
 ## Build the Application DemoFB4B.exe
@@ -54,16 +59,17 @@ Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As a default
 
 ### Install OpenSSL
 
-The FB4D library uses the JOSE sub-library for JWT token analysis. You do not need to use this option as long you do not need to evaluate the content of the Firebase Authorisation Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch _TOKENJWT_. When the method _ITokenJWT.VerifySignature_ is called, the _OpenSSL_ crypto library will be loaded for asymmetrical decryption for the token verification. For the installation of _OpenSSL_ you have to consider the platform-specific installation. The following chapters contain information in addition to the official Delphi wiki: http://docwiki.embarcadero.com/RADStudio/Tokyo/en/OpenSSL.
+The FB4D library uses the JOSE sub-library for JWT token analysis. You do not need to use this option as long you do not need to evaluate the content of the Firebase Authorisation Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch _TOKENJWT_. When the method _ITokenJWT.VerifySignature_ is called, the _OpenSSL_ crypto library will be loaded for asymmetrical decryption for the token verification. For the installation of _OpenSSL_ you have to consider the platform-specific installation. The following chapters contain information in addition to the official Delphi wiki: [Embarcadero Doc Wiki](https://docwiki.embarcadero.com/RADStudio/Athens/en/OpenSSL).
 
 #### Win32 Platform
-If you do not have installed the _OpenSSL_ library on your development PC, you need to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ https://github.com/IndySockets/OpenSSL-Binaries for _Win32_. Before you can start the application the first time, add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_ or _Release_.
+If you do not have installed the _OpenSSL_ library on your development PC, you need to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries) for _Win32_. Before you can start the application the first time, add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_ or _Release_.
 
 #### Win64 Platform
-You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from https://github.com/IndySockets/OpenSSL-Binaries. Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
+You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries). Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
 
 #### MacOS64 Platform
-Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
+Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS) but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
+I am pleased to help you with this complicated process. Contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
 
 #### Linux64 Platform
 Depending on the based Linux System, you need to build the _OpenSSL_ library file libcrpto.so and libssl.so in version 1.0.2 by yourself. I recommend also to deploy this library within the application package.
@@ -296,4 +302,8 @@ The _Calc Token of Prompt_ button allows you to calculate the cost of the curren
 
 In _Gemini Configuration_, you can specify alternative model parameters to influence the output of the Gemini AI if required. _Safty settings_ can be used to specify own security requirements when making a request in the AI.
 
-This 47 minute video [Integrate Gemini AI into Delphi Apps](https://www.youtube.com/watch?v=ExtnRxLjD70), which was broadcasted in the Embarcadero Webinar Series on January 14th 2025, gives a good introduction to Gemini AI with FB4D. There are also many ideas of what can be done with NLP in a Delphi business application.
+This 47 minute video [Integrate Gemini AI into Delphi Apps](https://www.youtube.com/watch?v=ExtnRxLjD70), which was broadcasted in the Embarcadero Webinar Series on January 14th 2025, gives a good introduction to Gemini AI with FB4D. There are also many ideas of what can be done with NLP in a Delphi business application. 
+
+If 47 minutes is too long for now, check this short video [Gemini AI and the PostIt Story](https://youtube.com/shorts/KEEV_IHYfdE) ...
+
+... and don't forget to rate the video if it has helpful for you 😉!

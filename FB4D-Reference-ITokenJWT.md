@@ -11,6 +11,28 @@ Because the deployment of the _OpenSSL_ library files is on some platforms a lit
 
 The next two functions return the header and the claim part of the _JWTToken_:
 ```
-function GetHeader: TJWTHeader
-function GetClaims: TJWTClaims
+function GetHeader: TJWTHeader;
+property Header: TJWTHeader read GetHeader;
+
+function GetClaims: TJWTClaims;
+property Claims: TJWTClaims read GetClaims;
+```
+
+For display the content of claims the following four methods or its corresponding property are prepared to use.
+```
+function GetNoOfClaims: integer;
+property NoOfClaims: integer read GetNoOfClaims;
+```
+This function get the number of claims while the next function returns the name of a claim. Ensure that the Index is between 0 and NoOfClaims - 1.
+```
+function GetClaimName(Index: integer): string;
+property ClaimName[Index: integer]: string read GetClaimName;
+```
+The next value returns the value of a claim. Thereby the first method returns the value as a JSON value while the second method converts the content to a string field, where eg. nested JSON objects will be returned as JSON objects.
+```
+function GetClaimValue(Index: integer): TJSONValue;
+property ClaimValue[Index: integer]: TJSONValue read GetClaimValue;
+
+function GetClaimValueAsStr(Index: integer): string;
+property ClaimValueAsStr[Index: integer]: string read GetClaimValueAsStr;
 ```
