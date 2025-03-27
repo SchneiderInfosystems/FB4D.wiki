@@ -59,17 +59,17 @@ Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As a default
 
 ### Install OpenSSL
 
-The FB4D library uses the JOSE sub-library for JWT token analysis. You do not need to use this option as long you do not need to evaluate the content of the Firebase Authorisation Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch _TOKENJWT_. When the method _ITokenJWT.VerifySignature_ is called, the _OpenSSL_ crypto library will be loaded for asymmetrical decryption for the token verification. For the installation of _OpenSSL_ you have to consider the platform-specific installation. The following chapters contain information in addition to the official Delphi wiki: [Emabrcadero Doc Wiki](https://docwiki.embarcadero.com/RADStudio/Athens/en/OpenSSL).
+The FB4D library uses the JOSE sub-library for JWT token analysis. You do not need to use this option as long you do not need to evaluate the content of the Firebase Authorisation Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch _TOKENJWT_. When the method _ITokenJWT.VerifySignature_ is called, the _OpenSSL_ crypto library will be loaded for asymmetrical decryption for the token verification. For the installation of _OpenSSL_ you have to consider the platform-specific installation. The following chapters contain information in addition to the official Delphi wiki: [Embarcadero Doc Wiki](https://docwiki.embarcadero.com/RADStudio/Athens/en/OpenSSL).
 
 #### Win32 Platform
-If you do not have installed the _OpenSSL_ library on your development PC, you need to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ https://github.com/IndySockets/OpenSSL-Binaries for _Win32_. Before you can start the application the first time, add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_ or _Release_.
+If you do not have installed the _OpenSSL_ library on your development PC, you need to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries) for _Win32_. Before you can start the application the first time, add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_ or _Release_.
 
 #### Win64 Platform
-You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from https://github.com/IndySockets/OpenSSL-Binaries. Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
+You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries). Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
 
 #### MacOS64 Platform
-Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
-We are pleased to help you with this complicated process. Contact us via our [support page](./Sponsorships-and-Support-Request-for-FB4D).
+Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS) but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
+I am pleased to help you with this complicated process. Contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
 
 #### Linux64 Platform
 Depending on the based Linux System, you need to build the _OpenSSL_ library file libcrpto.so and libssl.so in version 1.0.2 by yourself. I recommend also to deploy this library within the application package.
