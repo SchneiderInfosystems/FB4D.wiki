@@ -25,6 +25,7 @@ For this purpose set up in the _Firebase Console_ in the area of _Authentication
 * Email/Password
 * Anonymous
 
+
 For the first tests in the next chapter enable at least the Email/Password provider in the _Firebase Console_. 
 
 #### Hint 
