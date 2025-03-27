@@ -18,5 +18,6 @@
     * [Vision ML](FB4D-Interface-Reference#interface-for-visionml)
     * [Gemini AI](FB4D-Interface-Reference#interface-for-gemini-ai)
     * [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
+9. [Sponsorships and Support Request for FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/Sponsorships-and-Support-Request-for-FB4D)
 
 ![Logo FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/logoFB4D.png)
