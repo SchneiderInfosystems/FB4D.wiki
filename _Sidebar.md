@@ -2,6 +2,7 @@
 [Getting Started](Getting-Started-with-FB4D)\
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
+[Authentication by Google Account](Authentication-by-Google-Account)\
 [GUI Pattern Self-Registration](Self-Registration-Workflow)
 ### Sample Applications 
 [RT-DB Sample Applications](RT-DB-Sample-Applications)\
