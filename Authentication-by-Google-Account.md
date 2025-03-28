@@ -65,5 +65,6 @@ If the Firebase token needs to be renewed after one hour of operation, authoriza
 #### Hint to the final authorization view in the browser.
 
 At this point, I've taken the liberty of pointing out the FB4D library. Clicking on the logo will take you to this project's sponsorship page. I'm happy to remove this subtle advertisement for your commercial project. Please read the details on the [sponsorship page](Sponsorships-and-Support-Request-for-FB4D).
-
+The last point below _Sponsorship Benefits_ explains the conditions.
+I count on your understanding that such an extensive library cannot be further developed without your support.
 
