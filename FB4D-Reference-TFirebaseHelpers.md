@@ -37,6 +37,8 @@ For this purpose there are 3 different 64-character sets available.
     type TCharBaseSet = (BASE64, ID64, IDPUSH64);
     class function CryptoRandom64(NoOfChars: integer; CharBaseSet: TCharBaseSet): string;
 
+**Hint for Windows OS**: When using this function within a console or service application ensure that `CoInitialize `is called before starting this function.
+
 #### Auto ID 
 
 To create an ID on the client side, the CreateAutoID function can be called up. There are different types of IDs for the two databases RTDB (FBID, PUSHID) and Firestore (FSID, FSPUSHID) and different purposes with and without TimeStamp integration. TimeStamp based IDs allow alphabetical sorting according to the most recent ID. 
