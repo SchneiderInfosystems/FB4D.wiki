@@ -37,7 +37,7 @@ For this purpose there are 3 different 64-character sets available.
     type TCharBaseSet = (BASE64, ID64, IDPUSH64);
     class function CryptoRandom64(NoOfChars: integer; CharBaseSet: TCharBaseSet): string;
 
-**Hint for Windows OS**: When using this function within a console or service application ensure that `CoInitialize `is called before starting this function.
+**Hint for Windows OS**: When using this function within a console or service application ensure that `CoInitialize` is called before starting this function.
 
 #### Auto ID 
 
