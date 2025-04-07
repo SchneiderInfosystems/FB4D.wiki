@@ -6,6 +6,8 @@ This interface provides all functions for accessing the _Firebase Authentication
 constructor TFirebaseAuthentication.Create(const ApiKey: string);
 ```
 
+#### Sign-In with Email and Password
+
 The function _SignUpWithEMailAndPasswords_ let's do the self-registering of the users with an email address and a personal password. In case of success, the method returns an object for the interface [_IFirebaseUser_](FB4D-Reference-IFirebaseUser). If a new user cannot be registered the synchronous call throws an exception of the class _EFirebaseAuthentication_ or _EFirebaseUser_.
 
 ```
@@ -24,6 +26,7 @@ If the user has lost their password, they can request an email from the Firebase
 ```
 procedure SendPasswordResetEMailSynchronous(const Email: string);
 ```
+#### Anonymous Sign-In
 
 For non-security-sensitive applications, an anonymous login by the following method can also be used.
 ```
@@ -35,7 +38,49 @@ The following function allows converting an anonymous user account into a persis
 ```
 function LinkWithEMailAndPasswordSynchronous(const EMail, Password: string): IFirebaseUser;
 ```
-Therefore the user ID is retained and all user data collected during the anonymous login remains connected to the new persistent user account. After executing this command, you must first re-login with the new credentials because you need a new token for accessing firebase.
+Therefore, the user ID will be retained and all user data collected during the anonymous login will remain associated with the new permanent user account. After executing this command, you must first log in again with the new credentials, as you will need a new token to access Firebase.
+
+#### Sign in with an existing Google account
+
+Before you can use this function, you need to prepare your Firebase project and understand the workflow. 
+[Read this introduction first.](Authentication-by-Google-Account)
+
+The _ClientID_ and the _Client Secret_ are required for the OAuth2 login. The following function is used to transfer these values to the service class.
+
+```
+procedure SetGoogleAuth2(const ClientID, ClientSecret: string);
+```
+
+The following function solves the complex process for authentication with a Google account. This function is only available as an asynchronous function and can therefore not be used in a console application or a background service, as it requires a user interaction within a defined time. 
+
+With the optional GMail address, you can specify which Google account is preferred in situations where a demanding user uses several Google accounts in parallel on the system. The callback functions are identical to the other sign-in functions.
+
+```
+procedure SignInWithGoogleAccount(OnUserResponse: TOnUserResponse; OnError: TOnRequestError;
+  const OptionalGMailAdr: string = '');
+```
+
+The following function can be used to read the redirection URI after the above call. Normally, however, this address is not displayed to the user, but is only useful for debugging.
+
+```
+function GetOAuthRedirectionEndpoint: string;
+```
+
+In order to be able to log in again later without having to start the full authentication process via the web browser each time, it is important to save the OAuth refresh token. This value will be retrieven by the following function:
+
+```
+function GetOAuthRefreshToken: string;
+```
+
+The following function makes it possible to log in automatically with the OAuth Refresh Token without a new authentication process. If the OAuth refresh token has expired, this is reported with a corresponding message in OnError. 
+
+```
+procedure ReSignInWithGoogleAccount(const LastOAuthRefreshToken: string;
+  OnUserResponse: TOnUserResponse; OnError: TOnRequestError);
+```
+Because of IT security reasons, there is no function that can be used to check in advance whether the OAuth refresh token is still valid. The Google Auth Service also does not specify an official expiry time, but the expiry of tokens depends on many conditions. How long has it been since the last login? Has the user explicitly revoked the token?  
+
+#### General Service Functions of Firebase Authentication
 
 To check whether an email address is already registered, the method _FetchProvidersForEMail_ can be used. It returns true if the email is already registered. Furthermore, the string list contains the provider names of the applied authentication methods. When using this function, ensure that the email enumeration protection of Firebase Authentication Serivce is disabled (For more information see [Deactivate EMail Enumeration Protection](https://github.com/SchneiderInfosystems/FB4D/wiki/Self-Registration-Workflow#disable-the-email-enumeration-protection-within-the-firebase-console-before-using-this-workflow)).
 

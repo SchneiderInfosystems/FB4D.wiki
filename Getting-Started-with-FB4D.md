@@ -14,17 +14,22 @@ https://console.firebase.google.com.
 For a quick overview to create your first _Firebase_ project, check also this [video](https://www.youtube.com/watch?v=7JsT_63uIUc).
 
 For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
+
 #### Hint 
 If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
 
 ### Setup Authentication Methods
 
-To allow users to access the _Firebase_ cloud database, you have to set up the authentication methods.
-For this purpose set up in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers:
+To allow users to access the _Firebase_ cloud database securely, you must first set up the authentication methods.
+To do this, set up in the _Firebase Console_ in the area of _Authentication_ the _Sign-in method_. The current version of the library *FB4D* supports the following sign-in providers:
 
 * Email/Password
 * Anonymous
 * Google Account
+
+Before you can use the _Firebase Authentication Service_, you must activate one or more the following authentication providers in the _Firebase Console_:
+
+![Firebase Console](https://github.com/SchneiderInfosystems/FB4D/wiki/FBConsole_AuthProviders.png)
 
 For the first tests in the next chapter enable at least the Email/Password provider in the _Firebase Console_. 
 
@@ -55,7 +60,7 @@ For a quick overview of starting with the _FB4D_, check also this [video _Clone 
 
 ## Build the Application DemoFB4B.exe
 
-Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As a default, the project will be built as a _Windows 32_ application in the _Debug_ configuration. 
+Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As a default, the project will be built as a _Windows 64_ application in the _Debug_ configuration. 
 
 ### Install OpenSSL
 
@@ -68,8 +73,7 @@ If you do not have installed the _OpenSSL_ library on your development PC, you n
 You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries). Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
 
 #### MacOS64 Platform
-Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS) but you need to remove the versions number before adding the files into the deployment list. Unfortunately, you must also sign the embedded dynlibs before adding it to the deployment list.
-I am pleased to help you with this complicated process. Contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
+Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS) but you need to remove the versions number before adding the files into the deployment list of the Delphi project. Unfortunately, you must also provide the embedded dynlibs with a code signature before you can add them to the deployment list. I am pleased to help you with this complicated process which requires XCode with your Apple Developer Certificate. If support needed contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
 
 #### Linux64 Platform
 Depending on the based Linux System, you need to build the _OpenSSL_ library file libcrpto.so and libssl.so in version 1.0.2 by yourself. I recommend also to deploy this library within the application package.
@@ -81,9 +85,23 @@ The _OpenSSL_ is preinstalled and can by used from _FB4D_ without additional act
 #### iOS32/64 Platform
 The library files _libcrypto.a_ and _libssl.a_ must be deployed within the package and will be statically linked from _Indy_.
 
-### Start the Application and Register your first User
+### Start the Application 
 
-You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application from the folder *Samples/Intro*. Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
+Firstly, enter your **Project ID** and the **Web API Key** of your _Firebase_ project in the edit fields at the top bar of the **DemoFB4D** application.
+
+For this purpose start the application and press in the tool bar on _Open Firebase Console_ [1] in order to create a new Firebase project or to open an existing. 
+
+![Toolbar in the demo app](https://github.com/SchneiderInfosystems/FB4D/wiki/ToolbarDemoApp.png)
+
+Copy the _project ID_ from the _Firebase Console_ and press in the demo app on _Firebase Project Settings_ [2] to access the edit fields of the project settings. Paste the value into the corresponding edit field and repeat this step for the Web API key in the same way.
+
+![Project Settings in expanded tool bar](https://github.com/SchneiderInfosystems/FB4D/wiki/ToolbarExpandedDemoApp.png)
+
+After entering the project settings, you can collapse the toolbar again by clicking a second time on the Firebase Project Settings [3] and select a service area in the control tab below. By clicking [4] you can quickly switch to the Firebase Console for this service. Click on 4 to display this wiki in the browser.
+
+### Register your first User
+
+You can either register your first user in the _Firebase Console_ (_Authentication/Users_) or you can do this step within the **DemoFB4D** application. 
 Afterward, enter an email address into the field **User Email Address** and write a new constructed password with a size of at least 6 characters into the field **Password**. The button **Sign-up New User** sends both information via the _REST API_ to the _Firebase Authentication_ interface. As a result, you get the data of the new created _Firebase_ user back. In the field **UID** you get the new created _Firebase User ID_. The **Token** field contains a crypto string of 872 length which expires in an hour after fetching. The memo field in the tab **Information** contains all returned details of the new user. The information in **JWT.Header** and **JWT.Claims** are obtained from the decryption of the **Token**. 
 
 It is recommended to keep the _Firebase Console_ open while you do your first steps because you should see the newly created user in the table _Authentication/Users_ after pressing the reload button.
@@ -98,6 +116,9 @@ The button **User Data** retrieves detailed information of the signed-in user (e
 
 If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can log in without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
 Please note that with the anonymous authentication, the UserID changes every time you log in. That means that the UserID can not be linked to a device for storing persistent data. The idea of ​​Anonymous Authentication is that a user can start the application without entered an email address nevertheless to use the first simple functions of your applications. If the user decides later to remain his entered data for future use your application can offer a function to convert the account to a persistent account with the email of the user and a password. For this purpose, the button **Link EMail/Pwd** allows upgrading the user account after login as anonymous.
+
+We will look at the other functions of _Authentication_ later. In particular, the use of login via _Google Account_ still requires more preparation.
+[See also here.](Authentication-by-Google-Account)
 
 ## The First Steps in the Real-Time Database
 
