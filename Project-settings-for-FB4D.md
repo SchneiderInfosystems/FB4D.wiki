@@ -1,6 +1,6 @@
 # Compiler Conditionals 
 
-There are two compiler conditionals that shall be added into the project settings in the section _Building/Delphi Compiler_ in the row _Conditional defines":
+There are two compiler conditionals that shall be added into the project settings in the section _Building/Delphi Compiler_ in the row _Conditional defines_:
 * **$(FrameworkType)**: Because Delphi has no predefined compiler conditionals to distinguish between the Firemonkey and the VCL framework add the symbol _$(FrameworkType)_ into the conditional defines list of the project settings. This enables the differentiation of the framework within the _FB4D_ library.
 * **TOKENJWT**: When using the optional authentication token analysis for inspecting the token header and claims add the optional define `TOKENJWT` to the project settings. It requires while run time the _OpenSSL_ library DLL beside of the executable and for compile-time the sources of the _JOSE_ sublibrary. Currently, _JOSE_ is not ready for mobile platforms. If this conditional is not set, the functions `TokenJWT`, `ClaimFieldNames` and `ClaimField` of the interface `IFirebaseUser` are not available!
 * **MARKDOWN2HTML**: When want to use the `ResultAsHTML` method from the `IGeminiAIResponse` interface, you must include the optional define `MARKDOWN2HTML` in the list of conditional defines of your project settings.
