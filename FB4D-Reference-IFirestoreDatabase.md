@@ -129,6 +129,112 @@ function TFirestoreDatabase.RunQuerySynchronous(
 ```
 Be aware that the last (lowest) level of the document path must not be written in the _DocumentPath_ because this document name shall be passed in _IStructuredQuery.Collection_. 
 
+### Database Aggregation Queries
+_Supported since FB4D v1.9.2_
+
+Firestore provides the ability to run server-side aggregation queries like `COUNT()`, `SUM()`, and `AVG()` directly on the server without having to transfer the documents to the client. This is especially useful for performing calculations efficiently over large collections.
+
+FB4D supports both synchronous and asynchronous aggregation queries:
+```pascal
+/// Runs an asynchronous aggregation query (result via callback TOnAggregationResult)
+procedure RunAggregationQuery(StructuredQuery: IStructuredQuery; const Aggregations: array of TAggregationField; OnResult: TOnAggregationResult; OnRequestError: TOnRequestError);
+
+/// Runs a synchronous aggregation query and returns an IAggregationResult
+function RunAggregationQuerySynchronous(StructuredQuery: IStructuredQuery; const Aggregations: array of TAggregationField): IAggregationResult;
+```
+#### Defining the Aggregations (`TAggregationField`)
+You define one or more aggregations using the `TAggregationField` record. You can use its class factory functions:
+* `TAggregationField.Count(const Alias: string = ''; CountUpTo: Int64 = 0)`
+* `TAggregationField.Sum(const FieldPath: string; const Alias: string = '')`
+* `TAggregationField.Avg(const FieldPath: string; const Alias: string = '')`
+
+**Firestore limitations:** A single request may contain up to 5 aggregations.
+
+#### Querying the Result (`IAggregationResult`)
+
+The `IAggregationResult` interface provides typed access to the result values returned by Firebase, addressed by their alias name.
+
+```pascal
+IAggregationResult = interface
+  function GetCount(const Alias: string = 'field_1'): Int64;
+  function GetDouble(const Alias: string): double;
+  function GetInt64(const Alias: string): Int64;
+  function HasField(const Alias: string): boolean;
+  function ReadTime: TDateTime;
+  function AliasNames: TArray<string>;
+end;
+```
+> [!TIP]
+> If you omitted the `Alias` string when defining your aggregation, Firestore automatically assigns consecutive aliases like `field_1`, `field_2`, etc.
+
+#### Example: Running a COUNT and SUM
+```pascal
+var
+  Query: IStructuredQuery;
+  AggResult: IAggregationResult;
+begin
+  Query := TStructuredQuery.CreateForCollection('invoices');
+  
+  AggResult := myFirestoreDb.RunAggregationQuerySynchronous(Query, [
+    TAggregationField.Count('total_invoices'),
+    TAggregationField.Sum('price', 'sum_price')
+  ]);
+
+  if Assigned(AggResult) then
+  begin
+    Writeln('Total count: ', AggResult.GetCount('total_invoices'));
+    Writeln('Total sum: ', AggResult.GetDouble('sum_price'):0:2);
+  end;
+end;
+```
+
+### Database Batch Get Queries
+_Supported since FB4D v1.9.2_
+
+Firestore provides the ability to retrieve multiple documents from the database in a single request using the `batchGet` API. This is significantly faster and more efficient than making multiple separate `GET` requests, especially when requesting a known set of documents.
+
+FB4D supports both synchronous and asynchronous `batchGet` requests:
+```pascal
+/// Retrieves multiple documents in a single request asynchronously.
+procedure BatchGet(const DocumentPaths: TRequestResourceParams; OnDocuments: TOnDocuments; OnRequestError: TOnRequestError); overload;
+
+/// Retrieves multiple documents in a single request synchronously.
+function BatchGetSynchronous(const DocumentPaths: TRequestResourceParams): IFirestoreDocuments; overload;
+```
+> [!NOTE]
+> `BatchGet` and `BatchGetSynchronous` are accessible via `IFirestoreDatabase`. 
+
+#### Defining the Document Paths (`TRequestResourceParams`)
+Both functions accept an array of document paths, defined via the `TRequestResourceParams` type (which resolves to `array of TRequestResourceParam`).
+A single `TRequestResourceParam` is simply an array of strings representing the path to a document collections and its ID, for instance: `['users', 'user1']`.
+
+Therefore, the `DocumentPaths` array expects a format like `[['collection1', 'doc1'], ['collection2', 'doc2']]`. FB4D internally resolves these paths to their fully qualified Firestore resource names.
+
+#### Example: Fetching Two Documents using BatchGet
+```pascal
+var
+  DocPaths: TRequestResourceParams;
+  Docs: IFirestoreDocuments;
+  i: Integer;
+begin
+  SetLength(DocPaths, 2);
+  DocPaths[0] := ['users', 'user1'];
+  DocPaths[1] := ['config', 'settings'];
+  
+  // Synchronously fetch both documents
+  Docs := myFirestoreDb.BatchGetSynchronous(DocPaths);
+
+  if Assigned(Docs) then
+  begin
+    Writeln('Retrieved ', Docs.Count, ' documents.');
+    for i := 0 to Docs.Count - 1 do
+      Writeln('Found document: ', Docs.Document(i).DocumentName(False));
+  end;
+end;
+```
+> [!TIP]
+> If a requested document does not exist, Firestore will omit it from the found documents list. Therefore, `Docs.Count` might be less than `Length(DocPaths)` if some documents are missing. FB4D safely ignores the missing ones and only parses the documents that map to the `found` node in the payload.
+
 ### Firestore listener
 
 In order to be able to react to changes in the Firestore, a listener has been introduced for the following monitoring functions:
@@ -220,6 +326,8 @@ function BeginWriteTransaction: IFirestoreWriteTransaction;
 type
   IFirestoreWriteTransaction = interface
     function NumberOfTransactions: cardinal;
+    procedure SetDoc(Document: IFirestoreDocument);
+    procedure CreateDoc(Document: IFirestoreDocument);
     procedure UpdateDoc(Document: IFirestoreDocument);
     procedure PatchDoc(Document: IFirestoreDocument;
       UpdateMask: TStringDynArray);
@@ -231,7 +339,11 @@ type
 
 The `NumberOfTransactions` method returns the number of UpdateDoc, PatchDoc or DeleteDoc calls. 
 
-The `UpdateDoc` method prepares to create a new document or overwrite an existing one. 
+The `SetDoc` method prepares to write a document to the database. It will create a new document if it does not already exist, or completely overwrite all fields if it does. No preconditions are checked.
+
+The `CreateDoc` method prepares to create a strictly new document in the database. Unlike `SetDoc`, this operation includes a precondition ensuring the document does not already exist. If the document already exists, the entire batch write will fail.
+
+The `UpdateDoc` method prepares to update an existing document in the database. Unlike `SetDoc`, this operation includes a precondition ensuring the document must already exist. If the document does not exist, the entire batch write will fail.
 
 The `PatchDoc` method prepares the modification of an existing document by adding or changing existing fields. 
 
