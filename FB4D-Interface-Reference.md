@@ -5,7 +5,7 @@ This document describes all **FB4D** class interfaces locatable in the unit _FB4
 ## Interface for Firebase Configuration and Class Factory
 
 The interface _IFirebaseConfiguration_ provides an easy way to access all other interfaces of _FB4D_. It contains a class factory to store the instances of the interface to authentication, both databases, the storage, the Firebase functions, and the VisionML. 
-```
+```pascal
   IFirebaseConfiguration = interface(IInterface)
     function ProjectID: string;
     function Auth: IFirebaseAuthentication;
@@ -21,25 +21,29 @@ Because all instances are returned as interfaces, Auto Reference Counting (ARC) 
 
 There are two ways to create an instance of the class _TFirebaseConfiguration_: Either you pass all credentials of the firebase project as parameters or you let parse the google-services JSON file to retrieve these parameters at application run time.
 
-    constructor TFirebaseConfiguration.Create(const ApiKey, ProjectID: string;
-      const Bucket: string = ''; const FirebaseURL: string = ''; 
-      const ServerRegion: string = cRegionUSCent1); overload;
-
+```pascal
+constructor TFirebaseConfiguration.Create(const ApiKey, ProjectID: string;
+  const Bucket: string = ''; const FirebaseURL: string = ''; 
+  const ServerRegion: string = cRegionUSCent1); overload;
+```
 If the bucket for the storage is not yet known when the config class is created, for example, because this information is still being requested by the user, the bucket can still be provided with the following method before the first access to the storage takes place. 
 
-    procedure SetBucket(const Bucket: string);
-
+```pascal
+procedure SetBucket(const Bucket: string);
+```
 If the Firebase URL is not yet known when the config class is created, this URL can still be provided with the following method before the first access to the RealTimeDB takes place. 
 
-    procedure SetFirebaseURL(const FirebaseURL: string);
-
+```pascal
+procedure SetFirebaseURL(const FirebaseURL: string);
+```
 Before the first use of functions, you can define the region of the _Firebase Function Server_ in case you do not use servers in Iowa.
 
-    procedure SetServerRegion(const ServerRegion: string);
-
+```pascal
+procedure SetServerRegion(const ServerRegion: string);
+```
 The following server locations are predefined in constants:
 
-```
+```pascal
 const
   cRegionUSCent1 = 'us-central1';             // Iowa
   cRegionUSEast1 = 'us-east1';                // South Carolina
@@ -67,18 +71,19 @@ const
 
 The first constructor requires all secrets of the Firebase project as _ApiKey_ and _ProjectID_ and when using the Storage and the storage _Bucket_ and accessing the Firebase RT-DB the _FirebaseURL_ as parameters.
 
-    constructor Create(const GoogleServicesFile: string); overload;
-
+```pascal
+constructor Create(const GoogleServicesFile: string); overload;
+```
 The second constructor parses the google-services.json file that shall be loaded from the Firebase Console after adding an App to the project settings.
 If you need to configure another server region than the default one (us-central1) for Firebase Function call `SetServerRegion` as this information is unfortunately not in the service file.
 
 The following class function returns the library version number.
-```
+```pascal
 class function TFirebaseConfiguration.GetLibVersionInfo: string;
 ```
 
 The following class function returns the library license information.
-```
+```pascal
 class function TFirebaseConfiguration.GetLibLicenseInfo: string;
 ```
 
