@@ -7,7 +7,7 @@ This interface provides all functions for accessing the _Firestore Database_.
 The interface will be created by the constructor of the class _TFirestoreDatabase_ in the unit _FB4D.Firestore_. The constructor expects as parameters the **Project ID** of the _Firebase Project_ and the instance of the interface _IFirebaseAuthentication_ that is in the state _signed-in_. 
 If you use more than one database in the same project, you must also pass the **DatabaseID**.
 
-```
+```pascal
 var
   Database: IFirestoreDatabase;
 begin
@@ -20,13 +20,13 @@ Alternatively, you can use the class factory _TFirebaseConfiguration.Database_ t
 
 The method _Get_ retrieves one distinct document from a collection when the collection and the document ID are passed in the params array.
 If the document was present in the Firestore collection, the function GetSynchronous returns a document list with one document. If no document was found in the Firestore, nil is returned.
-```
-  function GetSynchronous(Params: TRequestResourceParam; 
-    QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
+```pascal
+function GetSynchronous(Params: TRequestResourceParam; 
+  QueryParams: TDictionary<string, string> = nil): IFirestoreDocuments;
 ```
   The following examples show, how a document with a given document ID can be retrieved by using the asynchronous _Get_ method:
  
-```
+```pascal
 Database.Get(['MyCollection', DocumentID: string], nil, OnDocuments, OnError); 
 
 procedure OnDocuments(const Info: string; Documents: IFirestoreDocuments);
@@ -49,7 +49,7 @@ end;
 
 The _Get_ method can also be used to retrieve all documents from a collection. For this purpose, only the collection name shall be passed within the params array. For collections with more than 20 documents (default page size), the _Get_ method shall be called several times until `IFirestoreDocuments.MorePagesToLoad` is no longer true. Thereby, in the 2nd parameter `TQueryParams` the last `PageToken` must be passed.
 
-```
+```pascal
 var 
   DocsFromLastGet: IFirestoreDocuments; 
 begin
@@ -63,7 +63,7 @@ end;
 ### Create a new Document
 
 The method _CreateDocument_ allows to create of an empty new document for a given document path.
-```
+```pascal
 function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
   QueryParams: TQueryParams = nil): IFirestoreDocument
 ```
@@ -72,14 +72,14 @@ function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
 
 The method _InsertOrUpdateDocument_ allows storing a complete document with a set of fields. In case the document for the given _Document.DocumentPath_ exists already this method overwrites the entire document.
 
-```
+```pascal
 function InsertOrUpdateDocumentSynchronous(Document: IFirestoreDocument;
   QueryParams: TQueryParams = nil): IFirestoreDocument;
 ```
 
 If you want to save a loaded and existing document to a different path, the following overloaded method with the additional parameter _DocumentPath_ is useful.  
 
-```
+```pascal
 procedure InsertOrUpdateDocumentSynchronous(DocumentPath: TRequestResourceParam;
   Document: IFirestoreDocument; QueryParams: TQueryParams;
   OnDocument: TOnDocument; OnRequestError: TOnRequestError); overload;
@@ -89,13 +89,13 @@ procedure InsertOrUpdateDocumentSynchronous(DocumentPath: TRequestResourceParam;
 
 The method _PatchDocument_ allows updating only some fields of a document. For this purpose, the parameter _UpdateMask_ contains the list of fields which shall be overwritten from the given _DocumentPart_. With the empty _Mask_ parameter, the method returns the entire updated document. If a list of fields is defined in the parameter _Mask_ just these fields will be packed into the document that will be returned.
 
-```
+```pascal
 function PatchDocumentSynchronous(DocumentPart: IFirestoreDocument; 
   UpdateMask: TStringDynArray; Mask: TStringDynArray = []): IFirestoreDocument;
 ```
 If you want to patch a loaded and existing document to a different path, the following overloaded method with the additional parameter _DocumentPath_ is useful.  
 
-```
+```pascal
 function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
   DocumentPart: IFirestoreDocument; UpdateMask: TStringDynArray;
   Mask: TStringDynArray = []): IFirestoreDocument; overload;
@@ -105,24 +105,25 @@ function PatchDocumentSynchronous(DocumentPath: TRequestResourceParam;
 
 The method _Delete_ allows deleting a distinct document in a collection.
 
-```
+```pascal
 function DeleteSynchronous(Params: TRequestResourceParam): IFirebaseResponse;
 ```
 The status in the response informs if the deletion was successfully done.
 
-**Hint:** The deprecated version of this method has an additional optional parameter `QuerParams` which had no functional purpose. The previous method is marked as deprecated and will be removed with version 1.3.
+> [!NOTE]
+> The deprecated version of this method has an additional optional parameter `QuerParams` which had no functional purpose. The previous method is marked as deprecated and will be removed with version 1.3.
 
 ### Search for Documents in a Collection by using a Filter Criteria for Fields
 
 The method _IFirestoreDatabase.RunQuery_ allows retrieving data from the _Firestore_ by using a structured query that is comparable to an SQL query statement. As a parameter, an instance to a [structured query](FB4D-Reference-IStructuredQuery) is expected. It returns by [_IFirestoreDocuments_](FB4D-Reference-IFirestoreDocuments) a list of documents that contains usually just one document.
 
-```
+```pascal
 function RunQuerySynchronous(StructuredQuery: IStructuredQuery): 
   IFirestoreDocuments;
 ```
 
 For queries on child collections there is an additional overloaded method available that takes a document path:
-```
+```pascal
 function TFirestoreDatabase.RunQuerySynchronous(
   DocumentPath: TRequestResourceParam;
   StructuredQuery: IStructuredQuery): IFirestoreDocuments; overload;
@@ -249,64 +250,74 @@ The listener can monitor several documents and collections at the same time. To 
 
 The following function monitors a single document. In case of changes in the document, the `OnChanchedDoc` call back method will be called and returns the entire document. In case the observed document was deleted, the `OnDeletedDoc` call back method will be started. You can subscribe to more than one document by a repeated call of `SubscribeDocument`. The function returns the target ID for this subscription. 
 
-    function SubscribeDocument(DocumentPath: TRequestResourceParam;
-      OnChangedDoc: TOnChangedDocument;
-      OnDeletedDoc: TOnDeletedDocument): cardinal;
+```pascal
+function SubscribeDocument(DocumentPath: TRequestResourceParam;
+  OnChangedDoc: TOnChangedDocument;
+  OnDeletedDoc: TOnDeletedDocument): cardinal;
 
-    type
-      TOnChangedDocument = procedure(ChangedDocument: IFirestoreDocument) of object;
-      TOnDeletedDocument = procedure(const DeleteDocumentPath: string;
-        TimeStamp: TDateTime) of object;
+type
+  TOnChangedDocument = procedure(ChangedDocument: IFirestoreDocument) of object;
+  TOnDeletedDocument = procedure(const DeleteDocumentPath: string;
+    TimeStamp: TDateTime) of object;
+```
 
 To be able to monitor all documents in a collection, use `SubscribeQuery`. Thereby you can use the filter options to restrict the resulting set of documents by using a query. The sort ordering of the resulting document set is also possible. For each changed or newly created document you get a call of the call back method `OnChangedDoc`. 
 
-    function SubscribeQuery(Query: IStructuredQuery;
-      OnChangedDoc: TOnChangedDocument; OnDeletedDoc: TOnDeletedDocument;
-      DocumentPath: TRequestResourceParam = []): cardinal;
+```pascal
+function SubscribeQuery(Query: IStructuredQuery;
+  OnChangedDoc: TOnChangedDocument; OnDeletedDoc: TOnDeletedDocument;
+  DocumentPath: TRequestResourceParam = []): cardinal;
+```
 
 If all documents of a subcollection should be monitored, the path to the subcollection without the subcollection's own name can be specified with the optional parameter `DocumentenPath`. Unfortunately, the Firestore does not support monitoring changes in nested collections. In this case `IncludesDescendants` must be set to false.
 
 The following example shows how to monitor all documents in the users/christoph/bookings/* subcollection:
 
-    fDatabase.SubscribeQuery(TStructuredQuery.CreateForCollection('bookings'),
-      OnFSChangedDocInCollection, OnFSDeletedDocCollection, ['users', 'christoph']);
-
+```pascal
+fDatabase.SubscribeQuery(TStructuredQuery.CreateForCollection('bookings'),
+  OnFSChangedDocInCollection, OnFSDeletedDocCollection, ['users', 'christoph']);
+```
 After stopping the listener, you can change your subscription by removing previous targets with `Unscubscribe` and adding new ones.
 
-    procedure Unsubscribe(TargetID: cardinal);
+```pascal
+procedure Unsubscribe(TargetID: cardinal);
+```
 
 Finally, you can start the Firestore listener. Thereby giving a method that will be called when the listener stops again. Additionally, you register an event handler for the error case. Optionally, you can be informed when the authorization tokens need to be renewed. If the connection to the _Firestore Server_ will be interrupted, the listener will automatically re-establish the connection as soon as the server is available again. To let the application know if the _Firestore Server Connection_ is active, a callback method for OnConnectionStateChange can be registered. In case the optional flag _DoNotSynchronizeEvents_ is set, the listener calls all callback methods including _OnChangedDoc_ and _OnDeletedDoc from the background thread. This can be useful within a service application or if no GUI update shall be done within the callback methods.
 
-    procedure StartListener(OnStopListening: TOnStopListenEvent;
-      OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil;
-      OnConnectionStateChange: TOnConnectionStateChange = nil;
-      DoNotSynchronizeEvents: boolean = false);
+```pascal
+procedure StartListener(OnStopListening: TOnStopListenEvent;
+  OnError: TOnRequestError; OnAuthRevoked: TOnAuthRevokedEvent = nil;
+  OnConnectionStateChange: TOnConnectionStateChange = nil;
+  DoNotSynchronizeEvents: boolean = false);
 
-    type
-      TOnStopListenEvent = procedure(Sender: TObject) of object;
-      TOnRequestError = procedure(const RequestID, ErrMsg: string) of object;
-      TOnAuthRevokedEvent = procedure(TokenRenewPassed: boolean) of object;
-      TOnConnectionStateChange = procedure(ListenerConnected: boolean) of object;
-
+type
+  TOnStopListenEvent = procedure(Sender: TObject) of object;
+  TOnRequestError = procedure(const RequestID, ErrMsg: string) of object;
+  TOnAuthRevokedEvent = procedure(TokenRenewPassed: boolean) of object;
+  TOnConnectionStateChange = procedure(ListenerConnected: boolean) of object;
+```
 If you are no longer interested in change notification for the subscriptions or the monitoring targets need to be changed, call `StopListener`.
 
-    procedure StopListener(RemoveAllSubscription: boolean = true);
-
+```pascal
+procedure StopListener(RemoveAllSubscription: boolean = true);
+```
 In case of a connection interruption to the _Firestore Server_, you would like to know when the last message from the server arrived? The following function returns this local PC time. The last message can be from the listener or from the last Firestore request.
 
-    function GetTimeStampOfLastAccess: TDateTime;
-
+```pascal
+function GetTimeStampOfLastAccess: TDateTime;
+```
 There are situations in `OnChangedDoc` and `OnDeletedDoc` of the listener in which it is important to know whether other document changes have already been received and will be processed next. In this situation, for example, a GUI update can be postponed, which makes the application faster and can eliminate annoying flickering. For this purpose, the method `CheckListenerHasUnprocessedDocument` or the `property ListenerHasUnprocessedDocuments: boolean` was introduced, which informs about pending documents. 
 
 ### Note about the exception while stopping the listener
  
-When running the application in the Delphi IDE, you will see this silent exception of the class _ENetHTTPResponseException_ with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect, because it is a silent exception that the user will never see.
+When running the application in the Delphi IDE, you will see this silent exception of the class `ENetHTTPResponseException` with message 'Error reading data: (12017) The operation has been canceled'. This is not a defect, because it is a silent exception that the user will never see.
 
 ### Read Transactions
 
 To read multiple documents from the same or even different collections at the same time, you can use a Read transaction. For example, use the following methods to read both documents _MyCollection/MyDocId1_ and _MyCollection2/MyDocId2_ from the same timestamp:
 
-```
+```pascal
 var Transaction: TFirestoreReadTransaction;
 
 Transaction := IFirestoreDatabase.BeginReadTransaction;
@@ -320,7 +331,7 @@ fDatabase.Get(['MyCollection2', 'MyDocId2'], Query, OnFirestoreGet, OnFirestoreE
 
 To start a write transaction, the `BeginWriteTransaction` method is called, which returns an interface to create, modify or extend documents. 
 
-```
+```pascal
 function BeginWriteTransaction: IFirestoreWriteTransaction;
 
 type
@@ -350,7 +361,7 @@ The `PatchDoc` method prepares the modification of an existing document by addin
 The `DeleteDoc` method prepares to delete an existing document. 
 
 The `TransformDoc` method offers to update a document by using the following server side calculations.
-```
+```pascal
   IFirestoreDocTransform = interface
     function SetServerTime(const FieldName: string): IFirestoreDocTransform;
     function Increment(const FieldName: string;
@@ -368,7 +379,7 @@ The `TransformDoc` method offers to update a document by using the following ser
 
 However, the documents in the database are not changed until a commit write transaction is executed, which executes all cumulated changes from the `IFirestoreWriteTransaction`. 
 
-```
+```pascal
   function CommitWriteTransactionSynchronous(
     Transaction: IFirestoreWriteTransaction): IFirestoreCommitTransaction;
 
@@ -379,4 +390,3 @@ However, the documents in the database are not changed until a commit write tran
   end;
 ```
 If all changes could be written into the database with Commit, the method `CommitWriteTransaction` returns all timestamps of the updates and the whole Commit action.  
- 
