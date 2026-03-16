@@ -15,8 +15,8 @@ For a quick overview to create your first _Firebase_ project, check also this [v
 
 For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
 
-#### Hint 
-If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
+> [!TIP]
+> If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
 
 ### Setup Authentication Methods
 
@@ -33,9 +33,9 @@ Before you can use the _Firebase Authentication Service_, you must activate one 
 
 For the first tests in the next chapter enable at least the Email/Password provider in the _Firebase Console_. 
 
-#### Hint 
-Since version 1.6 of _FB4D_, you can access both database (RTDB and Firestore), the storage and the ML Kit without using the authentication.
-This may be a good idea for a quick test. Just keep in mind that your data will be freely accessible. The project ID does not protect against unauthorized access, as it is far too short and easy to access.
+> [!TIP]
+> Since version 1.6 of _FB4D_, you can access both database (RTDB and Firestore), the storage and the ML Kit without using the authentication.
+> This may be a good idea for a quick test. Just keep in mind that your data will be freely accessible. The project ID does not protect against unauthorized access, as it is far too short and easy to access.
 
 ## Start with the Delphi Project DemoFB4D
 
@@ -179,7 +179,7 @@ A typical system requirement would be to restrict access to nodes based on the l
 
 Each user writes and reads his node underneath the root node by using a path that includes the own user ID (_uid_). E.g. for the project _CloudClipboard_ the path for the user nodes is `/cb/<$uid>` by using the following rules:
 
-```
+```JS
 {
   "rules": {
     "cb": {
@@ -306,7 +306,8 @@ Then select the desired image processing functions under Feature. Press "Annotat
 On the Gemini AI tab, the first step is to enter your private _Gemini AI API_ key within the Gemini Configuration. You will receive this API key after logging in to Google AI Studio. This key will save the _Demo App_ unencrypted in a local inifile and insert it again the next time it is started.
 Follow this link to open the [Google AI Studio](https://aistudio.google.com/) and press the button Get API key.
 
-**Hint**: For windows platform you need to install the WebView2 SDK to enable _Edge_ in the _TWebBrowser_ instead of _IE_. This is required to display PDF as a document file and for modern HTML notation in the result, e.g. to view SVG vector drawings.
+> [!CAUTION]
+> For windows platform you need to install the WebView2 SDK to enable _Edge_ in the _TWebBrowser_ instead of _IE_. This is required to display PDF as a document file and for modern HTML notation in the result, e.g. to view SVG vector drawings.
 
 ![Gemini AI in the Demo App](https://github.com/SchneiderInfosystems/FB4D/wiki/GeminiAI.png)
 

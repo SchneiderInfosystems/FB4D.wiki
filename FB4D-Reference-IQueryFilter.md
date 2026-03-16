@@ -2,7 +2,7 @@
 
 This interface allows creating a filter query to build a structured query in order to retrieve data from the _Firestore Database_. The interface will be created by the following class functions for all supported field types. 
 
-```
+```pascal
 class function IntegerFieldFilter(const WhereFieldPath: string;
   WhereOperator: TWhereOperator; WhereValue: integer): IQueryFilter;
 
@@ -21,7 +21,7 @@ class function TimestampFieldFilter(const WhereFieldPath: string;
 
 As where-operator, _Firestore_ supports only the following operators: _<, <=,>, >=, =, <>, Array-Contains, ArrayContainsAny, InArray, NotInArray_
 
-```
+```pascal
 TWhereOperator = (woUnspecific, woLessThan, woLessThanOrEqual,
     woGreaterThan, woGreaterThanOrEqual, woEqual, woNotEqual, 
     woArrayContains, woInArray, woArrayContainsAny, woNotInArray);

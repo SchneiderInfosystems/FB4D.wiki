@@ -12,7 +12,7 @@ You can create an instance of _IFirebaseFunction _with the following constructor
 
 The following server locations are predefined in constants:
 
-```
+```pascal
 const
   cRegionUSCent1 = 'us-central1';             // Iowa
   cRegionUSEast1 = 'us-east1';                // South Carolina
@@ -39,16 +39,14 @@ const
 ```
 
 Suppose you have the following function _addMessage_ deployed to _Firebase_.
-```
+```pascal
 exports.addMessage = functions.https.onCall(async (data, context) => {
   const text = data.text;
   console.log('addMessage called with Text=' + text);
   // add your FB function and return the results as JSON object
   return { result: 'ok' };
 });
-```
 
-```
   TOnFunctionSuccess = procedure(const Info: string; ResultObj: TJSONObject) of
     object;
   IFirebaseFunctions = interface(IInterface)
@@ -62,7 +60,7 @@ exports.addMessage = functions.https.onCall(async (data, context) => {
 
 You can call this function from your application with the following wrapper code:
 
-```
+```pascal
 function AddMessageWrapper(const Msg: string): string;
 var
   Params, ResObj: TJSONObject;
@@ -74,4 +72,5 @@ begin
 end;
 ```
 
-Warning: Note that JavaScript is a case-sensitive language. Therefore, write the function name and input parameters incorrect uppercase and lowercase letters!
+> [!WARNING]  
+> Note that JavaScript is a case-sensitive language. Therefore, write the function name and input parameters incorrect uppercase and lowercase letters!

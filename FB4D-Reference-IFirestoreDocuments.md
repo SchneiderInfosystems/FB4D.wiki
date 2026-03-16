@@ -4,7 +4,7 @@ This interface is used to retrieve a collection of documents from the _Firestore
 
 The interface offers the following functions:
 
-```
+```pascal
 IFirestoreDocuments = interface(IEnumerable<IFirestoreDocument>)
   function Count: integer;
   function Document(Ind: integer): IFirestoreDocument;
@@ -19,7 +19,7 @@ end;
 While the first two functions allow access to the list of documents, the third function returns the timestamp as the document was read from the _Firestore_. This can be helpful in timestamp comparisons, where timestamps from the data must be compared to that of the read access, for example, to determine if a previous document write was done within the last minute or seconds. 
 
 Since IEnumerable was implemented, a for-each loop can quickly read all documents without having to worry about an index.
-```
+```pascal
 procedure TfmxMyForm.OnFirestoreGet(const Info: string; Docs: IFirestoreDocuments);
 var
   Doc: IFirestoreDocument;

@@ -10,7 +10,7 @@ For these complex cryptographic functions, the _FB4D_ uses the _OpenSSL_ library
 Because the deployment of the _OpenSSL_ library files is on some platforms a little bit tricky and not all projects require this high-security level in order to prevent a man-in-the-middle-attack you have to define the condition compiling switch `TOKENJWT`  in order to get an object with the method _IFirebaseAuthentication.TokenJWT_. If this compiler switch is not defined the _IFirebaseAuthentication.TokenJWT_ will be returning always `nil` and you do not need to deploy any _OpenSSL_ library files.
 
 The next two functions return the header and the claim part of the _JWTToken_:
-```
+```pascal
 function GetHeader: TJWTHeader;
 property Header: TJWTHeader read GetHeader;
 
@@ -19,17 +19,17 @@ property Claims: TJWTClaims read GetClaims;
 ```
 
 For display the content of claims the following four methods or its corresponding property are prepared to use.
-```
+```pascal
 function GetNoOfClaims: integer;
 property NoOfClaims: integer read GetNoOfClaims;
 ```
 This function get the number of claims while the next function returns the name of a claim. Ensure that the Index is between 0 and NoOfClaims - 1.
-```
+```pascal
 function GetClaimName(Index: integer): string;
 property ClaimName[Index: integer]: string read GetClaimName;
 ```
 The next value returns the value of a claim. Thereby the first method returns the value as a JSON value while the second method converts the content to a string field, where eg. nested JSON objects will be returned as JSON objects.
-```
+```pascal
 function GetClaimValue(Index: integer): TJSONValue;
 property ClaimValue[Index: integer]: TJSONValue read GetClaimValue;
 
