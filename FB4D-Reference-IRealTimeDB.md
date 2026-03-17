@@ -75,7 +75,7 @@ A query built with
 ```pascal
 TQueryParams.CreateQueryParams.AddOrderByAndEqualTo('Ind', 2)
 ```
-allows to retrieve just the second node:
+allows you to retrieve just the second node:
 
 ```
 -Nk-Hl4_TP-wOrB4D2_4: {Ind: 2, Msg: "Second chat message"}

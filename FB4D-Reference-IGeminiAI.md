@@ -18,7 +18,7 @@ The interface method `IGeminiAI.FetchListOfModelsSynchronous(ModelNames: TString
 procedure IGeminiAI.FetchListOfModelsSynchronous(ModelNames: TStrings);
 ```
 
-The following method allows to get the details of a model:
+The following method allows you to get the details of a model:
 
 ```pascal
 function FetchModelDetailsSynchronous(const ModelName: string): TGeminiModelDetails;
@@ -40,7 +40,7 @@ type
   end;
 ```
 
-The following method allows to set the model name for all subsequent request after get the interface _IGeminiAI_. You can also use this function to change between several models while life time of _IGeminiAI_.
+The following method allows you to set the model name for all subsequent requests after getting the interface _IGeminiAI_. You can also use this function to change between several models during the lifetime of _IGeminiAI_.
 
 ```pascal
 procedure IGeminiAI.SetModel(const ModelName: string);

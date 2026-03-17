@@ -62,7 +62,7 @@ end;
 
 ### Create a new Document
 
-The method _CreateDocument_ allows to create of an empty new document for a given document path.
+The method _CreateDocument_ allows you to create an empty new document for a given document path.
 ```pascal
 function CreateDocumentSynchronous(DocumentPath: TRequestResourceParam;
   QueryParams: TQueryParams = nil): IFirestoreDocument
@@ -373,7 +373,7 @@ The `TransformDoc` method offers to update a document by using the following ser
   end;
 ```
 * `SetServerTime` set the server time of the commited write transaction into a timestamp field.
-* `Increment` allows to increment an integer of double field with a given increment value.
+* `Increment` allows you to increment an integer or double field with a given increment value.
 * `Maximum` calculates the maximal value of the field content and a given value and stores the result into an integer or a double field.
 * `Minimum` calculates the minimum value of the field content and a given value and stores the result into an integer or a double field.
 

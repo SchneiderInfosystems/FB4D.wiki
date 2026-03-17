@@ -149,7 +149,7 @@ With the function _vmlDocTextDetection_ in comparison to _vmlTextDetection_ more
       function GetText(MinConfidence: double): string;
     end;
 
-The record _TTextAnnotation_ essentially contains an array for the pages _TTextPages_. Beside this the whole detected text is returned by ML Vision, where FB4D provides it in the original version _Text_ and in the encoded version _EncodedText_. Additionally, TTextAnnotation.GetText(MinConfidence: double) allows to recursively search for all texts that contain a confidence value greater than or equal to the passed minimum value.
+The record _TTextAnnotation_ essentially contains an array for the pages _TTextPages_. Beside this the whole detected text is returned by ML Vision, where FB4D provides it in the original version _Text_ and in the encoded version _EncodedText_. Additionally, TTextAnnotation.GetText(MinConfidence: double) allows you to recursively search for all texts that contain a confidence value greater than or equal to the passed minimum value.
 
     TTextPages = record
       TextProperty: TTextProperty;

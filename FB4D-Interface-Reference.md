@@ -93,7 +93,7 @@ The unit FB4D.Helpers offers important helper functions in different classes and
 
 [Class _TFirebaseHelpers_](FB4D-Reference-TFirebaseHelpers)
 
-[Class _TFirestorePath_](FB4D-Reference-TFirebasePath)
+[Class _TFirestorePath_](FB4D-Reference-TFirestorePath)
 
 [Class Helper _TJSONHelpers_](FB4D-Reference-TJSONHelpers)
 

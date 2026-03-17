@@ -218,7 +218,7 @@ As next change the combo box to the option _Complex Document_ and click the butt
 
 The Get Document function allows not only the retrieval of a single document but the retrieval of all documents in a collection. For do this, the input field Document must be left empty before the Get Document button is pressed. 
 
-The _Firestore_ limits the resulting number to 20 documents by default. The query parameter allows to adjust the page size e.g. 50 to documents:
+The _Firestore_ limits the resulting number to 20 documents by default. The query parameter allows you to adjust the page size e.g. 50 to documents:
 
 `TQueryParams.CreateQueryParams.AddPageSize(50)`
 
@@ -318,7 +318,7 @@ The tab _HTML formated result_ contains a web browser where the markdown text ha
 
 Within the request to provide a document or an image to which the question refers, a media file can be specified by using the _Load PDF_ and _Load Image_ buttons. 
 
-The button _Next Question in Chat_ allows to send the last question and answer pair together with a new question. If you press this button several times in a row, you enable a chat conversation with _Gemini AI_.
+The button _Next Question in Chat_ allows you to send the last question and answer pair together with a new question. If you press this button several times in a row, you enable a chat conversation with _Gemini AI_.
 
 The _Calc Token of Prompt_ button allows you to calculate the cost of the currently entered question. The _Calc Token of Chat_ button calculates the token of the entire request including all answers and questions within the chat history. The cost of the output can only be limited by the model parameter _Max Output Token_.
 

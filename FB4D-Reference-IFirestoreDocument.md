@@ -6,7 +6,7 @@ In *FB4D*, the interface _IFirestoreDocument_ enables read access to documents r
 
 ### Write Access 
 
-The constructor `TFirestoreDocument.Create` in the unit `FB4D.Document` allows to create an empty document that can be written later into the database by using the method `IFirestoreDatabase.InsertOrUpdateDocument` or `IFirestoreDatabase.PatchDocument`.
+The constructor `TFirestoreDocument.Create` in the unit `FB4D.Document` allows you to create an empty document that can be written later into the database by using the method `IFirestoreDatabase.InsertOrUpdateDocument` or `IFirestoreDatabase.PatchDocument`.
 
 ```pascal
 constructor TFirestoreDocument.Create(DocumentPath: TRequestResourceParam;

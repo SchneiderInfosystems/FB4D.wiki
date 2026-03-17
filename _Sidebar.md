@@ -1,4 +1,4 @@
-[Introduction into FB4D](Home)\
+[Introduction to FB4D](Home)\
 [Getting Started](Getting-Started-with-FB4D)\
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
@@ -16,7 +16,7 @@
 
 [Helper Classes](FB4D-Interface-Reference#helper-classes)
 * [Class _TFirebaseHelpers_](FB4D-Reference-TFirebaseHelpers)
-* [Class _TFirestorePath_](FB4D-Reference-TFirebasePath)
+* [Class _TFirestorePath_](FB4D-Reference-TFirestorePath)
 * [Class Helper _TJSONHelpers_](FB4D-Reference-TJSONHelpers)
 * [Class Helper _TQueryParamsHelper_](FB4D-Reference-TQueryParamsHelper)
 
