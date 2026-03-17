@@ -26,11 +26,11 @@
 * [_ITokenJWT_](FB4D-Reference-ITokenJWT)
 * [Self Registration Workflow](Self-Registration-Workflow)
 
-[Real-Time Database](FB4D-Interface-Reference#Interfaces-for-Real-Time-Database)
+[Real-Time Database](FB4D-Interface-Reference#interfaces-for-Real-Time-Database)
 * [Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
 * [Interface _IFirebaseEvent_](FB4D-Reference-IFirebaseEvent)
 
-[Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
+[Firestore Database](FB4D-Interface-Reference#interfaces-for-Firestore-Database)
 * [_IFirestoreDatabase_](FB4D-Reference-IFirestoreDatabase)
 * [_IStructuredQuery_](FB4D-Reference-IStructuredQuery)
 * [_IQueryFilter_](FB4D-Reference-IQueryFilter)
@@ -53,4 +53,4 @@
 * [Interface _IGeminiAIRequest_](FB4D-Reference-IGeminiAIRequest)
 * [Interface _IGeminiSchema_](FB4D-Reference-IGeminiSchema)
 
-[General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
+[General used REST API](FB4D-Interface-Reference#interfaces-for-access-the-Firebase-REST-API)
