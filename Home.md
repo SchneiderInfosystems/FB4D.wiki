@@ -16,7 +16,7 @@
     * [Firestore Database](FB4D-Interface-Reference#Interfaces-for-Firestore-Database)
     * [Firebase Functions](FB4D-Interface-Reference#Interfaces-for-Firebase-Functions)
     * [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
-    * [Vision ML](FB4D-Interface-Reference#interface-for-visionml)
+    * [Vision ML](FB4D-Interface-Reference#interface-for-vision-ml)
     * [Gemini AI](FB4D-Interface-Reference#interface-for-gemini-ai)
     * [General used REST API](FB4D-Interface-Reference#Interfaces-for-access-the-Firebase-REST-API)
 10. [Sponsorships and Support Request for FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/Sponsorships-and-Support-Request-for-FB4D)
