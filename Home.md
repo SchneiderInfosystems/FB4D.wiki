@@ -1,11 +1,11 @@
-# Introduction into FB4D
+# Introduction to FB4D
 
 1. [The first steps with the Demo Application of the FB4D Library](Getting-Started-with-FB4D)
 2. [Fundamental Principles in FB4D and Firebase](Fundamental-principles-in-FB4D-and-Firebase)
 3. [Project Settings for FB4D](Project-settings-for-FB4D)
 4. [Authentication by Google Account](Authentication-by-Google-Account)
 5. [The GUI Pattern for self-registration workflow](Self-Registration-Workflow)
-6. [Three RT-DB-Sample Application: From a simple global string to a Cloud Clipboard as Cross-Platform App](RT-DB-Sample-Applications)
+6. [Three RT-DB-Sample Applications: From a simple global string to a Cloud Clipboard as Cross-Platform App](RT-DB-Sample-Applications)
 7. [Chat application built with the Firestore](Firestore-Chat-Application)
 8. [PhotoBox application demonstrates Firestore, Storage, and VisionML](Firestore-Photobox-Application)
 9. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
