@@ -6,7 +6,7 @@
 4. [Authentication by Google Account](Authentication-by-Google-Account)
 5. [The GUI Pattern for self-registration workflow](Self-Registration-Workflow)
 6. [Three RT-DB-Sample Applications: From a simple global string to a Cloud Clipboard as Cross-Platform App](RT-DB-Sample-Applications)
-7. [Chat application built with the Firestore](Firestore-Chat-Application)
+7. [Chat application built with Firestore](Firestore-Chat-Application)
 8. [PhotoBox application demonstrates Firestore, Storage, and VisionML](Firestore-Photobox-Application)
 9. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
     * [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
@@ -18,7 +18,7 @@
     * [Firebase Storage](FB4D-Interface-Reference#interface-for-firebase-storage)
     * [Vision ML](FB4D-Interface-Reference#interface-for-vision-ml)
     * [Gemini AI](FB4D-Interface-Reference#interface-for-gemini-ai)
-    * [General used REST API](FB4D-Interface-Reference#interfaces-for-access-the-Firebase-REST-API)
+    * [General-purpose REST API](FB4D-Interface-Reference#interfaces-for-access-the-Firebase-REST-API)
 10. [Sponsorships and Support Request for FB4D](Sponsorships-and-Support-Request-for-FB4D)
 
 ![Logo FB4D](https://github.com/SchneiderInfosystems/FB4D/wiki/logoFB4D.png)
