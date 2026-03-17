@@ -1,8 +1,8 @@
 ### Interface _IRealTimeDB_
 
-This chapter mainly only describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
+This chapter mainly describes the synchronous method calls for the convenience of description. The asynchronous method calls are identical but with additional callback routines for success and failure.
 
-#### Create an instance for the interface IRealTimeDB
+#### Create an instance of the interface IRealTimeDB
 
 The interface will be created by the constructor of the class _TRealTimeDB_ in the unit FB4D.RealTimeDB. The new constructor _CreateByURL_ expects as parameters the Firebase URL of the Realtime Database and the instance of the interface **IFirebaseAuthentication** that is in the state signed-in.
 You find your **FirebaseURL** in the _Firebase Console_ in the Realtime Database/Data view in the header after the link icon.
