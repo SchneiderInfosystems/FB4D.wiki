@@ -13,7 +13,7 @@ Alternatively, you can use the class factory _TFirebaseConfiguration.Storage_ to
 ### Get Storage Object
 
 The method _Get_ retrieves the file header record as [_IStorageObject_](https://github.com/SchneiderInfosystems/FB4D/wiki/FB4D-Reference-IStorageObject) from one single file object of the storage.
-The `ObjectName` of type `TObjectName` which is a proxy for a string contains the filename with path.
+The `ObjectName` of type `TObjectName` which is a proxy for a string contains the file name with path.
 
 ```pascal
 function GetSynchronous(const ObjectName: TObjectName): IStorageObject;
@@ -31,7 +31,7 @@ type
 
 > [!NOTE]
 > In the former version until V1.2 this method was provided with an additional `RequestID` parameter so that in the two callback functions the get request could be assigned on the basis of this ID.  This interface is now simplified and in the callback, the object name with path references the request. The previous method is marked as deprecated and will be removed with version 1.3.
-> In the call chain of the asynchronous calls _Get_ and _DownloadToStream_ it could happen up to version 1.2 that _IStorageObject_ objects were released too early and that results in sporadical errors that were difficult to find. To avoid this, the _TFirebaseStorage_ class now manages a list of storage object references, and only releases them when the _IStorageObject_ is deleted or the class _FirebaseStorage_ gets free. 
+> In the call chain of the asynchronous calls _Get_ and _DownloadToStream_ it could happen up to version 1.2 that _IStorageObject_ objects were released too early and that results in sporadic errors that were difficult to find. To avoid this, the _TFirebaseStorage_ class now manages a list of storage object references, and only releases them when the _IStorageObject_ is deleted or the class _FirebaseStorage_ gets free. 
 
 ### Upload Storage Files from Stream
 
@@ -66,7 +66,7 @@ To use this storage cache, the _SetupCacheFolder_ method must be called before t
 procedure SetupCacheFolder(const FolderName: string;
   MaxCacheSpaceInBytes: int64 = cDefaultCacheSpaceInBytes);
 ```
-It is recommended to pass a hidden folder in the _FolderName_ parameter so that an average user does not come into contact with the contents of this folder. For this purpose e.g. `TPath.GetHomePath + '\<ApplicationName>'` can be used as _FolderName_. The default cache size is currently set to 500 MByte. Change and set this parameter carefully if necessary, because a cache that is too small in normal operation will only slow down your application. On the other hand, it is important that files that are no longer needed over a long period of operation are also removed from the cash. For this, the method _SetupCacheFolder_ removes the oldest files from the cache when the memory size is exceeded the specified amount. Also with new uploads and downloads, the memory size is supervised, and if necessary older files are removed again. Note that the entire folder is managed by _TFirebaseStorage_ and therefore no additional files may be stored in this folder. The background thread started by _SetupCacheFolder _ takes a moment depending on content size and access speed. Although the later access to the cache is secured with a _Critical Section_, it is strongly recommended to wait for the end of the scan and their following cleanup before the application starts accessing the storage. For this purpose, the following function can be queried to display an animation during startup. 
+It is recommended to pass a hidden folder in the _FolderName_ parameter so that an average user does not come into contact with the contents of this folder. For this purpose e.g. `TPath.GetHomePath + '\<ApplicationName>'` can be used as _FolderName_. The default cache size is currently set to 500 MByte. Change and set this parameter carefully if necessary, because a cache that is too small in normal operation will only slow down your application. On the other hand, it is important that files that are no longer needed over a long period of operation are also removed from the cache. For this, the method _SetupCacheFolder_ removes the oldest files from the cache when the memory size is exceeded the specified amount. Also with new uploads and downloads, the memory size is supervised, and if necessary older files are removed again. Note that the entire folder is managed by _TFirebaseStorage_ and therefore no additional files may be stored in this folder. The background thread started by _SetupCacheFolder _ takes a moment depending on content size and access speed. Although the later access to the cache is secured with a _Critical Section_, it is strongly recommended to wait for the end of the scan and their following cleanup before the application starts accessing the storage. For this purpose, the following function can be queried to display an animation during startup. 
 ```pascal
 function IsCacheScanFinished: boolean;
 ```
