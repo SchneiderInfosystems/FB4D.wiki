@@ -4,7 +4,7 @@ For your first steps with the _Firebase for Delphi Library_ this document contai
 
 For a quick introduction, we recommend this video, which was first shown at the “Dev Days of Summer 24” by Embarcadero. It gives a good overview of the library within 45 minutes.
 
-Video about [Connect the Firestore Cloud database and other Firebase services from Delphi applications by the FB4D open-source library](https://www.youtube.com/watch?v=evuxBToo--Q).
+Video about [Connect the Firestore Cloud database and other Firebase services from Delphi applications using the FB4D open-source library](https://www.youtube.com/watch?v=evuxBToo--Q).
 
 The Firebase documentation from _Google_ is also recommended:
 https://firebase.google.com/docs.
@@ -13,7 +13,7 @@ Before you can use this library, you need your _Firebase_ project. For this purp
 https://console.firebase.google.com.
 For a quick overview to create your first _Firebase_ project, check also this [video](https://www.youtube.com/watch?v=7JsT_63uIUc).
 
-For the access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
+To access of the _Firebase REST API_ you need your **Project ID** and the **Web API Key** from the project settings. You get this information from the _Firebase Console_ from _Settings/General/Your Project_.
 
 > [!TIP]
 > If the **Web API Key** is not yet available in the project settings, an authentication method must first be selected and the "Users and authorizations" tab must be displayed once under project settings so that the WebAPI key is created.    
