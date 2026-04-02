@@ -80,6 +80,40 @@ procedure ReSignInWithGoogleAccount(const LastOAuthRefreshToken: string;
 ```
 Because of IT security reasons, there is no function that can be used to check in advance whether the OAuth refresh token is still valid. The Google Auth Service also does not specify an official expiry time, but the expiry of tokens depends on many conditions. How long has it been since the last login? Has the user explicitly revoked the token?  
 
+#### Multi-Factor Authentication (MFA) with TOTP
+
+FB4D supports Multi-Factor Authentication using Time-based One-Time Passwords (TOTP). TOTP works with standard authenticator apps (Google Authenticator, Microsoft Authenticator, Authy, etc.). For a comprehensive guide including Firebase Console setup, workflow diagrams, and sample code, see the dedicated [MFA with TOTP](Multi-Factor-Authentication-TOTP) wiki page.
+
+The following method performs a sign-in that automatically detects whether the user has MFA enrolled. If MFA is required, the `OnMfaRequired` callback is invoked instead of `OnUserResponse`.
+
+```pascal
+procedure SignInWithEmailAndPasswordWithMFA(const Email, Password: string;
+  OnUserResponse: TOnUserResponse; OnMfaRequired: TOnMfaRequired;
+  OnError: TOnRequestError);
+```
+
+To enroll a user in TOTP-based MFA, first call _StartMfaTotpEnrollment_ which returns a `TMfaTotpEnrollmentInfo` record. Use the `CalcQrCodeURL` method of this record to generate a QR code URI for the authenticator app.
+
+```pascal
+procedure StartMfaTotpEnrollment(OnMfaTotpEnrollment: TOnMfaEnrollment;
+  OnError: TOnRequestError);
+```
+
+After the user scans the QR code and enters the verification code, finalize the enrollment:
+
+```pascal
+function FinalizeMfaTotpEnrollment(const VerificationCode, DisplayName: string;
+  OnUserResponse: TOnUserResponse; OnError: TOnRequestError): boolean;
+```
+
+To complete a sign-in when MFA is required, call _MfaSignIn_ with the pending credential from the `OnMfaRequired` callback and the TOTP code:
+
+```pascal
+procedure MfaSignIn(const PendingCredential: TMfaPendingCredential;
+  const VerificationCode: string;
+  OnUserResponse: TOnUserResponse; OnError: TOnRequestError);
+```
+
 #### General Service Functions of Firebase Authentication
 
 To check whether an email address is already registered, the method _FetchProvidersForEMail_ can be used. It returns true if the email is already registered. Furthermore, the string list contains the provider names of the applied authentication methods. When using this function, ensure that the email enumeration protection of Firebase Authentication Serivce is disabled (For more information see [Deactivate EMail Enumeration Protection](https://github.com/SchneiderInfosystems/FB4D/wiki/Self-Registration-Workflow#disable-the-email-enumeration-protection-within-the-firebase-console-before-using-this-workflow)).

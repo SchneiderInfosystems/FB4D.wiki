@@ -8,7 +8,8 @@
 6. [Three RT-DB Sample Applications: From a simple global string to a Cloud Clipboard as Cross-Platform App](RT-DB-Sample-Applications)
 7. [Chat application built with Firestore](Firestore-Chat-Application)
 8. [PhotoBox application demonstrates Firestore, Storage, and VisionML](Firestore-Photobox-Application)
-9. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
+9. [Multi-Factor Authentication (TOTP) Sample Application](Multi-Factor-Authentication-TOTP)
+10. [Reference Guide to FB4D Interface](FB4D-Interface-Reference)
     * [Configuration and Class Factory](FB4D-Interface-Reference#interface-for-firebase-configuration-and-class-factory)
     * [Helper Class](FB4D-Interface-Reference#helper-classes)
     * [Authentication](FB4D-Interface-Reference#interfaces-for-firebase-authentication)
@@ -19,6 +20,6 @@
     * [Vision ML](FB4D-Interface-Reference#interface-for-vision-ml)
     * [Gemini AI](FB4D-Interface-Reference#interface-for-gemini-ai)
     * [General-purpose REST API](FB4D-Interface-Reference#interfaces-for-access-the-firebase-rest-api)
-10. [Sponsorships and Support Request for FB4D](Sponsorships-and-Support-Request-for-FB4D)
+11. [Sponsorships and Support Request for FB4D](Sponsorships-and-Support-Request-for-FB4D)
 
 ![Logo FB4D](logoFB4D.png)

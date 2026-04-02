@@ -3,11 +3,13 @@
 [Fundamental Principles](Fundamental-principles-in-FB4D-and-Firebase)\
 [Project Settings](Project-settings-for-FB4D)\
 [Authentication by Google Account](Authentication-by-Google-Account)\
-[GUI Pattern Self-Registration](Self-Registration-Workflow)
+[GUI Pattern Self-Registration](Self-Registration-Workflow)\
+[Multi-Factor Authentication (TOTP)](Multi-Factor-Authentication-TOTP)
 ### Sample Applications 
 [RT-DB Sample Applications](RT-DB-Sample-Applications)\
 [Firestore Chat Sample Applications](Firestore-Chat-Application)\
-[PhotoBox demonstrates Firestore, Storage, VisionML](Firestore-Photobox-Application)
+[PhotoBox demonstrates Firestore, Storage, VisionML](Firestore-Photobox-Application)\
+[MFA Sample Application](Multi-Factor-Authentication-TOTP#sample-application-multifactorauthentication)
 
 [Sponsorship and Support Request](Sponsorships-and-Support-Request-for-FB4D)
 
@@ -25,6 +27,7 @@
 * [_IFirebaseUser_](FB4D-Reference-IFirebaseUser)
 * [_ITokenJWT_](FB4D-Reference-ITokenJWT)
 * [Self Registration Workflow](Self-Registration-Workflow)
+* [Multi-Factor Authentication (TOTP)](Multi-Factor-Authentication-TOTP)
 
 [Real-Time Database](FB4D-Interface-Reference#interfaces-for-Real-Time-Database)
 * [Interface _IRealTimeDB_](FB4D-Reference-IRealTimeDB)
