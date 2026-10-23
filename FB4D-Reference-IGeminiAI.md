@@ -5,8 +5,11 @@ This interface provides machine-generated text capabilities based on the _Gemini
 In order to create an interface _IGeminiAI_ use this method from the unit `FB4D.GeminiAI`.
 
 ```pascal
-constructor TGeminiAI.Create(const ApiKey: string; const Model: string = cGeminiAIDefaultModel);
+constructor TGeminiAI.Create(const ApiKey: string; const Model: string = cGeminiAIDefaultModel;
+  APIVersion: TGeminiAPIVersion = cDefaultGeminiAPIVersion);
 ```
+
+`FB4D.Interfaces` provides model constants for the current Gemini 2.5 models (`cGeminiAIFlash2_5`, `cGeminiAIFlashLite2_5`, `cGeminiAIPro2_5`, with `cGeminiAIDefaultModel = cGeminiAIFlash2_5`). Legacy Gemini 1.0 and 1.5 constants are marked `deprecated` as Google has retired those endpoints.
 
 If you work always with the same model you can takeover the model name already here. Otherwise you can set the model name later too.
 
@@ -62,7 +65,7 @@ As next, call the method `GenerateContentbyPrompt` and handover the prompt toget
 
 ```pascal
 procedure GenerateContentbyPrompt(const Prompt: string;
-   OnGeminiGenContent: TOnGeminiGenContent);
+   OnGeminiGenContent: TOnGeminiGenContent; const RequestID: string = '');
 ```
 #### GenerateContentByRequest
 
@@ -72,15 +75,15 @@ This interface should also be used in a chat situation where the user's last que
 function GenerateContentByRequestSynchronous(GeminiAIRequest: IGeminiAIRequest): IGeminiAIResponse;
 procedure GenerateContentByRequest(GeminiAIRequest: IGeminiAIRequest; OnRespone: TOnGeminiGenContent);
 ````
-Use the frist blocking function only in background threads, services or console applications.
-In GUI application use the second none blocking method for calls in the main thread.
+Use the first blocking function only in background threads, services or console applications.
+In GUI application use the second non-blocking method for calls in the main thread.
 
 #### CountTokenOfPrompt
 
 For simple text prompt the following methods calculate the number of tokens entered. 
 
 > [!TIP]
-> The number of tokens generated can be limited only by using model parameters in `IGeminiAIRequest`. There is no possibility to calculated the full cost before thge content will be generated.
+> The number of tokens generated can be limited only by using model parameters in `IGeminiAIRequest`. There is no possibility to calculated the full cost before the content will be generated.
 
 ```pascal
 type TOnGeminiCountToken = procedure(PromptToken, CachedContentToken: integer; const ErrorMsg: string) of object;
@@ -90,7 +93,7 @@ function CountTokenOfPromptSynchronous(const Prompt: string; out ErrorMsg: strin
   out CachedContentToken: integer): integer;
 ````
 
-The synchronous variant returns the `PromptToken` number. The cachedContentToken currently always returns zero, as the caching function is not yet implemented in the `IGemeinAIRequest` interface. In the event of an error, the ErrorMsg informs about the reason and the number of tokens is returned as 0. 
+The synchronous variant returns the `PromptToken` number. In the event of an error, the ErrorMsg informs about the reason and the number of tokens is returned as 0. 
 
 #### CountTokenOfRequest
 
@@ -100,4 +103,4 @@ procedure CountTokenOfRequest(GeminiAIRequest: IGeminiAIRequest; OnResponse: TOn
 function CountTokenOfRequestSynchronous(GeminiAIRequest: IGeminiAIRequest; out ErrorMsg: string;
   out CachedContentToken: integer): integer;
 ````
-The synchronous variant returns the `PromptToken` number. The cachedContentToken currently always returns zero, as the caching function is not yet implemented in the `IGemeinAIRequest` interface. In the event of an error, the ErrorMsg informs about the reason and the number of tokens is returned as 0.   
+The synchronous variant returns the `PromptToken` number. In the event of an error, the ErrorMsg informs about the reason and the number of tokens is returned as 0.
