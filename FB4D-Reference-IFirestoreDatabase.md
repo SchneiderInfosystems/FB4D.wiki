@@ -151,6 +151,12 @@ You define one or more aggregations using the `TAggregationField` record. You ca
 
 **Firestore limitations:** A single request may contain up to 5 aggregations.
 
+> [!WARNING]
+> **Missing Fields in `Sum` and `Avg`:** Firestore evaluates `Sum` and `Avg` over the field index, which means documents lacking the aggregated field are completely excluded from the query (including any `Count` in the same request).
+> For example, given 4 documents where 3 have `price` (`10`, `20`, `30`) and 1 lacks `price`:
+> * `Count` alone returns `4`.
+> * Combining `Count`, `Sum('price')`, and `Avg('price')` considers only the 3 indexed documents, returning `Count = 3`, `Sum = 60`, and `Avg = 20` (`60 / 3`).
+
 #### Querying the Result (`IAggregationResult`)
 
 The `IAggregationResult` interface provides typed access to the result values returned by Firebase, addressed by their alias name.
