@@ -151,6 +151,20 @@ You define one or more aggregations using the `TAggregationField` record. You ca
 
 **Firestore limitations:** A single request may contain up to 5 aggregations.
 
+> [!WARNING]
+> `Sum` and `Avg` are evaluated using the index of the specified field. Documents that do not contain this field are completely excluded from the entire aggregation query (even affecting `Count` in the same request).
+> 
+> **Example with 4 documents:** `Doc1 (price: 10)`, `Doc2 (price: 20)`, `Doc3 (price: 30)`, `Doc4 (no price field)`
+> * `Count` alone returns **4**.
+> * `Count` combined with `Sum('price')` and `Avg('price')` only evaluates `Doc1`â€“`Doc3` and returns `Count` = **3**, `Sum` = **60**, `Avg` = **20**.
+
+> [!WARNING]
+> `Sum` and `Avg` are evaluated using the index of the specified field. Documents that do not contain this field are completely excluded from the entire aggregation query (even affecting `Count` in the same request).
+> 
+> **Example with 4 documents:** `Doc1 (price: 10)`, `Doc2 (price: 20)`, `Doc3 (price: 30)`, `Doc4 (no price field)`
+> * `Count` alone returns **4**.
+> * `Count` combined with `Sum('price')` and `Avg('price')` only evaluates `Doc1`–`Doc3` and returns `Count` = **3**, `Sum` = **60**, `Avg` = **20**.
+
 #### Querying the Result (`IAggregationResult`)
 
 The `IAggregationResult` interface provides typed access to the result values returned by Firebase, addressed by their alias name.
