@@ -60,6 +60,14 @@ procedure SignInWithGoogleAccount(OnUserResponse: TOnUserResponse; OnError: TOnR
   const OptionalGMailAdr: string = '');
 ```
 
+Note that accounts authenticated via a Google account are automatically marked as email-verified (`IsEMailVerified = tsbTrue`) by Firebase because Google acts as a trusted identity provider. Therefore, no separate verification email is required or sent for Google OAuth sign-ins.
+
+If a user attempts to sign in with a Google account whose email address is already registered as an email/password account in Firebase (`EMAIL_EXISTS`), the user must first sign in once with their existing password (`SignInWithEmailAndPassword`) to prove ownership of the account. Immediately afterwards, `LinkWithGoogleAccount` can be called to link the already authorized Google OAuth2 credentials to the existing Firebase account without reopening the browser:
+
+```pascal
+procedure LinkWithGoogleAccount(OnUserResponse: TOnUserResponse; OnError: TOnRequestError);
+```
+
 The following function can be used to read the redirection URI after the above call. Normally, however, this address is not displayed to the user, but is only useful for debugging.
 
 ```pascal
@@ -167,7 +175,7 @@ The interface _IFirebaseAuthentication_ provides with the `function Authenticate
 
 For retrieving the token as a string call the function _Token_. In order to extract the token's headers and claims, FB4D can return by _TokenJWT_ an instance of [_ITokenJWT_](#interface-itokenjwt). The expiration timestamp of the token can be got by the `function TokenExpiryDT: TDateTime` and is always calculated in local time. The function _NeedTokenRefresh_ returns true if the token needs to be refreshed. For this purpose, an additional _RefreshToken_ will be sent to the authentication service.
 
-The following function allows starting of the verification of the user's email address. In order that the user can request this verification mail, he must be signed-in.
+The following function allows starting of the verification of the user's email address. In order that the user can request this verification mail, he must be signed-in. Note that email verification is only applicable to accounts registered with email and password (`SignUpWithEmailAndPassword`); accounts signed in via Google OAuth (`SignInWithGoogleAccount`) are already verified by Google (`IsEMailVerified = tsbTrue`), so Firebase does not send a verification email for them.
 ```pascal
 procedure SendEmailVerificationSynchronous;
 ```

@@ -18,7 +18,8 @@ There are two start methods available:
        AllowSelfRegistration: boolean = true;
        RequireVerificatedEMail: boolean = false;
        RegisterDisplayName: boolean = false;
-       AutoCheckEMail: boolean = true);
+       AutoCheckEMail: boolean = true;
+       SupportGoogleAccount: boolean = false);
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
@@ -27,9 +28,12 @@ Or in cases where the Authentification object shall be initialized not before fi
       AllowSelfRegistration: boolean = true; 
       RequireVerificatedEMail: boolean = false;
       RegisterDisplayName: boolean = false;
-      AutoCheckEMail: boolean = true);
+      AutoCheckEMail: boolean = true;
+      SupportGoogleAccount: boolean = false);
 
-The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _RequireVerificatedEMail_, RegisterDisplayName, and AuthoCheckEMail are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique. 
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _RequireVerificatedEMail_, _RegisterDisplayName_, _AutoCheckEMail_, and _SupportGoogleAccount_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique. 
+
+If _SupportGoogleAccount_ is set to true (after configuring the Google OAuth2 Client ID and Client Secret via `Auth.SetGoogleAuth2`), an additional **Login by Google Account** button is offered. If an email address is already registered exclusively with the `google.com` provider, checking the email address automatically initiates the Google OAuth2 login. If a user signs in with a Google account for an email address that was previously registered with a password (`EMAIL_EXISTS`), the workflow prompts the user to enter their password once and then automatically links the Google account (`LinkWithGoogleAccount`) so future logins work with either method. Note that when _RequireVerificatedEMail_ and _SupportGoogleAccount_ are both enabled, Firebase only sends verification emails for email/password registrations, because Google OAuth accounts are already verified by Google (`IsEMailVerified = tsbTrue`). 
 
 If you have passed a valid email address from the last login and the AutoCheckEMail is true, it will check whether this email address is active. If it is, the next step with the password entry is activated immediately. If another user wants to log in, he can still switch to the still visible edit box for the email and change to his email address. 
 
