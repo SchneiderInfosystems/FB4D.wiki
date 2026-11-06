@@ -2,7 +2,7 @@
 
 Often, a self-registration workflow is used for e-mail/password authorization, in which users register themselves.
 For this purpose, the FB4D offers a ready-to-use framework by using a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives mail directly from the Firebase Authentication Server and sets his password outside the application.
-If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatic sign-in by using the last saved refresh token. 
+If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatic sign-in by using the last saved refresh token, as well as optional sign-in via a [Google Account](Authentication-by-Google-Account) (OAuth2) and optional [Multi-Factor Authentication (MFA)](Multi-Factor-Authentication-TOTP) using a TOTP authenticator app.
 
 This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both frameworks (FMX and VCL) and can be easily integrated into your application. For this purpose just add this unit `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` depending on your used framework, and add `submodules\DelphiZXingQRCode\source` to your project's unit search path (used for rendering TOTP QR codes when Multi-Factor Authentication is enabled).
 
