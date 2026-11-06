@@ -135,6 +135,18 @@ TOnMfaRequired = procedure(PendingCredential: TMfaPendingCredential) of object;
 TOnMfaEnrollment = procedure(const EnrollmentInfo: TMfaTotpEnrollmentInfo) of object;
 ```
 
+### Checking MFA Status on `IFirebaseUser`
+
+After retrieving user profile data via `Auth.GetUserData` (or after finalizing TOTP enrollment), you can check whether a user already has Multi-Factor Authentication enrolled by calling:
+
+```pascal
+function IsMfaEnrolled: boolean;
+```
+
+## Integration in `FB4D.SelfRegistrationFra`
+
+Instead of implementing the MFA UI manually, you can enable TOTP Multi-Factor Authentication directly in the ready-to-use [Self Registration Workflow](Self-Registration-Workflow) (`GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` and `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas`) by passing `RequireMFA = true` (and an optional `MfaIssuerName`, defaulting to `'FB4D'`) to `TFraSelfRegistration.Initialize` or `TFraSelfRegistration.InitializeAuthOnDemand`. This workflow automatically enforces email verification, prompts enrolled users for their 6-digit OTP code, and guides non-enrolled users through QR code scanning and TOTP activation. You can test this directly in the VCL sample project `Samples\AuthSelfReg_VCL\Auth_SelfReg_VCL.dproj`.
+
 ## Sample Application: MultiFactorAuthentication
 
 The sample application `Samples\MultiFactorAuthentication` demonstrates the complete MFA workflow as a Firemonkey cross-platform application. It is organized in a step-by-step wizard with 5 tabs:

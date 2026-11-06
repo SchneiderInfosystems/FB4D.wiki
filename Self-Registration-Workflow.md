@@ -4,7 +4,7 @@ Often, a self-registration workflow is used for e-mail/password authorization, i
 For this purpose, the FB4D offers a ready-to-use framework by using a prepared frame that checks in the first step whether an e-mail address has already been registered. If the email is known, the password must be entered and checked. The user can reset his password. He receives mail directly from the Firebase Authentication Server and sets his password outside the application.
 If the e-mail is unknown, ie when logging in for the first time, a new user is registered and an initial password must be entered. In addition, the frame also supports automatic sign-in by using the last saved refresh token. 
 
-This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both frameworks (FMX and VCL) and can be easily integrated into your application. For this purpose just add this unit `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` depending on your used framework.
+This whole workflow is implemented in unit `FB4D.SelfRegistrationFra` for both frameworks (FMX and VCL) and can be easily integrated into your application. For this purpose just add this unit `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` depending on your used framework, and add `submodules\DelphiZXingQRCode\source` to your project's unit search path (used for rendering TOTP QR codes when Multi-Factor Authentication is enabled).
 
 ### Self Registration Diagram
 
@@ -19,7 +19,9 @@ There are two start methods available:
        RequireVerificatedEMail: boolean = false;
        RegisterDisplayName: boolean = false;
        AutoCheckEMail: boolean = true;
-       SupportGoogleAccount: boolean = false);
+       SupportGoogleAccount: boolean = false;
+       RequireMFA: boolean = false;
+       const MfaIssuerName: string = '');
 
 Or in cases where the Authentification object shall be initialized not before first use, the following method can be used:
 
@@ -29,11 +31,15 @@ Or in cases where the Authentification object shall be initialized not before fi
       RequireVerificatedEMail: boolean = false;
       RegisterDisplayName: boolean = false;
       AutoCheckEMail: boolean = true;
-      SupportGoogleAccount: boolean = false);
+      SupportGoogleAccount: boolean = false;
+      RequireMFA: boolean = false;
+      const MfaIssuerName: string = '');
 
-The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _RequireVerificatedEMail_, _RegisterDisplayName_, _AutoCheckEMail_, and _SupportGoogleAccount_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique. 
+The parameters _LastRefreshToken_, _LastEMail_, _AllowSelfRegistration_, _RequireVerificatedEMail_, _RegisterDisplayName_, _AutoCheckEMail_, _SupportGoogleAccount_, _RequireMFA_, and _MfaIssuerName_ are optional. If automatic login is not to be used, the _LastRefreshToken_ should be empty. If you do not want to enable the self-registration part, you must set _AllowSelfRegistration_ to false. If you want to ensure that only users with a verified email address can be signed-in, you must set _RequireVerificatedEMail_ to true. If your application requires a display name for the user in addition to the email address, you can enable the _RegisterDisplayName_ flag. This will request and store a display name when a new user registers for the first time. Beware the authorization service does not ensure that the display name remains unique. 
 
 If _SupportGoogleAccount_ is set to true (after configuring the Google OAuth2 Client ID and Client Secret via `Auth.SetGoogleAuth2`), an additional **Login by Google Account** button is offered. If an email address is already registered exclusively with the `google.com` provider, checking the email address automatically initiates the Google OAuth2 login. If a user signs in with a Google account for an email address that was previously registered with a password (`EMAIL_EXISTS`), the workflow prompts the user to enter their password once and then automatically links the Google account (`LinkWithGoogleAccount`) so future logins work with either method. Note that when _RequireVerificatedEMail_ and _SupportGoogleAccount_ are both enabled, Firebase only sends verification emails for email/password registrations, because Google OAuth accounts are already verified by Google (`IsEMailVerified = tsbTrue`). 
+
+If _RequireMFA_ is set to true, [Multi-Factor Authentication (TOTP)](Multi-Factor-Authentication-TOTP) is enforced for email/password accounts. Enabling _RequireMFA_ automatically activates _RequireVerificatedEMail_ as well, because Firebase requires a verified email address before enrolling a second factor. If an email/password user already has TOTP MFA enrolled (`User.IsMfaEnrolled`), signing in prompts the user to enter the 6-digit OTP code from their Authenticator app (`SignInWithEmailAndPasswordWithMFA` and `MfaSignIn`). If the user is not yet enrolled in MFA, the workflow automatically starts TOTP enrollment (`StartMfaTotpEnrollment`), renders a QR code for the Authenticator app using _MfaIssuerName_ (which defaults to `'FB4D'` when left empty), and verifies the initial 6-digit OTP code (`FinalizeMfaTotpEnrollment`). Accounts signed in via a Google Account (_SupportGoogleAccount_) skip this step because two-factor authentication is managed directly by the Google platform.
 
 If you have passed a valid email address from the last login and the AutoCheckEMail is true, it will check whether this email address is active. If it is, the next step with the password entry is activated immediately. If another user wants to log in, he can still switch to the still visible edit box for the email and change to his email address. 
 

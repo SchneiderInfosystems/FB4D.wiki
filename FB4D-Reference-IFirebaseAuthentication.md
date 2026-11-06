@@ -90,7 +90,7 @@ Because of IT security reasons, there is no function that can be used to check i
 
 #### Multi-Factor Authentication (MFA) with TOTP
 
-FB4D supports Multi-Factor Authentication using Time-based One-Time Passwords (TOTP). TOTP works with standard authenticator apps (Google Authenticator, Microsoft Authenticator, Authy, etc.). For a comprehensive guide including Firebase Console setup, workflow diagrams, and sample code, see the dedicated [MFA with TOTP](Multi-Factor-Authentication-TOTP) wiki page.
+FB4D supports Multi-Factor Authentication using Time-based One-Time Passwords (TOTP). TOTP works with standard authenticator apps (Google Authenticator, Microsoft Authenticator, Authy, etc.). For a comprehensive guide including Firebase Console setup, workflow diagrams, and sample code, see the dedicated [MFA with TOTP](Multi-Factor-Authentication-TOTP) wiki page. In addition, the ready-to-use [Self Registration Workflow](Self-Registration-Workflow) (`FB4D.SelfRegistrationFra`) supports TOTP MFA out-of-the-box via its `RequireMFA` and `MfaIssuerName` parameters.
 
 The following method performs a sign-in that automatically detects whether the user has MFA enrolled. If MFA is required, the `OnMfaRequired` callback is invoked instead of `OnUserResponse`.
 

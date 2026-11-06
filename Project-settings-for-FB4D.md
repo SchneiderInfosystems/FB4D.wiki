@@ -16,6 +16,9 @@ In case the `TOKENJWT` compiler conditional is enabled integrate the JOSE-JWT li
 In case the `MARKDOWN2HTML` compiler conditional is enabled integrate the markdown3html library by adding the following search path to your project:
 * submodules\delphi-markdown\source
 
+When using the `FB4D.SelfRegistrationFra` GUI pattern (`GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` or `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas`) or rendering QR codes for [Multi-Factor Authentication (TOTP)](Multi-Factor-Authentication-TOTP), integrate the DelphiZXingQRCode library by adding the following search path to your project:
+* submodules\DelphiZXingQRCode\source
+
 # Prevent Compiler Warnings
 
 Since the project offers some constructors in several variants, the following warning appears after starting with a new project: 

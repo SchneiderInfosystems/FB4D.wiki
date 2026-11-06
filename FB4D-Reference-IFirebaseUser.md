@@ -8,6 +8,11 @@ To identify a user, Firebase defines the **UID** as a random string of 28 charac
 ```pascal
 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 
 ```
+Check if the UID is available and retrieve the UID of the user:
+```pascal
+function IsUIDAvailable: boolean;
+function UID: string;
+```
 
 #### Get EMail Address
 
@@ -52,6 +57,10 @@ function IsDisabled: TThreeStateBoolean;
 Returns true if the user new created:
 ```pascal
 function IsNewSignupUser: boolean;
+```
+Returns true if the user has enrolled Multi-Factor Authentication (MFA / TOTP):
+```pascal
+function IsMfaEnrolled: boolean;
 ```
 Is the timestamp of the last login available?
 ```pascal
