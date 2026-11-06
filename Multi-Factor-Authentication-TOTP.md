@@ -145,7 +145,7 @@ function IsMfaEnrolled: boolean;
 
 ## Integration in `FB4D.SelfRegistrationFra`
 
-Instead of implementing the MFA UI manually, you can enable TOTP Multi-Factor Authentication directly in the ready-to-use [Self Registration Workflow](Self-Registration-Workflow) (`GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` and `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas`) by passing `RequireMFA = true` (and an optional `MfaIssuerName`, defaulting to `'FB4D'`) to `TFraSelfRegistration.Initialize` or `TFraSelfRegistration.InitializeAuthOnDemand`. This workflow automatically enforces email verification, prompts enrolled users for their 6-digit OTP code, and guides non-enrolled users through QR code scanning and TOTP activation. You can test this directly in the VCL sample project `Samples\AuthSelfReg_VCL\Auth_SelfReg_VCL.dproj`.
+Instead of implementing the MFA UI manually, you can enable TOTP Multi-Factor Authentication directly in the ready-to-use [Self Registration Workflow](Self-Registration-Workflow) (`GUIPatterns\VCL\FB4D.SelfRegistrationFra.pas` and `GUIPatterns\FMX\FB4D.SelfRegistrationFra.pas`) by passing `RequireMFA = true` (and an optional `MfaIssuerName`, defaulting to `'FB4D'`) to `TFraSelfRegistration.Initialize` or `TFraSelfRegistration.InitializeAuthOnDemand`. This workflow automatically enforces email verification, prompts enrolled users for their 6-digit OTP code, and guides non-enrolled users through QR code scanning and TOTP activation. You can test this directly in the sample projects `Samples\AuthSelfReg\Auth_SelfReg.dproj` (FMX) and `Samples\AuthSelfReg_VCL\Auth_SelfReg_VCL.dproj` (VCL).
 
 ## Sample Application: MultiFactorAuthentication
 

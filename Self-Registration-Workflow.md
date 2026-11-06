@@ -84,9 +84,9 @@ For example, the sample application FSSimpleChat has to wait for the storage cac
     procedure InformDelayedStart(const Msg: string);
     procedure StopDelayedStart;
 
-### Demo Application Auth_SelfReg_VCL
+### Demo Applications Auth_SelfReg (FMX) and Auth_SelfReg_VCL (VCL)
 
-For a quick introduction to this complex topic, a VCL demo application is available, which makes it possible to try out the workflow options. 
+For a quick introduction to this complex topic, both an FMX demo application (`Samples\AuthSelfReg\Auth_SelfReg.dproj`) and a VCL demo application (`Samples\AuthSelfReg_VCL\Auth_SelfReg_VCL.dproj`) are available, which make it possible to try out all workflow options interactively. 
 
 ![Auth_SelfReg Demo Application](https://github.com/SchneiderInfosystems/FB4D/wiki/Auth_SelfReg.png)
 :mag_right: [Show larger figure](https://github.com/SchneiderInfosystems/FB4D/wiki/Auth_SelfReg.png)
