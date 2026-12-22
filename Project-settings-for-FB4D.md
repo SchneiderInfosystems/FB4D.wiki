@@ -2,7 +2,7 @@
 
 There are two compiler conditionals that shall be added into the project settings in the section _Building/Delphi Compiler_ in the row _Conditional defines_:
 * **$(FrameworkType)**: Because Delphi has no predefined compiler conditionals to distinguish between the Firemonkey and the VCL framework add the symbol _$(FrameworkType)_ into the conditional defines list of the project settings. This enables the differentiation of the framework within the _FB4D_ library.
-* **TOKENJWT**: When using the optional authentication token analysis for inspecting the token header and claims add the optional define `TOKENJWT` to the project settings. It requires while run time the _OpenSSL_ library DLL beside of the executable and for compile-time the sources of the _JOSE_ sublibrary. Currently, _JOSE_ is not ready for mobile platforms. If this conditional is not set, the functions `TokenJWT`, `ClaimFieldNames` and `ClaimField` of the interface `IFirebaseUser` are not available!
+* **TOKENJWT**: When using the optional authentication token analysis for inspecting the token header and claims (or verifying the token signature/claims), add the optional define `TOKENJWT` to the project settings. It requires the sources of the _delphi-jose-jwt_ submodule at compile time. On desktop platforms, the default crypto stack uses OpenSSL **1.0.2** DLLs (`libeay32.dll` / `ssleay32.dll`) next to the executable; alternatively, you can switch to _TaurusTLS_ (OpenSSL 1.1.x/3.x/4.x) or pure-Pascal _CryptoLib4Pascal_ (no native libraries required). Since _delphi-jose-jwt_ v4.1.0+, `TOKENJWT` also works on **iOS** (and Android) by registering `TJOSECryptoLibProviders.Register` (unit `JOSE.Providers.CryptoLib` in `submodules\delphi-jose-jwt\Source\Common`) at application startup. See [Install OpenSSL / Crypto Providers](Getting-Started-with-FB4D#install-openssl--crypto-providers) for details. If `TOKENJWT` is not set, the functions `TokenJWT`, `ClaimFieldNames`, and `ClaimField` of `IFirebaseUser` are not available!
 * **MARKDOWN2HTML**: When want to use the `ResultAsHTML` method from the `IGeminiAIResponse` interface, you must include the optional define `MARKDOWN2HTML` in the list of conditional defines of your project settings.
 
 After you have changed these project settings, you will need to clean up and rebuild your project to ensure that the new compilation conditions are used correctly.
@@ -12,6 +12,8 @@ After you have changed these project settings, you will need to clean up and reb
 In case the `TOKENJWT` compiler conditional is enabled integrate the JOSE-JWT library by adding the following two search paths to your project:
 * submodules\delphi-jose-jwt\Source\Common
 * submodules\delphi-jose-jwt\Source\JOSE
+
+If you use the pure-Pascal _CryptoLib4Pascal_ provider stack (e.g. for **iOS** or OpenSSL-free deployments), run `Scripts\BuildCryptoLib.bat <BDSVersion> <Platform> <Config>` (e.g. `Scripts\BuildCryptoLib.bat 37.0 iOSDevice64 Debug`) to precompile the three submodules `SimpleBaseLib4Pascal`, `HashLib4Pascal`, and `CryptoLib4Pascal` into `submodules\_build\CryptoLib\<Platform>\<Config>`. Then add that single DCU folder to your project's search path, add `submodules\delphi-jose-jwt\Source\Common\JOSE.Providers.CryptoLib.pas` to your project, and call `TJOSECryptoLibProviders.Register;` at startup.
 
 In case the `MARKDOWN2HTML` compiler conditional is enabled integrate the markdown3html library by adding the following search path to your project:
 * submodules\delphi-markdown\source

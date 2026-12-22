@@ -2,7 +2,7 @@ For your first steps with the _Firebase for Delphi Library_ this document contai
 
 ## Be familiar with Firebase
 
-For a quick introduction, we recommend this video, which was first shown at the “Dev Days of Summer 24” by Embarcadero. It gives a good overview of the library within 45 minutes.
+For a quick introduction, we recommend this video, which was first shown at the �Dev Days of Summer 24� by Embarcadero. It gives a good overview of the library within 45 minutes.
 
 Video about [Connect the Firestore Cloud database and other Firebase services from Delphi applications using the FB4D open-source library](https://www.youtube.com/watch?v=evuxBToo--Q).
 
@@ -62,28 +62,50 @@ For a quick overview of starting with the _FB4D_, check also this [video _Clone 
 
 Open the project _Samples/Intro/DemoFB4D.dproj_ in your Delphi IDE. As a default, the project will be built as a _Windows 64_ application in the _Debug_ configuration. 
 
-### Install OpenSSL
+### Install OpenSSL / Crypto Providers
 
-The FB4D library uses the JOSE sub-library for JWT token analysis. You do not need to use this option as long you do not need to evaluate the content of the Firebase Authorisation Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch _TOKENJWT_. When the method _ITokenJWT.VerifySignature_ is called, the _OpenSSL_ crypto library will be loaded for asymmetrical decryption for the token verification. For the installation of _OpenSSL_ you have to consider the platform-specific installation. The following chapters contain information in addition to the official Delphi wiki: [Embarcadero Doc Wiki](https://docwiki.embarcadero.com/RADStudio/Athens/en/OpenSSL).
+The FB4D library uses the _delphi-jose-jwt_ submodule (v4.3.0+) for JWT token analysis. You do not need to use this option as long as you do not need to evaluate or verify the Firebase Authorization Token. For this purpose, the usage of JOSE is controlled by the conditional compiler switch `TOKENJWT`.
+
+Since _delphi-jose-jwt_ v4.1.0+, all cryptographic operations go through a pluggable provider architecture (`TJOSEProviders`, documented in `submodules/delphi-jose-jwt/Docs/providers.md`):
+* **Default (`JOSE.Providers.Default`)**: Uses OpenSSL **1.0.2** through Indy (registered automatically on non-iOS platforms).
+* **TaurusTLS (`JOSE.Providers.TaurusTLS`)**: Uses OpenSSL **1.1.x, 3.x, or 4.x** via [TaurusTLS](https://github.com/JPeterMugaas/TaurusTLS) (`TJOSETaurusTLSProviders.Register;`). Recommended on Linux64 or new projects that must avoid OpenSSL 1.0.2.
+* **CryptoLib4Pascal (`JOSE.Providers.CryptoLib`)**: Pure-Pascal stack requiring **no native OpenSSL libraries** on any platform (`TJOSECryptoLibProviders.Register;`). Recommended for **iOS** and optional on **Android** or single-file desktop deployments. Requires [CryptoLib4Pascal](https://github.com/Xor-el/CryptoLib4Pascal), [HashLib4Pascal](https://github.com/Xor-el/HashLib4Pascal), and [SimpleBaseLib4Pascal](https://github.com/Xor-el/SimpleBaseLib4Pascal).
+
+For additional details about OpenSSL in Delphi see the [Embarcadero Doc Wiki](https://docwiki.embarcadero.com/RADStudio/Athens/en/OpenSSL).
 
 #### Win32 Platform
-If you do not have installed the _OpenSSL_ library on your development PC, you need to download the files **libeay32.dll** and **ssleay32.dll** from an official source of _OpenSLL_ [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries) for _Win32_. Before you can start the application the first time, add both _OpenSSL_ dlls into the created folder _FB4D\Samples\Intro\Win32\Debug_ or _Release_.
+For the default OpenSSL 1.0.2 stack, download **libeay32.dll** and **ssleay32.dll** (32-bit) from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries) and copy both files into `FB4D\Samples\Intro\Win32\Debug` or `Release` (or use `TaurusTLS` with OpenSSL 3.x or `CryptoLib4Pascal` with no DLLs).
 
 #### Win64 Platform
-You get the files **libeay32.dll** and **ssleay32.dll** as 64-bit executables also from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries). Copy both files into _FB4D\Samples\Intro\Win64\Debug_ or _Release_.
+For the default OpenSSL 1.0.2 stack, download **libeay32.dll** and **ssleay32.dll** (64-bit) from [OpenSSL-Binaries](https://github.com/IndySockets/OpenSSL-Binaries) and copy both files into `FB4D\Samples\Intro\Win64\Debug` or `Release` (or use `TaurusTLS` / `CryptoLib4Pascal`).
 
 #### MacOS64 Platform
-Since Mac OS version _Catalina_, the preinstalled newer version of _OpenSSL_ does no longer matches the requested version in the _Indy_ library. That is why you have to deploy the files _libcrypto.dylib_ and _libssl.dylib_ within the application package by using the Delphi deployment manager. You can get the files from here [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS) but you need to remove the versions number before adding the files into the deployment list of the Delphi project. Unfortunately, you must also provide the embedded dynlibs with a code signature before you can add them to the deployment list. I am pleased to help you with this complicated process which requires XCode with your Apple Developer Certificate. If support needed contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
+Since macOS _Catalina_, the preinstalled OpenSSL version no longer matches Indy's default OpenSSL 1.0.2 binding. You can either deploy code-signed `libcrypto.dylib` and `libssl.dylib` (OpenSSL 1.0.2, see [KastriFree](https://github.com/DelphiWorlds/KastriFree/tree/master/Lib/OpenSSL/1.0.2s/macOS)), or switch to `TaurusTLS` (OpenSSL 3.x) or pure-Pascal `CryptoLib4Pascal` (no dylibs required). If support is needed for macOS code signing, contact me via the [support page](./Sponsorships-and-Support-Request-for-FB4D).
 
 #### Linux64 Platform
-Depending on the based Linux System, you need to build the _OpenSSL_ library file libcrpto.so and libssl.so in version 1.0.2 by yourself. I recommend also to deploy this library within the application package.
+Modern Linux distributions ship OpenSSL 3.x only. Either deploy OpenSSL 1.0.2 (`libcrypto.so` / `libssl.so`) alongside your app, or switch to `TaurusTLS` (`JOSE.Providers.TaurusTLS`) to use the system's OpenSSL 3.x, or use pure-Pascal `CryptoLib4Pascal`.
 
 #### Android32/64 Platform
+The default stack works with OpenSSL `.so` libraries deployed for Android, or you can use pure-Pascal `CryptoLib4Pascal` (`TJOSECryptoLibProviders.Register;`) with no native libraries required.
 
-The _OpenSSL_ is preinstalled and can by used from _FB4D_ without additional actions.
+#### iOS Platform (`iOSDevice64` / `iOSSimARM64`)
+On iOS, the default Indy/OpenSSL provider stack is compiled out (`{$UNDEF INDY_OPENSSL}` in `Source\JOSE.inc`), but **RSA, ECDSA, and X.509 certificate verification remain available** when registering the pure-Pascal `CryptoLib4Pascal` provider stack at startup (before any thread uses `TokenJWT`):
 
-#### iOS32/64 Platform
-The library files _libcrypto.a_ and _libssl.a_ must be deployed within the package and will be statically linked from _Indy_.
+```pascal
+{$IF DEFINED(TOKENJWT) AND DEFINED(IOS)}
+uses
+  JOSE.Providers.CryptoLib; // located in submodules\delphi-jose-jwt\Source\Common
+
+begin
+  TJOSECryptoLibProviders.Register;
+  ...
+{$ENDIF}
+```
+
+Run `Scripts\BuildCryptoLib.bat` once for each target platform and configuration (for example `Scripts\BuildCryptoLib.bat 37.0 iOSDevice64 Debug` or `Scripts\BuildCryptoLib.bat 37.0 Win64 Debug`). This precompiles the three submodules `SimpleBaseLib4Pascal`, `HashLib4Pascal`, and `CryptoLib4Pascal` into a single flat DCU folder under `submodules\_build\CryptoLib\<Platform>\<Config>`. Add that folder to your project's search path and add `submodules\delphi-jose-jwt\Source\Common\JOSE.Providers.CryptoLib.pas` to your project. No static `libcrypto.a` / `libssl.a` libraries are required for JWT verification. Leave `TCryptoLibConfig.Pkcs1.StrictDigestInfo` at its default value (`True`).
+
+> [!NOTE]
+> The automated test suite of _delphi-jose-jwt_ runs on Win32, Win64, and Linux64 only, and FB4D has verified the pure-Pascal `CryptoLib4Pascal` path end-to-end against Firebase ID tokens on Win32 without OpenSSL DLLs. Always run a smoke test of `TokenJWT.VerifySignature` and `TokenJWT.VerifyClaims` on your target iOS/Android device or simulator.
 
 ### Start the Application 
 
@@ -115,7 +137,7 @@ The button **Reset Password** advises _Firebase_ to send an email to the entered
 The button **User Data** retrieves detailed information of the signed-in user (e.g. the photo URL). On the tab **Change User Profile**, you can enter and edit additional user information like _Display Name_ and _Photo URL_ or you can change the email address of a registered user or change the password.
 
 If you have enabled the sign-in method _Anonymous_ in the _Firebase Console_ you can log in without credentials for application without sensitive personal data. For this purpose delete the content of the field **User EMail Address** and the **Login** button changes automatically to **Anonymous Login**.
-Please note that with the anonymous authentication, the UserID changes every time you log in. That means that the UserID can not be linked to a device for storing persistent data. The idea of ​​Anonymous Authentication is that a user can start the application without entered an email address nevertheless to use the first simple functions of your applications. If the user decides later to remain his entered data for future use your application can offer a function to convert the account to a persistent account with the email of the user and a password. For this purpose, the button **Link EMail/Pwd** allows upgrading the user account after login as anonymous.
+Please note that with the anonymous authentication, the UserID changes every time you log in. That means that the UserID can not be linked to a device for storing persistent data. The idea of ??Anonymous Authentication is that a user can start the application without entered an email address nevertheless to use the first simple functions of your applications. If the user decides later to remain his entered data for future use your application can offer a function to convert the account to a persistent account with the email of the user and a password. For this purpose, the button **Link EMail/Pwd** allows upgrading the user account after login as anonymous.
 
 We will look at the other functions of _Authentication_ later. In particular, the use of login via _Google Account_ still requires more preparation.
 [See also here.](Authentication-by-Google-Account)
@@ -328,4 +350,4 @@ This 47 minute video [Integrate Gemini AI into Delphi Apps](https://www.youtube.
 
 If 47 minutes is too long for now, check this short video [Gemini AI and the PostIt Story](https://youtube.com/shorts/KEEV_IHYfdE) ...
 
-... and don't forget to rate the video if it has helpful for you 😉!
+... and don't forget to rate the video if it has helpful for you ??!
